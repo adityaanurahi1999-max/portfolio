@@ -6,6 +6,12 @@
   <meta name="description" content="Aditya Anurahi — Software Engineer specializing in FinTech backend systems, Java, Spring Boot, and production reliability.">
   <title>Aditya Anurahi | Software Engineer</title>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
   <!-- Swap these local image paths to change the Spotlight Reveal hero. -->
   <script>
     window.HERO_FRONT_IMAGE = "front.jpg";
@@ -14,16 +20,19 @@
 
   <style>
     :root {
-      --bg: #090b0d;
+      --bg: #0a0a0c;
       --panel: #0d1013;
       --panel-2: #11161a;
-      --text: #edf2f0;
+      --text: #f4f7f6;
       --muted: #9da7a4;
-      --line: rgba(237, 242, 240, 0.13);
-      --accent: #8ef0c2;
-      --accent-2: #6db7ff;
-      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-      --sans: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --line: rgba(255, 255, 255, 0.08);
+      --cyan: #00f0ff;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --accent: #10b981;
+      --accent-2: #00f0ff;
+      --mono: "JetBrains Mono", monospace;
+      --sans: "Space Grotesk", sans-serif;
     }
 
     * { box-sizing: border-box; }
@@ -172,8 +181,8 @@
     .metric strong { display: block; font-family: var(--mono); font-size: clamp(20px, 2vw, 28px); color: var(--accent); }
     .metric span { display: block; margin-top: 5px; color: var(--muted); font-family: var(--mono); font-size: 9px; text-transform: uppercase; letter-spacing: .08em; }
 
-    .section { position: relative; border-top: 1px solid var(--line); padding: 110px clamp(24px, 7vw, 108px); }
-    .section-inner { position: relative; max-width: 1180px; margin: 0 auto; }
+    .section { position: relative; border-top: 1px solid var(--line); min-height: 92svh; display: flex; align-items: center; padding: 110px clamp(24px, 7vw, 108px); }
+    .section-inner { position: relative; max-width: 1180px; width: 100%; margin: 0 auto; background: rgba(255,255,255,.03); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,.08); box-shadow: 0 28px 80px rgba(0,0,0,.28); padding: clamp(28px, 5vw, 64px); }
     #impact, #stack { background: linear-gradient(90deg, rgba(9,11,13,.92), rgba(9,11,13,.58) 72%, rgba(9,11,13,.82)); }
     #impact::before, #stack::before {
       content: "";
@@ -186,7 +195,7 @@
     .kicker { margin: 0 0 18px; color: var(--accent); font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .14em; }
     .section h2 { max-width: 760px; margin: 0; font-size: clamp(42px, 6vw, 74px); line-height: 1; letter-spacing: -.045em; }
 
-    .impact-grid { display: grid; grid-template-columns: 1fr 1fr; margin-top: 58px; border-top: 1px solid var(--line); background: rgba(9,11,13,.42); backdrop-filter: blur(3px); transform: translateY(var(--scene-drift, 0px)); transition: transform 120ms linear; }
+    .impact-grid { display: grid; grid-template-columns: 1fr 1fr; margin-top: 58px; border: 1px solid var(--line); background: rgba(255,255,255,.025); backdrop-filter: blur(16px); box-shadow: 0 18px 60px rgba(0,0,0,.18); }
     .impact { padding: 34px 34px 38px 0; border-bottom: 1px solid var(--line); }
     .impact:nth-child(odd) { border-right: 1px solid var(--line); }
     .impact:nth-child(even) { padding-left: 34px; }
@@ -197,14 +206,14 @@
     .tag { padding: 7px 9px; border: 1px solid var(--line); color: #bcc5c2; font-family: var(--mono); font-size: 10px; }
 
     .highlights { background: var(--panel); }
-    .highlight-grid { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 58px; border: 1px solid var(--line); background: rgba(9,11,13,.78); backdrop-filter: blur(8px); transform: translateY(var(--scene-drift, 0px)); transition: transform 120ms linear; }
+    .highlight-grid { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 58px; border: 1px solid var(--line); background: rgba(255,255,255,.025); backdrop-filter: blur(16px); box-shadow: 0 18px 60px rgba(0,0,0,.18); }
     .highlight { min-height: 260px; padding: 28px; border-right: 1px solid var(--line); }
     .highlight:last-child { border-right: 0; }
     .highlight strong { display: block; margin: 58px 0 12px; color: var(--accent); font-family: var(--mono); font-size: 42px; }
     .highlight h3 { margin: 0 0 12px; font-size: 18px; }
     .highlight p { margin: 0; color: var(--muted); line-height: 1.6; }
 
-    .stack-grid { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 58px; border-top: 1px solid var(--line); background: rgba(9,11,13,.54); backdrop-filter: blur(5px); transform: translateY(var(--scene-drift, 0px)); transition: transform 120ms linear; }
+    .stack-grid { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 58px; border: 1px solid var(--line); background: rgba(255,255,255,.025); backdrop-filter: blur(16px); box-shadow: 0 18px 60px rgba(0,0,0,.18); }
     .stack-column { padding: 26px 24px 30px 0; border-right: 1px solid var(--line); }
     .stack-column:not(:first-child) { padding-left: 24px; }
     .stack-column:last-child { border-right: 0; }
@@ -212,12 +221,12 @@
     .stack-column ul { list-style: none; padding: 0; margin: 0; }
     .stack-column li { padding: 9px 0; border-bottom: 1px solid var(--line); color: #cbd3d0; font-size: 14px; }
 
-    .contact-section { min-height: 520px; display: flex; align-items: center; background: var(--text); color: var(--bg); }
-    .contact-section .kicker { color: #3d7d62; }
+    .contact-section { min-height: 92svh; display: flex; align-items: center; background: transparent; color: var(--text); }
+    .contact-section .kicker { color: var(--cyan); }
     .contact-section h2 { max-width: 900px; }
     .contact-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 38px; }
-    .contact-links a { min-height: 48px; display: inline-flex; align-items: center; padding: 0 16px; border: 1px solid rgba(9,11,13,.25); font-family: var(--mono); font-size: 12px; transition: background 180ms ease, color 180ms ease; }
-    .contact-links a:hover { background: var(--bg); color: var(--text); }
+    .contact-links a { min-height: 48px; display: inline-flex; align-items: center; padding: 0 16px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.03); font-family: var(--mono); font-size: 12px; transition: border-color 180ms ease, color 180ms ease, box-shadow 180ms ease, background 180ms ease; }
+    .contact-links a:hover { background: rgba(0,240,255,.08); color: var(--cyan); border-color: rgba(0,240,255,.55); box-shadow: 0 0 24px rgba(0,240,255,.08); }
 
     footer { min-height: 100px; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(24px, 7vw, 108px); border-top: 1px solid var(--line); color: var(--muted); font-family: var(--mono); font-size: 11px; }
 
@@ -304,57 +313,43 @@
       </div>
     </section>
 
-    <section class="section" id="impact">
+    <section class="section" id="impact" data-chapter="2">
       <div class="section-inner">
-        <p class="kicker reveal">01 / Engineering impact</p>
-        <h2 class="reveal">Production systems, measured outcomes.</h2>
+        <p class="kicker reveal">02 / FinTech systems</p>
+        <h2 class="reveal">Architecture for regulated, mission-critical platforms.</h2>
 
         <div class="impact-grid">
           <article class="impact reveal">
-            <span class="impact-index">FINTECH / BACKEND</span>
-            <h3>Transaction Monitoring Platform</h3>
-            <p>Designed and shipped 8+ production-grade backend features using Java and Spring Boot across 12 releases and 20 enhancements for a mission-critical compliance platform serving 15,000+ users.</p>
+            <span class="impact-index">TRANSACTION MONITORING / CORE PLATFORM</span>
+            <h3>Java &amp; Spring Boot at scale</h3>
+            <p>Designed and shipped production-grade backend features for a financial-crime compliance platform serving 15,000+ users. Delivered across 12 releases and 20 enhancements.</p>
             <div class="tag-row"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Microservices</span></div>
           </article>
 
           <article class="impact reveal">
-            <span class="impact-index">RELIABILITY / RCA</span>
-            <h3>Production Ownership</h3>
-            <p>Owned 30+ P2 incidents, tracing faults across logs and microservices with product, architecture, and QA partners. Reduced recurring issues by 25% and restored service 35% faster while sustaining 99.9% availability.</p>
-            <div class="tag-row"><span class="tag">RCA</span><span class="tag">Incident management</span><span class="tag">Grafana</span></div>
-          </article>
-
-          <article class="impact reveal">
-            <span class="impact-index">PLATFORM / DEVOPS</span>
-            <h3>Enterprise Tooling Migration</h3>
-            <p>Automated a large-scale Jira-to-Azure DevOps migration covering 25 projects, 3,500 work items, and 40 engineering workflows with minimal disruption. Improved observability and code quality through Grafana and SonarCloud.</p>
-            <div class="tag-row"><span class="tag">Azure DevOps</span><span class="tag">Jira</span><span class="tag">Automation</span></div>
-          </article>
-
-          <article class="impact reveal">
-            <span class="impact-index">QUALITY / FOUNDATION</span>
-            <h3>QA Analyst · Optum</h3>
-            <p>Built 16+ Selenium UI automation scripts and maintained Jenkins pipelines. Identified 56 critical defects before release while executing functional, performance, load, regression, and acceptance testing.</p>
-            <div class="tag-row"><span class="tag">Selenium</span><span class="tag">JUnit</span><span class="tag">Jenkins</span><span class="tag">Maven</span></div>
+            <span class="impact-index">SYSTEM QUALITY / DELIVERY</span>
+            <h3>From requirements to resilient services</h3>
+            <p>Combined backend ownership with a QA mindset: rigorous edge-case analysis, code review, test automation, observability, and disciplined release management.</p>
+            <div class="tag-row"><span class="tag">REST APIs</span><span class="tag">SQL</span><span class="tag">Agile delivery</span></div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section highlights" id="highlights">
+    <section class="section highlights" id="highlights" data-chapter="3">
       <div class="section-inner">
-        <p class="kicker reveal">02 / Featured wins</p>
-        <h2 class="reveal">Engineering that compounds.</h2>
+        <p class="kicker reveal">03 / Incident command</p>
+        <h2 class="reveal">Reliability under operational pressure.</h2>
         <div class="highlight-grid">
           <article class="highlight reveal">
-            <strong>01</strong>
-            <h3>Generative AI Hackathon Winner</h3>
-            <p>Won 1st place company-wide and pioneered GenAI-assisted development workflows that reduced implementation time by 20% on targeted tasks.</p>
+            <strong>30+</strong>
+            <h3>P2 incidents owned</h3>
+            <p>Performed deep RCA across logs and microservices, coordinating with product, architecture, and QA partners to restore service safely.</p>
           </article>
           <article class="highlight reveal">
-            <strong>95%</strong>
-            <h3>On-time Agile Delivery</h3>
-            <p>Delivered across 15 agile sprints through disciplined code review, test automation, stakeholder communication, and release management.</p>
+            <strong>35%</strong>
+            <h3>Faster restoration</h3>
+            <p>Sustained 99.9% availability by shortening diagnosis and resolution cycles across complex production dependencies.</p>
           </article>
           <article class="highlight reveal">
             <strong>25%</strong>
@@ -365,10 +360,11 @@
       </div>
     </section>
 
-    <section class="section" id="stack">
+    <section class="section" id="stack" data-chapter="4">
       <div class="section-inner">
-        <p class="kicker reveal">03 / Technology</p>
-        <h2 class="reveal">Backend depth. Delivery discipline.</h2>
+        <p class="kicker reveal">04 / Automation &amp; command center</p>
+        <h2 class="reveal">Tooling, observability, and AI-assisted delivery.</h2>
+        <p class="intro reveal" style="max-width:760px;margin:24px 0 0;color:var(--muted);line-height:1.7">Migrated 25 projects, 3,500 work items, and 40 workflows from Jira to Azure DevOps. Enhanced Grafana and SonarCloud observability, then won 1st place in the company-wide Generative AI Hackathon while reducing targeted implementation time by 20%.</p>
         <div class="stack-grid reveal">
           <div class="stack-column">
             <h3>Backend</h3>
@@ -390,9 +386,9 @@
       </div>
     </section>
 
-    <section class="section contact-section" id="contact">
+    <section class="section contact-section" id="contact" data-chapter="5">
       <div class="section-inner">
-        <p class="kicker reveal">04 / Contact</p>
+        <p class="kicker reveal">05 / Tech stack &amp; contact</p>
         <h2 class="reveal">Let’s build reliable software.</h2>
         <div class="contact-links reveal">
           <a href="mailto:adityaanurahi1999@gmail.com">Email ↗</a>
@@ -485,6 +481,40 @@
     }));
 
     document.querySelector("#year").textContent = new Date().getFullYear();
+
+    if (window.gsap && window.ScrollTrigger && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.utils.toArray(".section-inner").forEach((panel) => {
+        gsap.from(panel, {
+          y: 54,
+          opacity: 0,
+          duration: 1.05,
+          ease: "power3.out",
+          scrollTrigger: { trigger: panel, start: "top 78%", once: true }
+        });
+      });
+
+      gsap.utils.toArray(".impact, .highlight, .stack-column").forEach((card, index) => {
+        gsap.from(card, {
+          y: 28,
+          opacity: 0,
+          duration: 0.8,
+          delay: (index % 4) * 0.08,
+          ease: "power2.out",
+          scrollTrigger: { trigger: card, start: "top 88%", once: true }
+        });
+      });
+
+      document.querySelectorAll(".cta, .contact-links a").forEach((button) => {
+        button.addEventListener("pointermove", (event) => {
+          const rect = button.getBoundingClientRect();
+          const x = (event.clientX - rect.left - rect.width / 2) * 0.12;
+          const y = (event.clientY - rect.top - rect.height / 2) * 0.12;
+          gsap.to(button, { x, y, duration: 0.35, ease: "power2.out" });
+        });
+        button.addEventListener("pointerleave", () => gsap.to(button, { x: 0, y: 0, duration: 0.5, ease: "elastic.out(1, .5)" }));
+      });
+    }
   </script>
 
   <script type="module">
@@ -498,7 +528,7 @@
     if (canvas && chapters.length) {
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const scene = new THREE.Scene();
-      scene.fog = new THREE.FogExp2(0x090b0d, 0.055);
+      scene.fog = new THREE.FogExp2(0x0a0a0c, 0.055);
 
       const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
       camera.position.set(5.8, 1.1, 8.5);
@@ -579,7 +609,7 @@
       nodes.add(links);
       root.add(nodes);
 
-      const particleCount = 220;
+      const particleCount = window.innerWidth < 700 ? 90 : 220;
       const particlePositions = new Float32Array(particleCount * 3);
       for (let i = 0; i < particleCount; i++) {
         particlePositions[i * 3] = (Math.random() - 0.5) * 12;
@@ -630,6 +660,32 @@
 
       updateScroll();
       window.addEventListener("scroll", updateScroll, { passive: true });
+
+      if (window.gsap && window.ScrollTrigger && !reducedMotion) {
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.to({ progress: scrollTarget }, {
+          progress: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: document.body,
+            start: `top+=${chapters[0].offsetTop} top`,
+            end: `top+=${chapters[chapters.length - 1].offsetTop + chapters[chapters.length - 1].offsetHeight} bottom`,
+            scrub: 1.1,
+            onUpdate: (self) => { scrollTarget = self.progress; }
+          }
+        });
+
+        const colors = [0x00f0ff, 0xf59e0b, 0x10b981, 0x00f0ff];
+        chapters.forEach((chapter, index) => {
+          ScrollTrigger.create({
+            trigger: chapter,
+            start: "top 60%",
+            end: "bottom 40%",
+            onEnter: () => gsap.to(wire.material.color, { r: new THREE.Color(colors[index]).r, g: new THREE.Color(colors[index]).g, b: new THREE.Color(colors[index]).b, duration: 1.2 }),
+            onEnterBack: () => gsap.to(wire.material.color, { r: new THREE.Color(colors[index]).r, g: new THREE.Color(colors[index]).g, b: new THREE.Color(colors[index]).b, duration: 1.2 })
+          });
+        });
+      }
 
       const canvasObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
