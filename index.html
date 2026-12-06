@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aditya Anurahi — Software Engineer specializing in FinTech backend systems, Java, Spring Boot, and production reliability.">
+  <title>Aditya Anurahi | Software Engineer</title>
+
+  <!-- Swap these local image paths to change the Spotlight Reveal hero. -->
+  <script>
+    window.HERO_FRONT_IMAGE = "front.jpg";
+    window.HERO_BACK_IMAGE = "back.jpg";
+  </script>
+
+  <style>
+    :root {
+      --bg: #090b0d;
+      --panel: #0d1013;
+      --panel-2: #11161a;
+      --text: #edf2f0;
+      --muted: #9da7a4;
+      --line: rgba(237, 242, 240, 0.13);
+      --accent: #8ef0c2;
+      --accent-2: #6db7ff;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --sans: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); }
+    a { color: inherit; text-decoration: none; }
+
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      overflow: hidden;
+      isolation: isolate;
+      background: #11161a;
+    }
+
+    .hero-back, .hero-front, .hero-fallback {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-back, .hero-front { object-fit: cover; }
+    .hero-back { z-index: -3; filter: saturate(.78) contrast(1.08); }
+    .hero-fallback {
+      z-index: -4;
+      background:
+        linear-gradient(135deg, transparent 0 49.8%, rgba(142,240,194,.07) 50%, transparent 50.2%),
+        radial-gradient(circle at 76% 32%, #26323a 0, #10151a 38%, #090b0d 72%);
+    }
+
+    .hero-front {
+      z-index: -2;
+      filter: grayscale(.3) brightness(.58) contrast(1.12);
+    }
+
+    .hero-front.failed { display: none; }
+    .hero-back.failed { display: none; }
+
+    .spotlight {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      filter: saturate(.9) contrast(1.08);
+      -webkit-mask-image: radial-gradient(circle 150px at var(--x, 50%) var(--y, 50%), #000 0, #000 56%, transparent 78%);
+      mask-image: radial-gradient(circle 150px at var(--x, 50%) var(--y, 50%), #000 0, #000 56%, transparent 78%);
+      transition: opacity 300ms ease;
+    }
+    .hero.has-pointer .spotlight { opacity: 1; }
+
+    .hero-shade {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(5,7,8,.92) 0%, rgba(5,7,8,.72) 38%, rgba(5,7,8,.18) 70%, rgba(5,7,8,.42) 100%),
+        linear-gradient(0deg, rgba(5,7,8,.88) 0%, transparent 28%, rgba(5,7,8,.18) 100%);
+    }
+
+    .topbar {
+      position: absolute;
+      z-index: 20;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(24px, 5vw, 72px);
+      border-bottom: 1px solid var(--line);
+    }
+    .monogram { font-family: var(--mono); font-size: 13px; letter-spacing: .12em; }
+    .monogram::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 10px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 18px rgba(142,240,194,.7); }
+    .desktop-nav { display: flex; align-items: center; gap: 30px; font-family: var(--mono); font-size: 12px; }
+    .desktop-nav a { color: #cbd3d0; transition: color 180ms ease; }
+    .desktop-nav a:hover { color: var(--accent); }
+
+    .menu-toggle { display: none; border: 0; background: none; color: var(--text); font-family: var(--mono); cursor: pointer; }
+    .mobile-menu { position: fixed; z-index: 15; inset: 0; display: none; background: rgba(9,11,13,.98); align-items: center; justify-content: center; flex-direction: column; gap: 26px; font-size: clamp(30px, 10vw, 54px); }
+    .mobile-menu.open { display: flex; }
+
+    .hero-inner {
+      position: relative;
+      z-index: 5;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      padding: 112px clamp(24px, 5vw, 72px) 150px;
+    }
+    .hero-copy { max-width: 760px; }
+    .status-line { display: flex; align-items: center; gap: 10px; margin-bottom: 26px; color: var(--accent); font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .12em; }
+    .status-line::before { content: ""; width: 42px; height: 1px; background: var(--accent); }
+    h1 { margin: 0; max-width: 760px; font-size: clamp(52px, 7.2vw, 104px); line-height: .92; letter-spacing: -.055em; font-weight: 730; }
+    h1 span { display: block; color: var(--muted); }
+    .hero-subhead { max-width: 610px; margin: 28px 0 34px; color: #c5cecb; font-size: clamp(17px, 1.7vw, 21px); line-height: 1.55; }
+
+    .cta-row { display: flex; align-items: center; gap: 24px; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 28px;
+      min-height: 54px;
+      padding: 0 18px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #08100d;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+    }
+    .cta:hover { background: transparent; color: var(--accent); transform: translateY(-2px); }
+    .text-cta { font-family: var(--mono); font-size: 12px; color: #dbe3e0; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+
+    .telemetry {
+      position: absolute;
+      z-index: 6;
+      right: clamp(24px, 5vw, 72px);
+      bottom: 38px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(145px, 1fr));
+      border: 1px solid var(--line);
+      background: rgba(9,11,13,.64);
+      backdrop-filter: blur(12px);
+    }
+    .metric { min-width: 150px; padding: 16px 18px 14px; border-right: 1px solid var(--line); }
+    .metric:last-child { border-right: 0; }
+    .metric strong { display: block; font-family: var(--mono); font-size: clamp(20px, 2vw, 28px); color: var(--accent); }
+    .metric span { display: block; margin-top: 5px; color: var(--muted); font-family: var(--mono); font-size: 9px; text-transform: uppercase; letter-spacing: .08em; }
+
+    .section { border-top: 1px solid var(--line); padding: 110px clamp(24px, 7vw, 108px); }
+    .section-inner { max-width: 1180px; margin: 0 auto; }
+    .kicker { margin: 0 0 18px; color: var(--accent); font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .14em; }
+    .section h2 { max-width: 760px; margin: 0; font-size: clamp(42px, 6vw, 74px); line-height: 1; letter-spacing: -.045em; }
+
+    .impact-grid { display: grid; grid-template-columns: 1fr 1fr; margin-top: 58px; border-top: 1px solid var(--line); }
+    .impact { padding: 34px 34px 38px 0; border-bottom: 1px solid var(--line); }
+    .impact:nth-child(odd) { border-right: 1px solid var(--line); }
+    .impact:nth-child(even) { padding-left: 34px; }
+    .impact-index { color: var(--muted); font-family: var(--mono); font-size: 11px; }
+    .impact h3 { margin: 28px 0 14px; font-size: 25px; letter-spacing: -.02em; }
+    .impact p { max-width: 520px; margin: 0; color: var(--muted); line-height: 1.75; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .tag { padding: 7px 9px; border: 1px solid var(--line); color: #bcc5c2; font-family: var(--mono); font-size: 10px; }
+
+    .highlights { background: var(--panel); }
+    .highlight-grid { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 58px; border: 1px solid var(--line); }
+    .highlight { min-height: 260px; padding: 28px; border-right: 1px solid var(--line); }
+    .highlight:last-child { border-right: 0; }
+    .highlight strong { display: block; margin: 58px 0 12px; color: var(--accent); font-family: var(--mono); font-size: 42px; }
+    .highlight h3 { margin: 0 0 12px; font-size: 18px; }
+    .highlight p { margin: 0; color: var(--muted); line-height: 1.6; }
+
+    .stack-grid { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 58px; border-top: 1px solid var(--line); }
+    .stack-column { padding: 26px 24px 30px 0; border-right: 1px solid var(--line); }
+    .stack-column:not(:first-child) { padding-left: 24px; }
+    .stack-column:last-child { border-right: 0; }
+    .stack-column h3 { margin: 0 0 22px; color: var(--accent); font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .12em; }
+    .stack-column ul { list-style: none; padding: 0; margin: 0; }
+    .stack-column li { padding: 9px 0; border-bottom: 1px solid var(--line); color: #cbd3d0; font-size: 14px; }
+
+    .contact-section { min-height: 520px; display: flex; align-items: center; background: var(--text); color: var(--bg); }
+    .contact-section .kicker { color: #3d7d62; }
+    .contact-section h2 { max-width: 900px; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 38px; }
+    .contact-links a { min-height: 48px; display: inline-flex; align-items: center; padding: 0 16px; border: 1px solid rgba(9,11,13,.25); font-family: var(--mono); font-size: 12px; transition: background 180ms ease, color 180ms ease; }
+    .contact-links a:hover { background: var(--bg); color: var(--text); }
+
+    footer { min-height: 100px; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(24px, 7vw, 108px); border-top: 1px solid var(--line); color: var(--muted); font-family: var(--mono); font-size: 11px; }
+
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity 650ms ease, transform 650ms ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .desktop-nav { display: none; }
+      .menu-toggle { display: block; }
+      .topbar { height: 72px; }
+      .hero-inner { align-items: flex-start; padding-top: 150px; }
+      h1 { font-size: clamp(48px, 13vw, 74px); }
+      .telemetry { left: 24px; right: 24px; grid-template-columns: repeat(3, 1fr); }
+      .metric { min-width: 0; padding: 13px 10px; }
+      .impact-grid, .highlight-grid, .stack-grid { grid-template-columns: 1fr; }
+      .impact:nth-child(odd) { border-right: 0; }
+      .impact:nth-child(even) { padding-left: 0; }
+      .highlight { border-right: 0; border-bottom: 1px solid var(--line); min-height: 220px; }
+      .highlight:last-child { border-bottom: 0; }
+      .stack-column, .stack-column:not(:first-child) { border-right: 0; border-bottom: 1px solid var(--line); padding: 24px 0; }
+    }
+
+    @media (max-width: 560px) {
+      .hero-inner { padding-top: 128px; padding-bottom: 220px; }
+      .hero-subhead { max-width: 92%; }
+      .cta-row { align-items: flex-start; flex-direction: column; gap: 18px; }
+      .telemetry { bottom: 18px; }
+      .metric strong { font-size: 18px; }
+      .metric span { line-height: 1.35; }
+      .section { padding-top: 78px; padding-bottom: 78px; }
+      footer { min-height: 130px; flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-fallback"></div>
+      <img class="hero-back" alt="" aria-hidden="true">
+      <img class="hero-front" alt="" aria-hidden="true">
+      <img class="spotlight" alt="" aria-hidden="true">
+      <div class="hero-shade"></div>
+
+      <header class="topbar">
+        <a class="monogram" href="#top" aria-label="Aditya Anurahi home">AA / DUB</a>
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <a href="#impact">Experience</a>
+          <a href="#highlights">Highlights</a>
+          <a href="#stack">Stack</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">MENU</button>
+      </header>
+
+      <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+        <a href="#impact">Experience</a>
+        <a href="#highlights">Highlights</a>
+        <a href="#stack">Stack</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="status-line">Dublin, Ireland · Stamp 1G</p>
+          <h1 id="hero-title">Backend &amp; FinTech <span>Software Engineer.</span></h1>
+          <p class="hero-subhead">Building high-availability financial crime compliance systems with Java, Spring Boot, and production-grade reliability.</p>
+          <div class="cta-row">
+            <a class="cta" href="#impact">Explore experience <b>↘</b></a>
+            <a class="text-cta" href="mailto:adityaanurahi1999@gmail.com">Email Aditya</a>
+          </div>
+        </div>
+
+        <aside class="telemetry" aria-label="Career impact metrics">
+          <div class="metric"><strong>15,000+</strong><span>Platform users</span></div>
+          <div class="metric"><strong>99.9%</strong><span>Availability sustained</span></div>
+          <div class="metric"><strong>35%</strong><span>Faster incident resolution</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="impact">
+      <div class="section-inner">
+        <p class="kicker reveal">01 / Engineering impact</p>
+        <h2 class="reveal">Production systems, measured outcomes.</h2>
+
+        <div class="impact-grid">
+          <article class="impact reveal">
+            <span class="impact-index">FINTECH / BACKEND</span>
+            <h3>Transaction Monitoring Platform</h3>
+            <p>Designed and shipped 8+ production-grade backend features using Java and Spring Boot across 12 releases and 20 enhancements for a mission-critical compliance platform serving 15,000+ users.</p>
+            <div class="tag-row"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Microservices</span></div>
+          </article>
+
+          <article class="impact reveal">
+            <span class="impact-index">RELIABILITY / RCA</span>
+            <h3>Production Ownership</h3>
+            <p>Owned 30+ P2 incidents, tracing faults across logs and microservices with product, architecture, and QA partners. Reduced recurring issues by 25% and restored service 35% faster while sustaining 99.9% availability.</p>
+            <div class="tag-row"><span class="tag">RCA</span><span class="tag">Incident management</span><span class="tag">Grafana</span></div>
+          </article>
+
+          <article class="impact reveal">
+            <span class="impact-index">PLATFORM / DEVOPS</span>
+            <h3>Enterprise Tooling Migration</h3>
+            <p>Automated a large-scale Jira-to-Azure DevOps migration covering 25 projects, 3,500 work items, and 40 engineering workflows with minimal disruption. Improved observability and code quality through Grafana and SonarCloud.</p>
+            <div class="tag-row"><span class="tag">Azure DevOps</span><span class="tag">Jira</span><span class="tag">Automation</span></div>
+          </article>
+
+          <article class="impact reveal">
+            <span class="impact-index">QUALITY / FOUNDATION</span>
+            <h3>QA Analyst · Optum</h3>
+            <p>Built 16+ Selenium UI automation scripts and maintained Jenkins pipelines. Identified 56 critical defects before release while executing functional, performance, load, regression, and acceptance testing.</p>
+            <div class="tag-row"><span class="tag">Selenium</span><span class="tag">JUnit</span><span class="tag">Jenkins</span><span class="tag">Maven</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section highlights" id="highlights">
+      <div class="section-inner">
+        <p class="kicker reveal">02 / Featured wins</p>
+        <h2 class="reveal">Engineering that compounds.</h2>
+        <div class="highlight-grid">
+          <article class="highlight reveal">
+            <strong>01</strong>
+            <h3>Generative AI Hackathon Winner</h3>
+            <p>Won 1st place company-wide and pioneered GenAI-assisted development workflows that reduced implementation time by 20% on targeted tasks.</p>
+          </article>
+          <article class="highlight reveal">
+            <strong>95%</strong>
+            <h3>On-time Agile Delivery</h3>
+            <p>Delivered across 15 agile sprints through disciplined code review, test automation, stakeholder communication, and release management.</p>
+          </article>
+          <article class="highlight reveal">
+            <strong>25%</strong>
+            <h3>Fewer Recurring Issues</h3>
+            <p>Turned incident evidence into durable fixes across production services, reducing repeat failures and strengthening platform reliability.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="stack">
+      <div class="section-inner">
+        <p class="kicker reveal">03 / Technology</p>
+        <h2 class="reveal">Backend depth. Delivery discipline.</h2>
+        <div class="stack-grid reveal">
+          <div class="stack-column">
+            <h3>Backend</h3>
+            <ul><li>Java</li><li>Spring Boot</li><li>Python</li><li>PostgreSQL</li><li>SQL Server</li></ul>
+          </div>
+          <div class="stack-column">
+            <h3>Cloud &amp; DevOps</h3>
+            <ul><li>Azure DevOps</li><li>Jenkins</li><li>CI/CD Pipelines</li><li>Grafana</li><li>SonarCloud</li></ul>
+          </div>
+          <div class="stack-column">
+            <h3>Quality</h3>
+            <ul><li>Selenium</li><li>JUnit / TestNG</li><li>Maven</li><li>Postman</li><li>REST &amp; SOAP APIs</li></ul>
+          </div>
+          <div class="stack-column">
+            <h3>Method</h3>
+            <ul><li>Agile Scrum</li><li>Root Cause Analysis</li><li>Incident Management</li><li>Stakeholder Management</li><li>Release Management</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="section-inner">
+        <p class="kicker reveal">04 / Contact</p>
+        <h2 class="reveal">Let’s build reliable software.</h2>
+        <div class="contact-links reveal">
+          <a href="mailto:adityaanurahi1999@gmail.com">Email ↗</a>
+          <a href="https://github.com/adityaanurahi" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span> Aditya Anurahi</span>
+    <span>Dublin, Ireland · Software Engineer</span>
+  </footer>
+
+  <script>
+    const frontImage = document.querySelector(".hero-front");
+    const backImage = document.querySelector(".hero-back");
+    const spotlightImage = document.querySelector(".spotlight");
+    const hero = document.querySelector(".hero");
+
+    frontImage.src = window.HERO_FRONT_IMAGE;
+    backImage.src = window.HERO_BACK_IMAGE;
+    spotlightImage.src = window.HERO_BACK_IMAGE;
+
+    [frontImage, backImage, spotlightImage].forEach((image) => {
+      image.addEventListener("error", () => image.classList.add("failed"));
+    });
+
+    let targetX = 50;
+    let targetY = 50;
+    let currentX = 50;
+    let currentY = 50;
+    const hasFinePointer = window.matchMedia("(pointer: fine)").matches;
+
+    function setSpotlight(x, y) {
+      targetX = x;
+      targetY = y;
+      if (!hero.classList.contains("has-pointer")) hero.classList.add("has-pointer");
+    }
+
+    if (hasFinePointer) {
+      hero.addEventListener("pointermove", (event) => {
+        const rect = hero.getBoundingClientRect();
+        setSpotlight(((event.clientX - rect.left) / rect.width) * 100, ((event.clientY - rect.top) / rect.height) * 100);
+      });
+      hero.addEventListener("pointerleave", () => hero.classList.remove("has-pointer"));
+    } else {
+      hero.classList.add("has-pointer");
+    }
+
+    function animateSpotlight(time) {
+      if (!hasFinePointer) {
+        targetX = 52 + Math.sin(time * 0.00035) * 18;
+        targetY = 46 + Math.cos(time * 0.0005) * 12;
+      }
+      currentX += (targetX - currentX) * 0.09;
+      currentY += (targetY - currentY) * 0.09;
+      hero.style.setProperty("--x", `${currentX}%`);
+      hero.style.setProperty("--y", `${currentY}%`);
+      spotlightImage.style.setProperty("--x", `${currentX}%`);
+      spotlightImage.style.setProperty("--y", `${currentY}%`);
+      requestAnimationFrame(animateSpotlight);
+    }
+    requestAnimationFrame(animateSpotlight);
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((item) => revealObserver.observe(item));
+
+    const menuToggle = document.querySelector(".menu-toggle");
+    const mobileMenu = document.querySelector(".mobile-menu");
+    menuToggle.addEventListener("click", () => {
+      const open = mobileMenu.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.textContent = open ? "CLOSE" : "MENU";
+      document.body.style.overflow = open ? "hidden" : "";
+    });
+    mobileMenu.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+      mobileMenu.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.textContent = "MENU";
+      document.body.style.overflow = "";
+    }));
+
+    document.querySelector("#year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
