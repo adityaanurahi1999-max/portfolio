@@ -31,6 +31,19 @@
     body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); }
     a { color: inherit; text-decoration: none; }
 
+    #scene-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 700ms ease;
+    }
+    body.scene-active #scene-canvas { opacity: 1; }
+    main { position: relative; z-index: 1; }
+
     .hero {
       position: relative;
       min-height: 100svh;
@@ -159,12 +172,21 @@
     .metric strong { display: block; font-family: var(--mono); font-size: clamp(20px, 2vw, 28px); color: var(--accent); }
     .metric span { display: block; margin-top: 5px; color: var(--muted); font-family: var(--mono); font-size: 9px; text-transform: uppercase; letter-spacing: .08em; }
 
-    .section { border-top: 1px solid var(--line); padding: 110px clamp(24px, 7vw, 108px); }
-    .section-inner { max-width: 1180px; margin: 0 auto; }
+    .section { position: relative; border-top: 1px solid var(--line); padding: 110px clamp(24px, 7vw, 108px); }
+    .section-inner { position: relative; max-width: 1180px; margin: 0 auto; }
+    #impact, #stack { background: linear-gradient(90deg, rgba(9,11,13,.92), rgba(9,11,13,.58) 72%, rgba(9,11,13,.82)); }
+    #impact::before, #stack::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-left: 1px solid rgba(142,240,194,.08);
+      margin-left: clamp(24px, 7vw, 108px);
+      pointer-events: none;
+    }
     .kicker { margin: 0 0 18px; color: var(--accent); font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .14em; }
     .section h2 { max-width: 760px; margin: 0; font-size: clamp(42px, 6vw, 74px); line-height: 1; letter-spacing: -.045em; }
 
-    .impact-grid { display: grid; grid-template-columns: 1fr 1fr; margin-top: 58px; border-top: 1px solid var(--line); }
+    .impact-grid { display: grid; grid-template-columns: 1fr 1fr; margin-top: 58px; border-top: 1px solid var(--line); background: rgba(9,11,13,.42); backdrop-filter: blur(3px); transform: translateY(var(--scene-drift, 0px)); transition: transform 120ms linear; }
     .impact { padding: 34px 34px 38px 0; border-bottom: 1px solid var(--line); }
     .impact:nth-child(odd) { border-right: 1px solid var(--line); }
     .impact:nth-child(even) { padding-left: 34px; }
@@ -175,14 +197,14 @@
     .tag { padding: 7px 9px; border: 1px solid var(--line); color: #bcc5c2; font-family: var(--mono); font-size: 10px; }
 
     .highlights { background: var(--panel); }
-    .highlight-grid { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 58px; border: 1px solid var(--line); }
+    .highlight-grid { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 58px; border: 1px solid var(--line); background: rgba(9,11,13,.78); backdrop-filter: blur(8px); transform: translateY(var(--scene-drift, 0px)); transition: transform 120ms linear; }
     .highlight { min-height: 260px; padding: 28px; border-right: 1px solid var(--line); }
     .highlight:last-child { border-right: 0; }
     .highlight strong { display: block; margin: 58px 0 12px; color: var(--accent); font-family: var(--mono); font-size: 42px; }
     .highlight h3 { margin: 0 0 12px; font-size: 18px; }
     .highlight p { margin: 0; color: var(--muted); line-height: 1.6; }
 
-    .stack-grid { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 58px; border-top: 1px solid var(--line); }
+    .stack-grid { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 58px; border-top: 1px solid var(--line); background: rgba(9,11,13,.54); backdrop-filter: blur(5px); transform: translateY(var(--scene-drift, 0px)); transition: transform 120ms linear; }
     .stack-column { padding: 26px 24px 30px 0; border-right: 1px solid var(--line); }
     .stack-column:not(:first-child) { padding-left: 24px; }
     .stack-column:last-child { border-right: 0; }
@@ -236,6 +258,7 @@
   </style>
 </head>
 <body>
+  <canvas id="scene-canvas" aria-hidden="true"></canvas>
   <main>
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero-fallback"></div>
@@ -462,6 +485,223 @@
     }));
 
     document.querySelector("#year").textContent = new Date().getFullYear();
+  </script>
+
+  <script type="module">
+    import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js";
+
+    const canvas = document.querySelector("#scene-canvas");
+    const chapters = ["impact", "highlights", "stack", "contact"]
+      .map((id) => document.querySelector(`#${id}`))
+      .filter(Boolean);
+
+    if (canvas && chapters.length) {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x090b0d, 0.055);
+
+      const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+      camera.position.set(5.8, 1.1, 8.5);
+
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setClearColor(0x090b0d, 0);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+      const root = new THREE.Group();
+      root.position.set(2.2, 0, 0);
+      scene.add(root);
+
+      const coreGeometry = new THREE.IcosahedronGeometry(1.18, 2);
+      const core = new THREE.Mesh(
+        coreGeometry,
+        new THREE.MeshPhysicalMaterial({
+          color: 0x10191a,
+          metalness: 0.72,
+          roughness: 0.28,
+          transparent: true,
+          opacity: 0.88,
+          clearcoat: 0.7
+        })
+      );
+      root.add(core);
+
+      const edgeGeometry = new THREE.EdgesGeometry(coreGeometry, 24);
+      const wire = new THREE.LineSegments(
+        edgeGeometry,
+        new THREE.LineBasicMaterial({ color: 0x8ef0c2, transparent: true, opacity: 0.38 })
+      );
+      root.add(wire);
+
+      const rings = [];
+      const ringData = [
+        [1.72, 0.18, 0.12, 0x8ef0c2],
+        [2.08, 1.18, 0.48, 0x6db7ff],
+        [2.42, 0.62, 1.02, 0x93aaa2]
+      ];
+      ringData.forEach(([radius, rx, ry, color]) => {
+        const ring = new THREE.Mesh(
+          new THREE.TorusGeometry(radius, 0.012, 6, 96),
+          new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.55 })
+        );
+        ring.rotation.set(rx, ry, rx * 0.45);
+        rings.push(ring);
+        root.add(ring);
+      });
+
+      const nodes = new THREE.Group();
+      const nodeGeometry = new THREE.IcosahedronGeometry(0.055, 1);
+      const nodeMaterial = new THREE.MeshBasicMaterial({ color: 0xcfffe9 });
+      const nodePositions = [];
+      for (let i = 0; i < 18; i++) {
+        const phi = Math.acos(1 - (2 * (i + 0.5)) / 18);
+        const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+        const radius = 2.05;
+        const node = new THREE.Mesh(nodeGeometry, nodeMaterial);
+        node.position.set(
+          Math.cos(theta) * Math.sin(phi) * radius,
+          Math.cos(phi) * radius,
+          Math.sin(theta) * Math.sin(phi) * radius
+        );
+        nodePositions.push(node.position.clone());
+        nodes.add(node);
+      }
+
+      const linkPositions = [];
+      nodePositions.forEach((position, index) => {
+        const next = nodePositions[(index + 5) % nodePositions.length];
+        linkPositions.push(position.x, position.y, position.z, next.x, next.y, next.z);
+      });
+      const linkGeometry = new THREE.BufferGeometry();
+      linkGeometry.setAttribute("position", new THREE.Float32BufferAttribute(linkPositions, 3));
+      const links = new THREE.LineSegments(linkGeometry, new THREE.LineBasicMaterial({ color: 0x6db7ff, transparent: true, opacity: 0.13 }));
+      nodes.add(links);
+      root.add(nodes);
+
+      const particleCount = 220;
+      const particlePositions = new Float32Array(particleCount * 3);
+      for (let i = 0; i < particleCount; i++) {
+        particlePositions[i * 3] = (Math.random() - 0.5) * 12;
+        particlePositions[i * 3 + 1] = (Math.random() - 0.5) * 8;
+        particlePositions[i * 3 + 2] = (Math.random() - 0.5) * 8;
+      }
+      const particleGeometry = new THREE.BufferGeometry();
+      particleGeometry.setAttribute("position", new THREE.BufferAttribute(particlePositions, 3));
+      const particles = new THREE.Points(
+        particleGeometry,
+        new THREE.PointsMaterial({ color: 0x8ef0c2, size: 0.018, transparent: true, opacity: 0.42 })
+      );
+      scene.add(particles);
+
+      scene.add(new THREE.HemisphereLight(0xbfe9d7, 0x090b0d, 1.25));
+      const keyLight = new THREE.DirectionalLight(0x8ef0c2, 3.2);
+      keyLight.position.set(4, 5, 6);
+      scene.add(keyLight);
+      const rimLight = new THREE.DirectionalLight(0x6db7ff, 2.4);
+      rimLight.position.set(-5, -2, 3);
+      scene.add(rimLight);
+
+      let scrollTarget = 0;
+      let scrollCurrent = 0;
+      let canRender = false;
+
+      function clamp01(value) {
+        return Math.max(0, Math.min(1, value));
+      }
+
+      function updateScroll() {
+        const start = chapters[0].offsetTop;
+        const end = chapters[chapters.length - 1].offsetTop + chapters[chapters.length - 1].offsetHeight - window.innerHeight;
+        scrollTarget = clamp01((window.scrollY - start) / Math.max(1, end - start));
+        const sceneInView = window.scrollY >= start - window.innerHeight * 0.15 && window.scrollY <= document.documentElement.scrollHeight - window.innerHeight * 0.5;
+        canRender = sceneInView;
+        document.body.classList.toggle("scene-active", sceneInView);
+
+        chapters.forEach((chapter, index) => {
+          const rect = chapter.getBoundingClientRect();
+          const local = clamp01(1 - Math.abs(rect.top + rect.height * 0.45 - window.innerHeight * 0.5) / (window.innerHeight * 0.9));
+          const drift = reducedMotion ? 0 : (local - 0.5) * -18;
+          chapter.querySelectorAll(".impact-grid, .highlight-grid, .stack-grid").forEach((plate) => {
+            plate.style.setProperty("--scene-drift", `${drift}px`);
+          });
+        });
+      }
+
+      updateScroll();
+      window.addEventListener("scroll", updateScroll, { passive: true });
+
+      const canvasObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          canRender = entry.isIntersecting;
+          document.body.classList.toggle("scene-active", entry.isIntersecting);
+        });
+      }, { rootMargin: "100px" });
+      chapters.forEach((chapter) => canvasObserver.observe(chapter));
+
+      function resize() {
+        const width = window.innerWidth;
+        const height = window.innerHeight;
+        camera.aspect = width / height;
+        camera.fov = width < 700 ? 58 : 42;
+        camera.updateProjectionMatrix();
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setSize(width, height);
+      }
+      window.addEventListener("resize", resize);
+      resize();
+
+      const cameraPath = [
+        new THREE.Vector3(5.8, 1.1, 8.5),
+        new THREE.Vector3(3.7, -0.2, 7.2),
+        new THREE.Vector3(-3.8, 1.8, 7.8),
+        new THREE.Vector3(1.6, 0.2, 6.2)
+      ];
+
+      function lerpValue(a, b, t) { return a + (b - a) * t; }
+
+      function render(time) {
+        requestAnimationFrame(render);
+        if (!canRender) return;
+
+        const damping = reducedMotion ? 1 : 0.075;
+        scrollCurrent += (scrollTarget - scrollCurrent) * damping;
+
+        const segmentCount = cameraPath.length - 1;
+        const scaled = scrollCurrent * segmentCount;
+        const segment = Math.min(segmentCount - 1, Math.floor(scaled));
+        const local = scaled - segment;
+        const eased = reducedMotion ? local : local * local * (3 - 2 * local);
+        const position = new THREE.Vector3().lerpVectors(cameraPath[segment], cameraPath[segment + 1], eased);
+        camera.position.copy(position);
+
+        const lookOffset = new THREE.Vector3(
+          lerpValue(2.2, -1.2, scrollCurrent),
+          lerpValue(0.1, 0.6, scrollCurrent),
+          lerpValue(0, -0.4, scrollCurrent)
+        );
+        camera.lookAt(lookOffset);
+
+        const rotateSpeed = reducedMotion ? 0 : 0.00012;
+        root.rotation.y += rotateSpeed;
+        root.rotation.x = lerpValue(-0.12, 0.18, scrollCurrent);
+        root.position.x = lerpValue(2.2, -1.2, scrollCurrent);
+
+        rings.forEach((ring, index) => {
+          ring.rotation.z += (reducedMotion ? 0 : 0.0014 * (index + 1));
+          ring.rotation.x += (reducedMotion ? 0 : 0.00035 * (index + 1));
+        });
+        nodes.rotation.y = time * (reducedMotion ? 0 : 0.00008);
+        particles.rotation.y = time * (reducedMotion ? 0 : 0.000018);
+
+        wire.material.opacity = lerpValue(0.38, 0.72, scrollCurrent);
+        core.material.opacity = lerpValue(0.88, 0.62, scrollCurrent);
+        core.scale.setScalar(reducedMotion ? 1 : 1 + Math.sin(time * 0.0007) * 0.025);
+
+        renderer.render(scene, camera);
+      }
+      requestAnimationFrame(render);
+    }
   </script>
 </body>
 </html>
