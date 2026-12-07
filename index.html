@@ -46,7 +46,6 @@
     }
     .skip:focus { transform: none; }
 
-    /* Cyberpunk 3D canvas + Kage-inspired vignette & subtle grain */
     #city {
       position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%;
       pointer-events: none;
@@ -100,7 +99,6 @@
     main { position: relative; z-index: 3; }
     .wrap { width: min(var(--wrap), calc(100% - 48px)); margin-inline: auto; }
 
-    /* Kage-style reveal entrance for cards & sections */
     [data-rv] {
       opacity: 0;
       transform: translate3d(0, 24px, 0);
@@ -440,7 +438,6 @@
 
       document.querySelector('#year').textContent = new Date().getFullYear();
 
-      // Subtle procedural film grain (Kage-inspired texture layer)
       if (grainEl && !reduce) {
         const gc = document.createElement('canvas');
         gc.width = 96; gc.height = 96;
@@ -489,7 +486,6 @@
         }, { threshold: .45 });
         stops.forEach(stop => stopObserver.observe(stop));
 
-        // Kage-style card reveal observer
         const rvObserver = new IntersectionObserver(entries => {
           entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -516,7 +512,6 @@
       renderer.setSize(innerWidth, innerHeight);
       renderer.setClearColor(0x05080d, 0);
 
-      // Cyberpunk city layers: background skyline towers, midground blocks, foreground street & neon billboards
       const city = new THREE.Group();
       scene.add(city);
 
@@ -531,7 +526,6 @@
       const random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
       const box = new THREE.BoxGeometry(1, 1, 1);
 
-      // Distant background skyline silhouette
       for (let i = 0; i < (mobile ? 18 : 34); i++) {
         const bw = 9 + random() * 14;
         const bh = 45 + random() * 110;
@@ -544,7 +538,6 @@
         city.add(bgTower);
       }
 
-      // Midground & foreground street blocks with edge outlines and glowing windows
       const rows = mobile ? 14 : 22;
       for (let row = 0; row < rows; row++) {
         const z = -row * 12 - 5;
