@@ -10,6 +10,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+    }
+  }
+  </script>
   <style>
     :root {
       color-scheme: dark;
@@ -429,11 +437,11 @@
   </footer>
 
   <script type="module">
-    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js';
-    import { EffectComposer } from 'https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/postprocessing/EffectComposer.js';
-    import { RenderPass } from 'https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/postprocessing/RenderPass.js';
-    import { UnrealBloomPass } from 'https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/postprocessing/UnrealBloomPass.js';
-    import { OutputPass } from 'https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/postprocessing/OutputPass.js';
+    import * as THREE from 'three';
+    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+    import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
     const debugBox = document.querySelector('#debug-status');
     const logIssue = msg => {
@@ -540,7 +548,6 @@
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.05;
 
-      // Post-processing pipeline: RenderPass -> UnrealBloomPass -> OutputPass
       const composer = new EffectComposer(renderer);
       composer.setPixelRatio(pixelRatio);
       composer.setSize(innerWidth, innerHeight);
@@ -559,7 +566,6 @@
       const outputPass = new OutputPass();
       composer.addPass(outputPass);
 
-      // Background image (`./backgropund.jpg`) integrated as atmospheric sky/canyon planes
       const textureLoader = new THREE.TextureLoader();
       const parallaxPlanes = [];
 
@@ -597,12 +603,10 @@
         );
       }
 
-      // Camera-locked distant skyline backdrop + deeper canyon planes along the spline
       addImagePlane({ file: 'backgropund.jpg', w: 120, h: 120, x: 0, y: 8, z: -155, opacity: 0.42, backdrop: true, order: -20 });
       addImagePlane({ file: 'backgropund.jpg', w: 46, h: 68, x: -16, y: 16, z: -65, rotY: 0.22, parallax: 0.25, opacity: 0.34, order: -12 });
       addImagePlane({ file: 'backgropund.jpg', w: 46, h: 68, x: 16, y: 16, z: -95, rotY: -0.22, parallax: 0.25, opacity: 0.34, order: -12 });
 
-      // Procedural city grid & wireframe/dark towers
       const neonGrid = new THREE.GridHelper(320, 80, 0x69e8e1, 0x227882);
       neonGrid.position.set(0, 0, -90);
       neonGrid.material.transparent = true;
@@ -639,48 +643,39 @@
         }
       }
 
-      // 3D Neon Billboards carrying Geejula Anurahi's portfolio data
       function createBillboardTexture({ code, tag, title, lines, accent = '#69e8e1', glow = 'rgba(105, 232, 225, 0.35)' }) {
         const c = document.createElement('canvas');
         c.width = 1024;
         c.height = 640;
         const ctx = c.getContext('2d');
 
-        // Dark glass backing
         const bgGrad = ctx.createLinearGradient(0, 0, 1024, 640);
         bgGrad.addColorStop(0, 'rgba(6, 13, 22, 0.94)');
         bgGrad.addColorStop(1, 'rgba(9, 18, 29, 0.90)');
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, 1024, 640);
 
-        // Subtle scanlines
         ctx.fillStyle = 'rgba(255, 255, 255, 0.025)';
         for (let y = 0; y < 640; y += 6) ctx.fillRect(0, y, 1024, 2);
 
-        // Outer neon frame
         ctx.strokeStyle = accent;
         ctx.lineWidth = 6;
         ctx.strokeRect(24, 24, 976, 592);
 
-        // Top accent bar
         ctx.fillStyle = accent;
         ctx.fillRect(24, 24, 180, 10);
 
-        // Metadata header
         ctx.font = '600 24px "DM Mono", monospace';
         ctx.fillStyle = accent;
         ctx.fillText(`${code}  //  ${tag}`, 56, 86);
 
-        // Main title
         ctx.font = '700 54px "Space Grotesk", sans-serif';
         ctx.fillStyle = '#eef4f3';
         ctx.fillText(title, 56, 168);
 
-        // Divider
         ctx.fillStyle = glow;
         ctx.fillRect(56, 198, 912, 3);
 
-        // Info lines
         ctx.font = '500 32px "Space Grotesk", sans-serif';
         ctx.fillStyle = '#d3e1e2';
         let yPos = 262;
@@ -689,7 +684,6 @@
           yPos += 54;
         }
 
-        // Bottom status strip
         ctx.font = '500 22px "DM Mono", monospace';
         ctx.fillStyle = '#a2e8c1';
         ctx.fillText('GEEJULA ANURAHI · DUBLIN, IE · VERIFIED NODE', 56, 576);
@@ -776,7 +770,6 @@
         plane.position.set(bb.x, bb.y, bb.z);
         plane.rotation.y = bb.rotY;
 
-        // Subtle backing frame
         const frame = new THREE.Mesh(
           new THREE.BoxGeometry(bb.w + 0.24, bb.h + 0.24, 0.16),
           new THREE.MeshStandardMaterial({
@@ -794,7 +787,6 @@
         billboardMeshes.push({ mesh: plane, baseX: bb.x, baseY: bb.y });
       }
 
-      // Rain particles
       const rainCount = reduce ? 0 : (mobile ? 180 : 380);
       const rainPositions = new Float32Array(rainCount * 3);
       for (let i = 0; i < rainCount; i++) {
@@ -818,7 +810,6 @@
       glowB.position.set(8, 12, -35);
       scene.add(glowB);
 
-      // Scroll spline path
       const path = new THREE.CatmullRomCurve3([
         new THREE.Vector3(0, 7.5, 22),
         new THREE.Vector3(-1.5, 8, -15),
