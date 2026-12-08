@@ -8,32 +8,6 @@
 <meta name="theme-color" content="#050C09">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050C09'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23A78BFA' stroke-width='2'/%3E%3C/svg%3E">
 
-<!-- ============ SOCIAL / SEO ============ -->
-<meta property="og:type" content="profile">
-<meta property="og:title" content="Aditya Anurahi — Software Engineer">
-<meta property="og:description" content="Dublin-based Software Engineer & QA Specialist working on FinTech backend systems, reliability, and GenAI.">
-<meta property="og:image" content="front.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Aditya Anurahi — Software Engineer">
-<meta name="twitter:description" content="Dublin-based Software Engineer & QA Specialist working on FinTech backend systems, reliability, and GenAI.">
-<link rel="canonical" href="./">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Aditya Anurahi",
-  "jobTitle": "Software Engineer",
-  "email": "mailto:adityaanurahi1999@gmail.com",
-  "url": "./",
-  "address": { "@type": "PostalAddress", "addressLocality": "Dublin", "addressCountry": "IE" },
-  "sameAs": [
-    "https://github.com/adityaanurahi1999-max",
-    "https://www.linkedin.com/in/adityaanurahi1999/"
-  ],
-  "knowsAbout": ["Java", "Spring Boot", "FinTech", "Site Reliability", "Generative AI"]
-}
-</script>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -43,13 +17,13 @@
 :root{
   --bg-deep:#050C09;
   --ink:#E6F7EE;
-  --ink-65:rgba(230,247,238,.68);
+  --ink-65:rgba(230,247,238,.72);
   --ink-35:rgba(230,247,238,.28);
   --ink-15:rgba(230,247,238,.12);
   --chip-on:#A78BFA;
   --chip-ink:#04110B;
   --drawer:#091611;
-  --page:#06100C;
+  --page:#050C09;
   --band:#0B1B14;
   --mat:#5B3A8E;
   --accent-primary:#A78BFA;
@@ -66,20 +40,19 @@ html,body{
 *,*::before,*::after{box-sizing:border-box}
 button{background:none;border:none;color:inherit;font:inherit;cursor:pointer;min-height:24px}
 a{text-decoration:none;color:inherit}
-img{max-width:100%;display:block}
 ::selection{background:var(--chip-on);color:var(--chip-ink)}
 :focus-visible{outline:2px solid var(--accent-primary);outline-offset:3px}
 
 /* ============================================================= NAV */
 .nav{
-  position:fixed;top:0;left:0;right:0;height:calc(62 * var(--u));z-index:25;
+  position:fixed;top:0;left:0;right:0;height:calc(62 * var(--u));z-index:42;
   display:flex;align-items:center;gap:calc(36 * var(--u));padding:0 calc(28 * var(--u));
   background:linear-gradient(180deg, rgba(5,12,9,.92) 0%, rgba(5,12,9,.55) 65%, rgba(5,12,9,0) 100%);
   pointer-events:none;
 }
 .nav > *{pointer-events:auto}
 .brand{
-  font-family:"Syne",sans-serif;font-weight:700;font-size:max(12px, calc(17 * var(--u)));
+  font-family:"Syne",sans-serif;font-weight:700;font-size:max(13px, calc(17 * var(--u)));
   letter-spacing:.04em;white-space:nowrap;color:var(--ink);
 }
 .nav-links{display:flex;gap:calc(24 * var(--u));font-family:"IBM Plex Mono",monospace;font-size:max(11px, calc(12.5 * var(--u)));color:var(--ink-65)}
@@ -118,6 +91,7 @@ img{max-width:100%;display:block}
   color:var(--accent-primary);animation:pulse 1.6s infinite;transition:opacity .3s;
 }
 #veil.lift .veil-label{opacity:0}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 
 /* ============================================================= HUD */
 .hud{position:fixed;inset:0;z-index:20;pointer-events:none;transition:opacity .3s ease}
@@ -202,156 +176,173 @@ h1.display .line:nth-child(2) > span{transition-delay:.06s}
 }
 #open-pill.show{opacity:1}
 
-/* ============================================================= SCREEN-READER CHAPTER INDEX */
-.sr-index{
-  position:fixed; inset:auto auto 0 0; z-index:30;
-  width:1px;height:1px;overflow:hidden;clip-path:inset(50%);
-}
-.sr-index:focus-within{
-  width:auto;height:auto;clip-path:none;overflow:visible;
-  left:calc(28*var(--u)); bottom:calc(28*var(--u));
-  background:var(--drawer);border:1px solid var(--accent-primary);
-  border-radius:8px;padding:14px 18px;box-shadow:0 18px 50px rgba(0,0,0,.6);
-}
-.sr-index ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-.sr-index button{
-  font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-65);
-  text-align:left;padding:6px 4px;
-}
-.sr-index button:hover,.sr-index button:focus-visible{color:var(--accent-primary)}
-
-/* ============================================================= DOSSIER */
+/* ============================================================= SPATIAL DOSSIER (FULLSCREEN PARTICLE PORTRAIT + SCATTERED ZOOM TILES) */
 #dossier{
-  position:fixed;inset:0;z-index:35;background:var(--page);overflow-y:auto;
-  opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s;
-  overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--mat) transparent;
+  position:fixed;inset:0;z-index:35;background:var(--page);overflow:hidden;
+  opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s;
 }
 #dossier.open{opacity:1;visibility:visible}
-.dossier-inner{
-  max-width:calc(1320 * var(--w));margin:0 auto;padding:calc(72 * var(--w)) calc(48 * var(--w)) calc(56 * var(--w));
-  display:grid;grid-template-columns:calc(440 * var(--w)) 1fr;gap:calc(56 * var(--w));
-}
-.dossier-left{position:sticky;top:calc(72 * var(--w));align-self:start;width:100%}
-.dossier-portrait{
-  width:100%;max-width:calc(380 * var(--w));aspect-ratio:3/4;border:4px solid var(--mat);
-  outline:1px solid var(--ink-35);position:relative;
-  background:#07140E;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.65);
-}
-/* Particle portrait fills this box; the reticles sit above the canvas */
-.dossier-portrait canvas.particle-portrait-canvas{
-  position:absolute;inset:0;width:100%!important;height:100%!important;
-  display:block;z-index:1;
-}
-.dossier-portrait .reticle{position:absolute;width:14px;height:14px;border:1.5px solid var(--accent-primary);z-index:2}
-.dossier-portrait .r1{top:8px;left:8px;border-right:none;border-bottom:none}
-.dossier-portrait .r2{top:8px;right:8px;border-left:none;border-bottom:none}
-.dossier-portrait .r3{bottom:8px;left:8px;border-right:none;border-top:none}
-.dossier-portrait .r4{bottom:8px;right:8px;border-left:none;border-top:none}
-.portrait-meta{
-  margin-top:calc(20 * var(--w));max-width:calc(380 * var(--w));display:flex;align-items:center;justify-content:space-between;
-  font-family:"IBM Plex Mono",monospace;font-size:max(11px, calc(10 * var(--w)));color:var(--ink-65);
-  letter-spacing:.08em;text-transform:uppercase;gap:calc(10 * var(--w));flex-wrap:wrap;
-}
-.portrait-meta .status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent-primary);
-  box-shadow:0 0 10px var(--accent-primary);margin-right:6px;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-.back-3d{
-  border:1px solid var(--ink-35);border-radius:99px;padding:6px 14px;min-height:30px;
-  display:inline-flex;align-items:center;background:var(--band);transition:border-color .2s,background .2s,color .2s;
-}
-.back-3d:hover{border-color:var(--accent-primary);background:var(--accent-primary);color:var(--btn-ink)}
 
-.dossier-right{padding-top:calc(4 * var(--w))}
+/* Fullscreen Particle Canvas Stage */
+#particle-stage{
+  position:absolute;inset:0;width:100vw;height:100vh;z-index:1;
+  background:radial-gradient(circle at 50% 45%, #0e1a16 0%, #050C09 78%);
+}
+#particle-stage canvas{
+  display:block;width:100%!important;height:100%!important;
+}
+
+/* Vignette so floating tiles stay ultra-legible */
+.dossier-vignette{
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:radial-gradient(circle at 50% 50%, rgba(5,12,9,0.08) 25%, rgba(5,12,9,0.72) 100%);
+}
+
+/* Top-left chapter header overlay */
+.dossier-header-hud{
+  position:fixed;top:calc(74 * var(--u));left:calc(28 * var(--u));z-index:15;
+  pointer-events:none;max-width:460px;
+  transition:opacity .4s ease, transform .4s ease;
+}
+#dossier.tile-zoomed .dossier-header-hud{
+  opacity:0.25;transform:translateY(-8px);
+}
 .dossier-code{
-  font-family:"IBM Plex Mono",monospace;font-size:max(11px, calc(11 * var(--w)));
-  color:var(--accent-primary);font-weight:500;letter-spacing:.12em;margin:0 0 calc(12 * var(--w));
+  font-family:"IBM Plex Mono",monospace;font-size:11px;
+  color:var(--accent-primary);font-weight:600;letter-spacing:.14em;margin:0 0 6px;
 }
 .dossier-title{
-  font-family:"Syne",sans-serif;font-weight:700;font-size:calc(42 * var(--w));
-  text-transform:uppercase;line-height:1.05;margin:0 0 calc(10 * var(--w));color:var(--ink);
+  font-family:"Syne",sans-serif;font-weight:700;font-size:clamp(26px, 3vw, 42px);
+  text-transform:uppercase;line-height:1.02;margin:0 0 6px;color:var(--ink);
+  text-shadow:0 4px 24px rgba(0,0,0,0.85);
 }
 .dossier-role{
-  font-family:"Newsreader",serif;font-style:italic;font-size:calc(20 * var(--w));
-  color:var(--accent-secondary);font-weight:500;margin:0 0 calc(22 * var(--w));
+  font-family:"Newsreader",serif;font-style:italic;font-size:17px;
+  color:var(--accent-primary);margin:0;text-shadow:0 2px 12px rgba(0,0,0,0.9);
 }
-.dossier-lead{
-  font-family:"Newsreader",serif;font-weight:500;font-size:max(15px, calc(17 * var(--w)));
-  color:var(--ink);line-height:1.55;margin:0 0 calc(18 * var(--w));
-  padding-left:16px;border-left:2px solid var(--accent-primary);
-}
-.dossier-body{
-  font-family:"Newsreader",serif;font-size:max(14px, calc(15.5 * var(--w)));
-  color:var(--ink-65);line-height:1.7;margin:0 0 calc(28 * var(--w));
-  white-space:pre-line;
-}
-.chips{display:flex;flex-wrap:wrap;gap:calc(10 * var(--w));margin-bottom:calc(16 * var(--w))}
-.chip{
-  height:34px;padding:0 calc(16 * var(--w));border:1px solid var(--ink-35);border-radius:99px;
-  font-family:"IBM Plex Mono",monospace;font-size:max(11px, calc(10.5 * var(--w)));
-  letter-spacing:.06em;color:var(--ink-65);display:inline-flex;align-items:center;
-  background:var(--band);transition:all .2s;white-space:nowrap;min-height:34px;
-}
-.chip:hover{border-color:var(--accent-primary);color:var(--ink)}
-.chip.selected{background:var(--chip-on);color:var(--chip-ink);border-color:var(--chip-on);font-weight:600}
-.chip:focus-visible{outline-offset:-3px}
-.chip-output{
-  border:1px solid var(--ink-15);background:var(--band);border-radius:6px;
-  padding:calc(18 * var(--w));margin-bottom:calc(24 * var(--w));min-height:calc(84 * var(--w));
-  font-family:"Newsreader",serif;font-size:max(14px, calc(15.5 * var(--w)));color:var(--ink);
-  line-height:1.6;transition:opacity .2s;
-}
-.chip-output b{color:var(--accent-primary);font-family:"IBM Plex Mono",monospace;font-size:.82em;text-transform:uppercase}
-.open-drawer-btn{
-  width:100%;height:50px;background:var(--ink);color:var(--btn-ink);border-radius:4px;
-  font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:max(12px, calc(12 * var(--w)));
-  text-transform:uppercase;letter-spacing:.1em;margin-bottom:calc(28 * var(--w));
-  transition:background .2s;
-}
-.open-drawer-btn:hover{background:var(--chip-on)}
-.accordion{border-top:1px solid var(--ink-35)}
-.acc-row{border-bottom:1px solid var(--ink-35)}
-.acc-head{
-  width:100%;display:flex;align-items:center;justify-content:space-between;
-  padding:calc(16 * var(--w)) 0;font-family:"Syne",sans-serif;font-weight:600;
-  font-size:max(14px, calc(15 * var(--w)));text-transform:uppercase;letter-spacing:.04em;
-  color:var(--ink);text-align:left;transition:color .2s;min-height:44px;
-}
-.acc-head:hover{color:var(--accent-primary)}
-.acc-ind{font-family:"IBM Plex Mono",monospace;font-size:18px;transition:transform .3s;color:var(--accent-primary)}
-.acc-row.open .acc-ind{transform:rotate(45deg)}
-.acc-body{height:0;overflow:hidden;transition:height .3s ease}
-.acc-body-inner{
-  padding:0 0 calc(16 * var(--w));font-family:"Newsreader",serif;
-  font-size:max(14px, calc(15 * var(--w)));color:var(--ink-65);line-height:1.65;
-}
-.acc-body-inner ul{margin:0;padding-left:18px}
 
-.dossier-strip{
-  background:var(--band);border-top:1px solid var(--ink-15);padding:calc(44 * var(--w)) calc(48 * var(--w)) calc(80 * var(--w));
+/* Camera Zoom Viewport for Scattered Information Tiles */
+#dossier-camera{
+  position:absolute;inset:0;z-index:6;
+  transform-origin:50% 50%;
+  transition:transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change:transform;
+  pointer-events:none;
 }
-.strip-inner{max-width:calc(1320 * var(--w));margin:0 auto}
-.strip-label{
-  font-family:"Syne",sans-serif;font-weight:700;font-size:calc(28 * var(--w));
-  text-transform:uppercase;margin:0 0 calc(24 * var(--w));color:var(--ink);
+
+/* Scattered Small Information Tiles */
+.scatter-tile{
+  position:absolute;
+  width:230px;
+  background:rgba(7, 19, 14, 0.76);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(167, 139, 250, 0.38);
+  border-radius:8px;
+  padding:14px 16px;
+  color:var(--ink);
+  pointer-events:auto;
+  cursor:pointer;
+  box-shadow:0 14px 38px rgba(0,0,0,0.65), inset 0 0 0 1px rgba(230,247,238,0.04);
+  transition:
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.45s ease,
+    border-color 0.25s ease,
+    background 0.35s ease,
+    box-shadow 0.35s ease;
+  user-select:none;
 }
-.strip-cards{display:flex;gap:calc(18 * var(--w));flex-wrap:wrap}
-.strip-card{
-  width:calc(210 * var(--w));border:1px solid var(--ink-15);background:var(--page);
-  overflow:hidden;text-align:left;display:flex;flex-direction:column;border-radius:4px;
-  transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .2s,box-shadow .2s;
+.scatter-tile:hover{
+  border-color:var(--accent-primary);
+  background:rgba(11, 27, 20, 0.9);
+  box-shadow:0 18px 46px rgba(167, 139, 250, 0.22);
+  z-index:12;
 }
-.strip-card:hover{border-color:var(--chip-on);transform:translateY(calc(-4 * var(--w)));box-shadow:0 12px 28px rgba(0,0,0,.4)}
-.strip-card:focus-visible{outline-offset:-3px}
-.strip-thumb{aspect-ratio:4/3;background-size:cover;background-position:center top;background-color:#07140E}
-.strip-meta{padding:calc(14 * var(--w))}
-.strip-meta .sm-code{font-family:"IBM Plex Mono",monospace;font-size:max(10px, calc(9.5 * var(--w)));color:var(--accent-primary);letter-spacing:.08em}
-.strip-meta .sm-title{font-family:"Syne",sans-serif;font-weight:700;font-size:max(13px, calc(15 * var(--w)));text-transform:uppercase;margin-top:4px;line-height:1.15}
+.scatter-tile .st-tag{
+  font-family:"IBM Plex Mono",monospace;font-size:9.5px;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--accent-primary);
+  display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;
+}
+.scatter-tile .st-title{
+  font-family:"Syne",sans-serif;font-weight:700;font-size:15px;
+  text-transform:uppercase;line-height:1.15;margin:0 0 6px;color:var(--ink);
+}
+.scatter-tile .st-preview{
+  font-family:"Newsreader",serif;font-size:13px;line-height:1.4;
+  color:var(--ink-65);margin:0;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.scatter-tile .st-full{
+  display:none;
+  margin-top:10px;
+  padding-top:10px;
+  border-top:1px solid var(--ink-15);
+  font-family:"Newsreader",serif;font-size:13.5px;line-height:1.58;
+  color:var(--ink);
+  white-space:pre-line;
+  max-height:240px;
+  overflow-y:auto;
+  scrollbar-width:thin;
+  scrollbar-color:var(--mat) transparent;
+}
+.scatter-tile .st-full ul{
+  margin:4px 0 0;padding-left:16px;
+}
+.scatter-tile .st-full li{
+  margin-bottom:4px;
+}
+
+/* Zoomed state on active tile */
+#dossier.tile-zoomed .scatter-tile{
+  opacity:0.14;
+  pointer-events:none;
+  filter:blur(1.5px);
+}
+#dossier.tile-zoomed .scatter-tile.active-zoom{
+  opacity:1;
+  pointer-events:auto;
+  filter:none;
+  width:340px;
+  background:rgba(6, 16, 12, 0.94);
+  border-color:var(--accent-primary);
+  box-shadow:0 24px 70px rgba(0,0,0,0.85), 0 0 30px rgba(167,139,250,0.25);
+  cursor:default;
+  z-index:20;
+}
+#dossier.tile-zoomed .scatter-tile.active-zoom .st-preview{
+  display:none;
+}
+#dossier.tile-zoomed .scatter-tile.active-zoom .st-full{
+  display:block;
+}
+
+/* Unzoom & Dossier Bottom Controls */
+.dossier-controls{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:25;
+  display:flex;align-items:center;gap:10px;
+  background:rgba(6, 16, 12, 0.85);backdrop-filter:blur(10px);
+  border:1px solid var(--ink-35);border-radius:99px;padding:6px 12px;
+  box-shadow:0 12px 32px rgba(0,0,0,0.65);
+}
+.ctrl-pill{
+  height:30px;padding:0 14px;border-radius:99px;
+  font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:500;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--ink);
+  display:inline-flex;align-items:center;gap:6px;
+  transition:background .2s, color .2s, border-color .2s;
+}
+.ctrl-pill:hover{background:var(--accent-primary);color:var(--btn-ink)}
+.ctrl-pill.primary{background:var(--accent-primary);color:var(--btn-ink);font-weight:600}
+.ctrl-pill.primary:hover{background:var(--ink)}
+#unzoom-btn{display:none}
+#dossier.tile-zoomed #unzoom-btn{display:inline-flex}
 
 .close-btn{
-  position:fixed;top:calc(20 * var(--u));right:calc(24 * var(--u));z-index:36;
+  position:fixed;top:calc(72 * var(--u));right:calc(28 * var(--u));z-index:36;
   width:42px;height:42px;min-width:42px;min-height:42px;border-radius:50%;border:1px solid var(--ink-35);
   display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--ink);
-  background:var(--page);box-shadow:0 4px 14px rgba(0,0,0,.4);transition:border-color .2s,background .2s,color .2s;
+  background:rgba(6,16,12,.85);backdrop-filter:blur(6px);
+  box-shadow:0 4px 14px rgba(0,0,0,.4);transition:border-color .2s,background .2s,color .2s;
 }
 .close-btn:hover{border-color:var(--accent-primary);background:var(--accent-primary);color:var(--btn-ink)}
 
@@ -380,7 +371,6 @@ h1.display .line:nth-child(2) > span{transition-delay:.06s}
   text-align:left;transition:border-color .2s,transform .2s,box-shadow .2s;display:flex;flex-direction:column;
 }
 .archive-card:hover{border-color:var(--chip-on);transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.45)}
-.archive-card:focus-visible{outline-offset:-3px}
 .archive-thumb{aspect-ratio:16/10;position:relative;overflow:hidden;background-color:#07140E;background-size:cover;background-position:center top}
 .archive-thumb .at-tag{
   position:absolute;top:10px;left:10px;background:rgba(5,12,9,.9);color:var(--accent-primary);
@@ -403,10 +393,7 @@ h1.display .line:nth-child(2) > span{transition-delay:.06s}
 }
 #drawer.open{transform:translateX(0)}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:calc(28 * var(--w))}
-.drawer-title{
-  font-family:"Syne",sans-serif;font-weight:700;font-size:calc(24 * var(--w));
-  text-transform:uppercase;margin:0;
-}
+.drawer-title{font-family:"Syne",sans-serif;font-weight:700;font-size:calc(24 * var(--w));text-transform:uppercase;margin:0}
 .drawer-close{
   width:36px;height:36px;min-width:36px;min-height:36px;border-radius:50%;border:1px solid var(--ink-35);
   display:flex;align-items:center;justify-content:center;font-size:15px;transition:border-color .2s,background .2s,color .2s;
@@ -458,15 +445,8 @@ h1.display .line:nth-child(2) > span{transition-delay:.06s}
 }
 .drawer-veil.show{opacity:1;visibility:visible}
 
-/* ============================================================= FLYER */
-.flyer{
-  position:fixed;z-index:48;border:3px solid var(--accent-primary);background:#07140E;
-  pointer-events:none;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.75);
-  will-change:transform,opacity;background-size:cover;background-position:center top;
-}
-
 /* ============================================================= MOBILE */
-@media (max-width:819px), (orientation:portrait) and (max-width:1100px) and (max-height:500px){
+@media (max-width:819px){
   :root{--u:1px;--w:1px}
   .nav{height:54px;padding:0 14px;gap:12px}
   .brand{font-size:14px}
@@ -480,22 +460,10 @@ h1.display .line:nth-child(2) > span{transition-delay:.06s}
   .mode-toggle{right:12px;bottom:102px}
   .hero-caption{left:14px;bottom:16px;right:14px;padding:10px 14px}
   h1.display{font-size:clamp(34px, 10.5vw, 64px)}
-  .hero-caption .action{margin-top:10px}
-  .dossier-inner{grid-template-columns:1fr;padding:72px 20px 40px;gap:24px}
-  .dossier-left{position:static;width:100%}
-  .dossier-portrait{width:min(320px,78vw);margin:0 auto}
-  .portrait-meta{width:min(320px,78vw);margin-left:auto;margin-right:auto;justify-content:center}
-  .dossier-title{font-size:30px}
-  .strip-cards{justify-content:center}
-  .strip-card{width:150px}
+  .scatter-tile{width:165px;padding:10px 12px}
+  #dossier.tile-zoomed .scatter-tile.active-zoom{width:min(310px, 88vw)}
   .archive-grid{grid-template-columns:1fr;gap:16px}
   #drawer{width:min(387px,90vw)}
-  #open-pill{transform:translate(-50%,-50%)}
-  .sr-index:focus-within{left:14px;bottom:14px;max-width:calc(100vw - 28px)}
-}
-@media (prefers-reduced-motion: reduce){
-  *{transition-duration:0ms!important;animation:none!important}
-  .kicker > span,h1.display .line > span{transform:none!important}
 }
 </style>
 
@@ -530,11 +498,6 @@ h1.display .line:nth-child(2) > span{transition-delay:.06s}
   </div>
 </header>
 
-<!-- ============ SCREEN-READER CHAPTER INDEX ============ -->
-<nav class="sr-index" aria-label="Chapter index">
-  <ul id="sr-chapters"></ul>
-</nav>
-
 <!-- ============ 3D GALLERY ============ -->
 <main id="gallery">
   <div id="veil"><span class="veil-label">INITIALISING MATRIX</span></div>
@@ -548,7 +511,7 @@ h1.display .line:nth-child(2) > span{transition-delay:.06s}
   </div>
 
   <div class="hint" id="hint">
-    <div class="h-default">SCROLL TO LOCK WALL GLYPHS INTO TILES<br>CLICK A TILE TO FOCUS</div>
+    <div class="h-default">SCROLL TO FORM INFORMATION TILES<br>CLICK A TILE TO FOCUS</div>
     <div class="h-focus">CLICK TILE OR PILL TO OPEN DOSSIER<br>ESC OR CLICK AWAY TO STEP BACK</div>
   </div>
 
@@ -569,39 +532,32 @@ h1.display .line:nth-child(2) > span{transition-delay:.06s}
 
 <div id="open-pill">OPEN DOSSIER</div>
 
-<!-- ============ DOSSIER ============ -->
+<!-- ============ FULLSCREEN DOSSIER WITH PARTICLE PORTRAIT & ZOOMABLE TILES ============ -->
 <section id="dossier" aria-hidden="true" aria-label="Chapter dossier">
-  <button class="close-btn" id="dossier-close" aria-label="Close dossier">✕</button>
-  <div class="dossier-inner">
-    <div class="dossier-left">
-      <div class="dossier-portrait" id="dossier-portrait">
-        <!-- Particle portrait canvas is injected here on open -->
-        <span class="reticle r1"></span><span class="reticle r2"></span>
-        <span class="reticle r3"></span><span class="reticle r4"></span>
-      </div>
-      <div class="portrait-meta">
-        <span id="dossier-meta">CHAPTER 01 / 06</span>
-        <span><span class="status-dot"></span>ACTIVE</span>
-        <button class="back-3d" id="back-3d">BACK TO 3D WALL</button>
-      </div>
-    </div>
-    <div class="dossier-right">
-      <p class="dossier-code" id="dossier-code"></p>
-      <h2 class="dossier-title" id="dossier-title"></h2>
-      <p class="dossier-role" id="dossier-role"></p>
-      <p class="dossier-lead" id="dossier-lead"></p>
-      <p class="dossier-body" id="dossier-body"></p>
-      <div class="chips" id="dossier-chips"></div>
-      <div class="chip-output" id="dossier-output" aria-live="polite"></div>
-      <button class="open-drawer-btn" id="open-drawer-btn">OPEN SIGNAL DRAWER →</button>
-      <div class="accordion" id="dossier-accordion"></div>
-    </div>
+  <!-- Fullscreen Particle Portrait Stage -->
+  <div id="particle-stage"></div>
+  <div class="dossier-vignette"></div>
+
+  <!-- Top Left Chapter Title -->
+  <div class="dossier-header-hud">
+    <p class="dossier-code" id="dossier-code"></p>
+    <h2 class="dossier-title" id="dossier-title"></h2>
+    <p class="dossier-role" id="dossier-role"></p>
   </div>
-  <div class="dossier-strip">
-    <div class="strip-inner">
-      <h3 class="strip-label">CONTINUE THE SEQUENCE</h3>
-      <div class="strip-cards" id="strip-cards"></div>
-    </div>
+
+  <!-- Camera Viewport containing randomly scattered tiles -->
+  <div id="dossier-camera"></div>
+
+  <!-- Close Button -->
+  <button class="close-btn" id="dossier-close" aria-label="Close dossier">✕</button>
+
+  <!-- Bottom Floating Controls -->
+  <div class="dossier-controls">
+    <button class="ctrl-pill primary" id="unzoom-btn">← UNZOOM VIEW</button>
+    <button class="ctrl-pill" id="dossier-prev">← PREV</button>
+    <button class="ctrl-pill" id="dossier-next">NEXT →</button>
+    <button class="ctrl-pill" id="dossier-signal">SIGNAL DRAWER</button>
+    <button class="ctrl-pill" id="back-3d">3D CORRIDOR</button>
   </div>
 </section>
 
@@ -609,7 +565,7 @@ h1.display .line:nth-child(2) > span{transition-delay:.06s}
 <section id="archive" aria-hidden="true" aria-label="Archive">
   <button class="close-btn" id="archive-close" aria-label="Close archive">✕</button>
   <div class="archive-inner">
-    <h2 class="archive-title">ALL CHAPTERS &amp; ARTIFACTS</h2>
+    <h2 class="archive-title">ALL CHAPTERS & ARTIFACTS</h2>
     <p class="archive-sub">CODE MATRIX CORRIDOR // SIX RECORDS</p>
     <div class="archive-grid" id="archive-grid"></div>
   </div>
@@ -647,12 +603,9 @@ import * as THREE from 'three';
 const PORTRAIT_URL = 'front.jpg';
 const NAME = 'ADITYA ANURAHI';
 const EMAIL = 'adityaanurahi1999@gmail.com';
-
 const GLYPH_SET = '0123456789ABCDEF{}[]()<>=+-*/;:_#@$%&アイウエオカキクケコサシスセソタチツテトナニヌネノ';
-
 const TILE_W = 640, TILE_H = 780;
 
-/* ============================================================= CODE THUMBNAILS */
 function makeCodeThumbDataUrl(codeLabel, titleLabel) {
   const c = document.createElement('canvas');
   c.width = 640; c.height = 400;
@@ -702,21 +655,15 @@ const ITEMS = [
     side: 'outer',
     summary: 'Dublin-based Software Engineer bridging high-stakes FinTech backend engineering with a strong QA and reliability foundation.',
     lead: 'Engineering dependable backend systems by day, ensuring zero-downtime reliability by design. Currently open to select roles.',
-    story: `Aditya currently works as a Software Engineer in FinTech (Financial-Crime Compliance), bridging backend development, DevOps, and production reliability. He owns the core Transaction Monitoring platform serving 15,000+ users.
-
-His unique advantage is his evolution: transitioning from a strong Quality Assurance foundation at Optum to building high-stakes, production-grade backend systems. He writes Java/Spring Boot code with a QA engineer's mindset for edge cases, observability, and zero-downtime reliability.
-
-Based in Dublin, Ireland (Stamp 1G). Available for engineering leadership and ambitious product builds.`,
-    tags: ['Overview', 'Architecture', 'Highlights'],
+    story: `Aditya currently works as a Software Engineer in FinTech (Financial-Crime Compliance), bridging backend development, DevOps, and production reliability. He owns the core Transaction Monitoring platform serving 15,000+ users.\n\nHis unique advantage is his evolution: transitioning from a strong Quality Assurance foundation at Optum to building high-stakes, production-grade backend systems. He writes Java/Spring Boot code with a QA engineer's mindset for edge cases, observability, and zero-downtime reliability.\n\nBased in Dublin, Ireland (Stamp 1G). Available for engineering leadership and ambitious product builds.`,
     specs: [
       { label: 'Stack & Craft', items: ['Java · Spring Boot · Python', 'Azure DevOps · Grafana · SonarCloud', 'Selenium · JUnit · Jenkins'] },
       { label: 'Key Takeaways', items: ['15,000+ users served on production FinTech platform', '99.9% availability sustained', '1st place — company-wide GenAI hackathon'] },
-      { label: 'Notes', items: ['Pragmatic automation over theatre', 'Recovery is a design surface', 'Ship the smallest useful thing, then iterate'] }
+      { label: 'Engineering Philosophy', items: ['Pragmatic automation over theatre', 'Recovery is a design surface', 'Ship the smallest useful thing, then iterate'] }
     ],
     highlights: {
       'Overview': 'Software engineer with a dual focus on FinTech backend reliability and creative real-time 3D work.',
-      'Architecture': 'Strong preference for observable, self-recovering services and low-latency interfaces.',
-      'Highlights': 'GenAI hackathon winner. 25-project migration lead. 99.9% uptime sustained.'
+      'Architecture': 'Strong preference for observable, self-recovering services and low-latency interfaces.'
     }
   },
   {
@@ -729,21 +676,15 @@ Based in Dublin, Ireland (Stamp 1G). Available for engineering leadership and am
     side: 'inner',
     summary: 'Identifying critical bugs prior to release and automating UI tests, building the foundation for a production-grade engineering mindset.',
     lead: 'From QA to Backend Engineering. The through-line has always been the same: validate behaviour, understand failure modes, ship with intent.',
-    story: `Aditya's engineering path started in quality assurance at Optum. As a QA Analyst, he worked as a full-time member of the global support and quality engineering team, collaborating closely with senior leadership.
-
-He identified and reported 56 critical bugs prior to release. He developed and maintained 16+ automated UI test scripts using Selenium, JUnit, and Maven, committing daily to the main repository. He also executed functional, performance, stress, unit, integration, sanity, regression, usability, acceptance, and load testing.
-
-He built and maintained Jenkins pipelines to streamline continuous integration and deployment. This foundation shaped everything since: reading code like an incident, designing for failure first, and treating observability as a first-class feature.`,
-    tags: ['Overview', 'Journey', 'Highlights'],
+    story: `Aditya's engineering path started in quality assurance at Optum. As a QA Analyst, he worked as a full-time member of the global support and quality engineering team, collaborating closely with senior leadership.\n\nHe identified and reported 56 critical bugs prior to release. He developed and maintained 16+ automated UI test scripts using Selenium, JUnit, and Maven, committing daily to the main repository.\n\nHe built and maintained Jenkins pipelines to streamline continuous integration and deployment. This foundation shaped everything since: reading code like an incident, designing for failure first, and treating observability as a first-class feature.`,
     specs: [
       { label: 'Stack & Craft', items: ['Selenium · JUnit · TestNG · Maven', 'Jenkins · CI/CD Pipelines', 'Performance/Load Testing · Postman'] },
       { label: 'Key Takeaways', items: ['56 critical bugs found pre-release', '16+ automated UI test scripts', 'Daily commits to main repository'] },
-      { label: 'Notes', items: ['Learn by owning the incident, not just reading about it', 'Write tests that fail for the right reason', 'Document the decision, not just the code'] }
+      { label: 'Field Notes', items: ['Learn by owning the incident, not just reading about it', 'Write tests that fail for the right reason', 'Document the decision, not just the code'] }
     ],
     highlights: {
       'Overview': 'Quality engineering foundation at Optum — always designed for what happens when the happy path breaks.',
-      'Journey': 'QA → FinTech backend → reliability → DevOps → AI tooling.',
-      'Highlights': 'Shipped to 15K+ users. Owned 30+ P2 incidents. Won a GenAI hackathon. Kept 99.9% uptime.'
+      'Journey': 'QA → FinTech backend → reliability → DevOps → AI tooling.'
     }
   },
   {
@@ -756,25 +697,15 @@ He built and maintained Jenkins pipelines to streamline continuous integration a
     side: 'outer',
     summary: 'Designing and shipping production-grade Java/Spring Boot features, owning P2 incidents, and automating enterprise migrations.',
     lead: 'Resilient services, low-latency interfaces, real-time WebGL. The craft sits at the intersection of things that must not break and things that must feel alive.',
-    story: `Current Role: Software Engineer in FinTech (Financial-Crime Compliance).
-
-Core Product: Transaction Monitoring platform — a mission-critical financial-crime compliance system serving 15,000+ users.
-
-Backend Engineering: Designed and shipped 8+ production-grade backend features using Java and Spring Boot, improving functionality, scalability, and maintainability across 12 releases and 20 enhancements.
-
-Production Support & Reliability: Owned production support for 30+ P2 incidents. Performed deep root-cause analysis (RCA) across logs and microservices, collaborating with product managers, architects, and QA engineers to restore service 35% faster, sustain 99.9% platform availability, and reduce recurring production issues by 25%.
-
-DevOps & Tooling: Automated a large-scale enterprise tooling migration of 25 projects, 3,500 work items, and 40 engineering workflows from Jira to Azure DevOps with minimal disruption. Enhanced system observability using Grafana and SonarCloud.`,
-    tags: ['Overview', 'Architecture', 'Highlights'],
+    story: `Core Product: Transaction Monitoring platform — a mission-critical financial-crime compliance system serving 15,000+ users.\n\nBackend Engineering: Designed and shipped 8+ production-grade backend features using Java and Spring Boot across 12 releases and 20 enhancements.\n\nProduction Support & Reliability: Owned production support for 30+ P2 incidents. Performed deep root-cause analysis across logs and microservices to restore service 35% faster, sustain 99.9% platform availability, and reduce recurring production issues by 25%.\n\nDevOps & Tooling: Automated a large-scale enterprise tooling migration of 25 projects, 3,500 work items, and 40 engineering workflows from Jira to Azure DevOps.`,
     specs: [
-      { label: 'Stack & Craft', items: ['Java · Spring Boot · REST · microservices', 'Azure DevOps · Grafana · SonarCloud', 'CI/CD pipelines · observability'] },
+      { label: 'Stack & Craft', items: ['Java · Spring Boot · REST · Microservices', 'Azure DevOps · Grafana · SonarCloud', 'CI/CD Pipelines · Observability'] },
       { label: 'Key Takeaways', items: ['Distributed services tuned for failure and recovery', '35% faster incident resolution', 'Zero-downtime release cadence'] },
-      { label: 'Notes', items: ['Fail visible, recover fast', 'Optimize for the failure case first', 'Make the demo the product'] }
+      { label: 'Field Notes', items: ['Fail visible, recover fast', 'Optimize for the failure case first', 'Make the demo the product'] }
     ],
     highlights: {
       'Overview': 'Full-stack engineering — production Java services underneath, real-time WebGL on top.',
-      'Architecture': 'Event-driven microservices with clear contracts and health-check-driven rollout.',
-      'Highlights': '25-project migration automated. First-place GenAI hackathon. Zero-downtime releases.'
+      'Architecture': 'Event-driven microservices with clear contracts and health-check-driven rollout.'
     }
   },
   {
@@ -787,23 +718,15 @@ DevOps & Tooling: Automated a large-scale enterprise tooling migration of 25 pro
     side: 'inner',
     summary: 'Pioneering GenAI-assisted development, winning 1st place in a hackathon, and delivering across 15 agile sprints.',
     lead: 'The artifacts: production platforms, migration engines, GenAI workflow tools, and a cascading code-wall portfolio.',
-    story: `Agile Delivery & GenAI Innovation: Delivered across 15 agile sprints with a 95% on-time delivery rate via rigorous code reviews, test automation, and release management.
-
-Pioneered Generative AI-assisted development workflows, cutting implementation time by 20% on targeted tasks — an initiative that won 1st Place in the company-wide Generative AI Hackathon.
-
-Enterprise Migration: Automated a large-scale tooling migration of 25 projects, 3,500 work items, and 40 workflows.
-
-Creative work: A single-file three.js narrative engine dressed as a living cascading code corridor where wall glyphs assemble into readable chapter tiles as you scroll.`,
-    tags: ['Overview', 'Architecture', 'Highlights'],
+    story: `Agile Delivery & GenAI Innovation: Delivered across 15 agile sprints with a 95% on-time delivery rate via rigorous code reviews, test automation, and release management.\n\nPioneered Generative AI-assisted development workflows, cutting implementation time by 20% on targeted tasks — an initiative that won 1st Place in the company-wide Generative AI Hackathon.\n\nEnterprise Migration: Automated a large-scale tooling migration of 25 projects, 3,500 work items, and 40 workflows.`,
     specs: [
-      { label: 'Stack & Craft', items: ['Generative AI Workflows', 'Jira → DevOps migration engine', 'three.js portfolio · Java'] },
+      { label: 'Stack & Craft', items: ['Generative AI Workflows', 'Jira → DevOps Migration Engine', 'Three.js Portfolio · Java'] },
       { label: 'Key Takeaways', items: ['1st place — company-wide GenAI hackathon', '20% reduction in implementation time', '95% on-time delivery rate'] },
-      { label: 'Notes', items: ['Measure before optimizing', 'Every migration is a test suite in disguise', 'The portfolio should be the demo'] }
+      { label: 'Field Notes', items: ['Measure before optimizing', 'Every migration is a test suite in disguise', 'The portfolio should be the demo'] }
     ],
     highlights: {
       'Overview': 'Flagship case studies — each one a shipped artifact, not a prototype.',
-      'Architecture': 'Migration engines, GenAI assistants, real-time 3D narrative systems.',
-      'Highlights': '15K+ users. 3,500 work items migrated. 1st-place GenAI. This portfolio.'
+      'Architecture': 'Migration engines, GenAI assistants, real-time 3D narrative systems.'
     }
   },
   {
@@ -816,28 +739,15 @@ Creative work: A single-file three.js narrative engine dressed as a living casca
     side: 'outer',
     summary: 'College Cricket Team Captain, short film producer, theatre arts, and national ranks in Cyber Olympiad.',
     lead: 'Atmosphere is not decoration. It is the difference between a UI that works and one that feels inevitable.',
-    story: `Aditya brings a creative and analytical edge to everything he does.
-
-Leadership & Teamwork: College Cricket Team Captain (2020).
-
-Creative Arts: Produced short films and completed formal training in theatre arts (2019).
-
-Analytical & Athletic: All-India Rank in the Unified Cyber Olympiad (2013); Gold Medalist in District-level Swimming (2012).
-
-Education:
-Higher Diploma in Computing at Griffith College Dublin, Ireland (2022 – 2024).
-Bachelor of Technology in Mechanical Engineering (7.3/10) at Gokaraju Rangaraju Institute of Engineering and Technology (2016 – 2021).
-Major Project: Non-destructive evaluation of weld defects using visual, liquid penetrant, ultrasonic, and radiographic examinations.`,
-    tags: ['Overview', 'Aesthetics', 'Highlights'],
+    story: `Leadership & Teamwork: College Cricket Team Captain (2020).\n\nCreative Arts: Produced short films and completed formal training in theatre arts (2019).\n\nAnalytical & Athletic: All-India Rank in the Unified Cyber Olympiad (2013); Gold Medalist in District-level Swimming (2012).\n\nEducation:\nHigher Diploma in Computing at Griffith College Dublin, Ireland (2022 – 2024).\nB.Tech in Mechanical Engineering (7.3/10) at GRIET (2016 – 2021).`,
     specs: [
-      { label: 'Stack & Craft', items: ['Griffith College Dublin (Higher Diploma)', 'GRIET (B.Tech Mechanical Engineering)', 'Theatre Arts & Film Production'] },
+      { label: 'Education & Arts', items: ['Griffith College Dublin (Higher Diploma)', 'GRIET (B.Tech Mechanical Engineering)', 'Theatre Arts & Film Production'] },
       { label: 'Key Takeaways', items: ['Cricket Team Captain', 'All-India Rank in Cyber Olympiad', 'Gold Medalist in Swimming'] },
-      { label: 'Notes', items: ['Design the reaction, not just the render', 'Restraint is the hardest skill', 'Perfection is a moving target — ship when it hurts'] }
+      { label: 'Creative Notes', items: ['Design the reaction, not just the render', 'Restraint is the hardest skill', 'Ship when it hurts'] }
     ],
     highlights: {
       'Overview': 'Aesthetic decisions as engineering decisions — how mood shapes usability.',
-      'Aesthetics': 'Luminous code walls, self-assembling glyph tiles, curved geometry, punctuated motion.',
-      'Highlights': 'Cricket Captain. Film Producer. Cyber Olympiad Rank.'
+      'Aesthetics': 'Luminous code walls, self-assembling glyph tiles, curved geometry, punctuated motion.'
     }
   },
   {
@@ -850,24 +760,15 @@ Major Project: Non-destructive evaluation of weld defects using visual, liquid p
     side: 'inner',
     summary: 'Available for engineering leadership, creative technology collaborations, and ambitious product builds.',
     lead: 'Open channel. If you are building something ambitious and want an engineer who cares about the failure case as much as the pitch, send a signal.',
-    story: `Aditya is interested in roles and collaborations that mix engineering rigor with genuine craft. Engineering leadership where reliability matters. Creative technology partnerships from prototype through production. Ambitious product builds that have to work in production, not just in a demo.
-
-He is based in Dublin, Ireland and holds a Stamp 1G visa.
-
-If any of that sounds like your world, the drawer on the right is where the conversation starts. Direct email is also fine — he reads everything.
-
-Email: adityaanurahi1999@gmail.com
-Phone: +353 89 942 9793`,
-    tags: ['Overview', 'Collaboration', 'Highlights'],
+    story: `Aditya is interested in roles and collaborations that mix engineering rigor with genuine craft: engineering leadership where reliability matters, creative technology partnerships, and ambitious product builds.\n\nBased in Dublin, Ireland (Stamp 1G visa).\n\nEmail: adityaanurahi1999@gmail.com\nPhone: +353 89 942 9793`,
     specs: [
-      { label: 'Stack & Craft', items: ['Full-stack product engineering', 'Reliability · incident response · team mentoring', 'Creative technology direction'] },
-      { label: 'Key Takeaways', items: ['Available for select engagements', 'Based in Dublin · remote-friendly', 'Direct contact preferred'] },
-      { label: 'Notes', items: ['Clarity over cleverness', 'Leave the codebase better than you found it', 'Recovery is a design surface'] }
+      { label: 'Focus Areas', items: ['Full-stack product engineering', 'Reliability · incident response · team mentoring', 'Creative technology direction'] },
+      { label: 'Availability', items: ['Available for select engagements', 'Based in Dublin · remote-friendly', 'Direct contact preferred'] },
+      { label: 'Principles', items: ['Clarity over cleverness', 'Leave the codebase better than you found it', 'Recovery is a design surface'] }
     ],
     highlights: {
       'Overview': 'Open to engineering leadership, creative tech collaborations, and ambitious builds.',
-      'Collaboration': 'Best fit: teams that care about reliability and craft.',
-      'Highlights': 'Dublin-based. Remote-friendly. Direct contact preferred.'
+      'Collaboration': 'Best fit: teams that care about reliability and craft.'
     }
   }
 ];
@@ -879,7 +780,7 @@ const easeOutQuart = t=>1-Math.pow(1-t,4);
 const easeOutCubic = t=>1-Math.pow(1-t,3);
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const smallScreen = window.matchMedia('(max-width: 819px), (orientation:portrait) and (max-width: 1100px) and (max-height: 500px)');
+const smallScreen = window.matchMedia('(max-width: 819px)');
 const isMobile = () => smallScreen.matches;
 
 /* ============================================================= DOM REFS */
@@ -891,6 +792,7 @@ const backdropBtn = document.getElementById('backdrop-btn');
 const hint = document.getElementById('hint');
 const openPill = document.getElementById('open-pill');
 const dossier = document.getElementById('dossier');
+const dossierCamera = document.getElementById('dossier-camera');
 const archive = document.getElementById('archive');
 const drawer = document.getElementById('drawer');
 const drawerVeil = document.getElementById('drawer-veil');
@@ -903,7 +805,6 @@ const R_INNER = 12.2;
 const H = 6.2;
 const WALK_START = 0.30;
 const WALK_END = -4.30;
-
 const itemTheta = (i) => -i * 0.8;
 
 const getWalkPose = (th) => {
@@ -932,9 +833,7 @@ const getFocusPose = (index) => {
   const cardR = isOuter ? 17.75 : 12.35;
   const camR = isOuter ? cardR - offset : cardR + offset;
   const y = 2.05;
-  const cardPos = new THREE.Vector3(
-    cardR * Math.cos(th), 2.05, cardR * Math.sin(th)
-  );
+  const cardPos = new THREE.Vector3(cardR * Math.cos(th), 2.05, cardR * Math.sin(th));
   return {
     pos: new THREE.Vector3(camR * Math.cos(th), y, camR * Math.sin(th)),
     look: cardPos
@@ -956,34 +855,9 @@ const camState = {
 let renderer, scene, camera, clock, raycaster, pointerNDC;
 const cards = [];
 const glyphCards = [];
-let rainLayers = [];     // [{ canvas, ctx, cols, rows, drops, grid, texture, mesh, speed, alpha, fontHead }]
-let portraitImg = null;  // HTMLImageElement once loaded
+let rainLayers = [];
+let portraitImg = null;
 let particlePortrait = null;
-
-function applyCoverFit(tex, aspect, anchorTop = false) {
-  if (!tex.image) return;
-  const iw = tex.image.width || 4, ih = tex.image.height || 4;
-  const imgAspect = iw / ih;
-  tex.repeat.set(1,1); tex.offset.set(0,0);
-  if (imgAspect > aspect) {
-    tex.repeat.x = aspect / imgAspect;
-    tex.offset.x = (1 - tex.repeat.x) / 2;
-  } else {
-    tex.repeat.y = imgAspect / aspect;
-    tex.offset.y = anchorTop ? (1 - tex.repeat.y) : (1 - tex.repeat.y) / 2;
-  }
-}
-
-function loadMaterialTexture(material, url, aspect, anchorTop = false) {
-  new THREE.TextureLoader().load(url, (tex) => {
-    tex.colorSpace = THREE.SRGBColorSpace;
-    if (renderer) tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-    applyCoverFit(tex, aspect, anchorTop);
-    material.map = tex;
-    material.color.setHex(0xffffff);
-    material.needsUpdate = true;
-  }, undefined, () => {});
-}
 
 function makeHaloTexture() {
   const c = document.createElement('canvas'); c.width = 256; c.height = 256;
@@ -1019,17 +893,21 @@ function makeFloorTexture() {
   return tex;
 }
 
-/* ============================================================= CASCADING CODE WALL — PURPLE, LAYERED */
-// Three independent rain layers at different depths/speeds. Each layer is a
-// seamless canvas that scrolls its own glyph columns downward. The layers
-// share the same GLYPH_SET and drop logic but differ in font size, palette,
-// opacity, and speed — giving a parallax "Terminal Rain" feel.
+/* ============================================================= CASCADING CODE WALL */
 const RAIN_PALETTES = [
-  // Head (brightest), trail, body (dimmest)
   { head: '#D9C7FF', trail: '#B794F6', body: 'rgba(109, 75, 184, 0.30)' },
   { head: '#C4B5FD', trail: '#A78BFA', body: 'rgba(88, 60, 150, 0.26)' },
   { head: '#A78BFA', trail: '#8B5CF6', body: 'rgba(64, 44, 110, 0.22)' }
 ];
+
+function hexToRgb(hex) {
+  const h = hex.replace('#','');
+  return {
+    r: parseInt(h.substring(0,2),16),
+    g: parseInt(h.substring(2,4),16),
+    b: parseInt(h.substring(4,6),16)
+  };
+}
 
 function createRainLayer(opts) {
   const { width, height, cellW, cellH, fontHead, fontBody, palette } = opts;
@@ -1063,14 +941,11 @@ function createRainLayer(opts) {
     accum: 0,
     densitySkip: opts.densitySkip ?? 2,
     glowHeight: opts.glowHeight ?? 0.22,
-    clearAlpha: opts.clearAlpha ?? 0.78,
+    clearAlpha: opts.clearAlpha ?? 0.78
   };
 }
 
 function createCodeWallSystem() {
-  // Layer 0: far background — large, slow, sparse
-  // Layer 1: mid — medium
-  // Layer 2: near — small, fast, densest
   rainLayers = [
     createRainLayer({
       width: 1024, height: 512, cellW: 14, cellH: 18,
@@ -1094,10 +969,7 @@ function createCodeWallSystem() {
       speedMul: 1.15, densitySkip: 1, repeatX: 3, glowHeight: 0.22
     })
   ];
-
-  // Prime each layer once
   rainLayers.forEach(l => updateRainLayer(l, 1));
-
   return { layers: rainLayers, mode: 'LIVE STREAM' };
 }
 
@@ -1106,7 +978,6 @@ function updateRainLayer(layer, dt) {
   ctx.fillStyle = `rgba(4, 11, 8, ${layer.clearAlpha})`;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  // Purple floor glow band
   const baseGlow = ctx.createLinearGradient(0, canvas.height * (1 - layer.glowHeight), 0, canvas.height);
   baseGlow.addColorStop(0, 'rgba(167, 139, 250, 0)');
   baseGlow.addColorStop(1, 'rgba(167, 139, 250, 0.22)');
@@ -1114,52 +985,32 @@ function updateRainLayer(layer, dt) {
   ctx.fillRect(0, canvas.height * (1 - layer.glowHeight), canvas.width, canvas.height * layer.glowHeight);
 
   ctx.textBaseline = 'top';
-
   for (let c = 0; c < cols; c++) {
     const drop = drops[c];
-    if (!prefersReducedMotion) {
-      drop.y = (drop.y + drop.speed * layer.speedMul * dt) % rows;
-    }
+    if (!prefersReducedMotion) drop.y = (drop.y + drop.speed * layer.speedMul * dt) % rows;
     const headRow = Math.floor(drop.y);
-
-    // Alternate font size per column for visual variety
     const colFont = (c % 3 === 0) ? fontHead : fontBody;
 
     for (let r = 0; r < rows; r++) {
       if ((c + r) % layer.densitySkip !== 0 && r !== headRow) continue;
-
       if (!prefersReducedMotion && Math.random() < 0.035) {
         grid[c][r] = GLYPH_SET[Math.floor(Math.random() * GLYPH_SET.length)];
       }
-
       const dist = (headRow - r + rows) % rows;
-
       ctx.font = colFont;
       if (dist === 0) {
         ctx.fillStyle = palette.head;
       } else if (dist < drop.len) {
         const alpha = Math.max(0.14, 1 - dist / drop.len);
-        // Use rgba for trail so we can fade
         const rgb = hexToRgb(palette.trail);
         ctx.fillStyle = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alpha.toFixed(2)})`;
       } else {
         ctx.fillStyle = palette.body;
       }
-
       ctx.fillText(grid[c][r], c * cellW, r * cellH);
     }
   }
-
   texture.needsUpdate = true;
-}
-
-function hexToRgb(hex) {
-  const h = hex.replace('#','');
-  return {
-    r: parseInt(h.substring(0,2),16),
-    g: parseInt(h.substring(2,4),16),
-    b: parseInt(h.substring(4,6),16)
-  };
 }
 
 let codeWall = null;
@@ -1202,11 +1053,8 @@ function scrambleText(target, lockProgress, seedOffset) {
     const ch = target[i];
     if (ch === ' ') { out += ' '; continue; }
     const threshold = (i / Math.max(1, target.length)) * 0.78 + ((i * 17 + seedOffset) % 11) * 0.02;
-    if (lockProgress >= threshold) {
-      out += ch;
-    } else {
-      out += GLYPH_SET[(i * 13 + seedOffset + Math.floor(performance.now() * 0.02)) % GLYPH_SET.length];
-    }
+    if (lockProgress >= threshold) out += ch;
+    else out += GLYPH_SET[(i * 13 + seedOffset + Math.floor(performance.now() * 0.02)) % GLYPH_SET.length];
   }
   return out;
 }
@@ -1218,10 +1066,9 @@ function createGlyphCardSystem(item, index) {
   const ctx = canvas.getContext('2d');
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
-  return { canvas, ctx, texture, item, index, lastDraw: 0, isPortrait: item.type === 'PORTRAIT' };
+  return { canvas, ctx, texture, item, index, lastDraw: 0 };
 }
 
-// No more photo layer — the portrait card is now a plain glyph tile like the rest.
 function paintGlyphTile(ctx, canvas, item, index, lock, now) {
   const W = canvas.width, H = canvas.height;
   const SCALE = W / TILE_W;
@@ -1292,16 +1139,15 @@ function paintGlyphTile(ctx, canvas, item, index, lock, now) {
 }
 
 function updateGlyphCards(now) {
-  const focusedIdx =
-    (camState.mode === 'focused' || camState.mode === 'toFocus') ? camState.focusIndex : -1;
-
+  const focusedIdx = (camState.mode === 'focused' || camState.mode === 'toFocus') ? camState.focusIndex : -1;
   glyphCards.forEach((gc) => {
     const dist = Math.abs(camState.th - itemTheta(gc.index));
-    if (dist > 1.35 && gc.index !== focusedIdx) return;
+    if (dist > 1.45 && gc.index !== focusedIdx) return;
     if (now - gc.lastDraw < 45) return;
     gc.lastDraw = now;
 
-    let lock = clamp(1 - (dist - 0.14) / 0.72, 0, 1);
+    // Smoothly assemble glyphs into readable tiles as viewer slides near
+    let lock = clamp(1 - (dist - 0.16) / 0.82, 0, 1);
     if (camState.mode === 'focused' && camState.focusIndex === gc.index) lock = 1;
     if (prefersReducedMotion) lock = 1;
 
@@ -1336,7 +1182,6 @@ function initThree() {
   scene.add(key);
 
   codeWall = createCodeWallSystem();
-
   buildFloorCeiling();
   buildWalls();
   buildCards();
@@ -1351,40 +1196,41 @@ function initThree() {
 
 function buildFloorCeiling() {
   const floorTex = makeFloorTexture();
-  const floorGeo = new THREE.CircleGeometry(18, 160);
-  const floorMat = new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.35, metalness: 0.45 });
-  const floor = new THREE.Mesh(floorGeo, floorMat);
+  const floor = new THREE.Mesh(
+    new THREE.CircleGeometry(18, 160),
+    new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.35, metalness: 0.45 })
+  );
   floor.rotation.x = -Math.PI/2;
   scene.add(floor);
 
-  const ceilGeo = new THREE.CircleGeometry(18, 160);
-  const ceilMat = new THREE.MeshStandardMaterial({ color: 0x08060F, roughness: 0.9, metalness: 0.1 });
-  const ceil = new THREE.Mesh(ceilGeo, ceilMat);
+  const ceil = new THREE.Mesh(
+    new THREE.CircleGeometry(18, 160),
+    new THREE.MeshStandardMaterial({ color: 0x08060F, roughness: 0.9, metalness: 0.1 })
+  );
   ceil.rotation.x = Math.PI/2;
   ceil.position.y = H;
   scene.add(ceil);
 }
 
 function buildWalls() {
-  // Three nested cylinder shells, each textured with a different rain layer,
-  // at slightly different radii — giving parallax depth to the rain.
   const shells = [
     { r: R_OUTER,       layer: rainLayers[0], side: THREE.BackSide },
     { r: R_OUTER - 0.6, layer: rainLayers[1], side: THREE.BackSide },
     { r: R_OUTER - 1.2, layer: rainLayers[2], side: THREE.BackSide }
   ];
   shells.forEach(({ r, layer, side }) => {
-    const geo = new THREE.CylinderGeometry(r, r, H, 128, 1, true);
-    const mat = new THREE.MeshBasicMaterial({ map: layer.texture, side, transparent: true, opacity: 1 });
-    const mesh = new THREE.Mesh(geo, mat);
+    const mesh = new THREE.Mesh(
+      new THREE.CylinderGeometry(r, r, H, 128, 1, true),
+      new THREE.MeshBasicMaterial({ map: layer.texture, side, transparent: true, opacity: 1 })
+    );
     mesh.position.y = H/2;
     scene.add(mesh);
   });
 
-  // Inner wall gets the frontmost (densest) layer
-  const innerGeo = new THREE.CylinderGeometry(R_INNER, R_INNER, H, 128, 1, true);
-  const innerMat = new THREE.MeshBasicMaterial({ map: rainLayers[2].texture, side: THREE.FrontSide, transparent: true });
-  const innerWall = new THREE.Mesh(innerGeo, innerMat);
+  const innerWall = new THREE.Mesh(
+    new THREE.CylinderGeometry(R_INNER, R_INNER, H, 128, 1, true),
+    new THREE.MeshBasicMaterial({ map: rainLayers[2].texture, side: THREE.FrontSide, transparent: true })
+  );
   innerWall.position.y = H/2;
   scene.add(innerWall);
 }
@@ -1411,15 +1257,16 @@ function buildCards() {
     const gc = createGlyphCardSystem(item, i);
     glyphCards.push(gc);
 
-    const tileMat = new THREE.MeshBasicMaterial({ map: gc.texture, transparent: true });
-    const tileMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.72, 2.08), tileMat);
+    const tileMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.72, 2.08),
+      new THREE.MeshBasicMaterial({ map: gc.texture, transparent: true })
+    );
     tileMesh.position.set(0, 0, 0.03);
     group.add(tileMesh);
 
     const tag = { type: 'card', index: i };
     tileMesh.userData = tag; halo.userData = tag;
-    cards.push({ group, art: tileMesh, plate: tileMesh, halo, frame: tileMesh, index: i });
-
+    cards.push({ group, art: tileMesh, halo, frame: tileMesh, index: i });
     scene.add(group);
   });
 
@@ -1427,15 +1274,9 @@ function buildCards() {
 }
 
 function buildLights() {
-  const g1 = new THREE.PointLight(0xA78BFA, 2.2, 24, 1.8);
-  g1.position.set(0, 3.8, 0);
-  scene.add(g1);
-  const g2 = new THREE.PointLight(0x8B5CF6, 2.0, 24, 1.8);
-  g2.position.set(10, 3.8, 10);
-  scene.add(g2);
-  const g3 = new THREE.PointLight(0xA78BFA, 1.8, 24, 1.8);
-  g3.position.set(-10, 3.8, -10);
-  scene.add(g3);
+  const g1 = new THREE.PointLight(0xA78BFA, 2.2, 24, 1.8); g1.position.set(0, 3.8, 0); scene.add(g1);
+  const g2 = new THREE.PointLight(0x8B5CF6, 2.0, 24, 1.8); g2.position.set(10, 3.8, 10); scene.add(g2);
+  const g3 = new THREE.PointLight(0xA78BFA, 1.8, 24, 1.8); g3.position.set(-10, 3.8, -10); scene.add(g3);
 }
 
 /* ============================================================= INTERACTION */
@@ -1522,7 +1363,13 @@ function attachInteraction() {
       return;
     }
     if (dossier.classList.contains('open')) {
-      if (e.key === 'Escape') closeDossier();
+      if (e.key === 'Escape') {
+        if (dossier.classList.contains('tile-zoomed')) {
+          unzoomTile();
+        } else {
+          closeDossier();
+        }
+      }
       return;
     }
     if (e.key === 'Escape') {
@@ -1545,6 +1392,10 @@ function onResize() {
   camera.fov = window.innerWidth >= window.innerHeight ? 56 : 70;
   camera.updateProjectionMatrix();
   if (particlePortrait) particlePortrait.resize();
+  if (dossier.classList.contains('open')) {
+    unzoomTile();
+    layoutScatteredTiles(currentChapter);
+  }
 }
 
 function pickAt(x, y) {
@@ -1728,166 +1579,222 @@ function updateHUD() {
   telemetry.textContent = String(Math.round(pct * 100)).padStart(2, '0') + '%';
 }
 
-/* ============================================================= PARTICLE PORTRAIT (DOSSIER) */
-// Samples front.jpg into a THREE.Points cloud at true photo colors.
-// Particles scatter on dossier close, swirl apart, and reform into the
-// photo shape. Cursor movement gently pushes nearby particles.
+/* ============================================================= FULLSCREEN PARTICLE PORTRAIT ENGINE */
+// Fits front.jpg cleanly across the entire viewport (object-fit: cover math),
+// forms particles into the portrait, and supports organic curl-noise drift,
+// cursor repulsion swirl, and zoom-dispersion transitions.
 function initParticlePortrait(img) {
-  if (particlePortrait || !img) return;
-  const mount = document.getElementById('dossier-portrait');
+  if (particlePortrait) return;
+  const mount = document.getElementById('particle-stage');
   if (!mount) return;
 
-  // Downsample the photo into a pixel grid we can read colour from
-  const SAMPLE = 110;
-  const cols = SAMPLE;
-  const rows = Math.round(SAMPLE * (img.naturalHeight / img.naturalWidth));
-  const sample = document.createElement('canvas');
-  sample.width = cols; sample.height = rows;
-  const sctx = sample.getContext('2d');
-  sctx.drawImage(img, 0, 0, cols, rows);
-
-  let pixels;
-  try {
-    pixels = sctx.getImageData(0, 0, cols, rows).data;
-  } catch (e) {
-    // CORS-tainted — fall back to a solid purple cloud
-    pixels = null;
-  }
-
-  const boxW = 2.0, boxH = boxW * (mount.clientHeight / mount.clientWidth || 1.33);
-
-  const count = cols * rows;
-  const positions = new Float32Array(count * 3);
-  const targets   = new Float32Array(count * 3);
-  const colors    = new Float32Array(count * 3);
-
-  for (let y = 0; y < rows; y++) {
-    for (let x = 0; x < cols; x++) {
-      const i = y * cols + x;
-      const p3 = i * 3;
-      const tx = (x / (cols - 1) - 0.5) * boxW;
-      const ty = -(y / (rows - 1) - 0.5) * boxH;
-
-      targets[p3]   = tx;
-      targets[p3+1] = ty;
-      targets[p3+2] = 0;
-
-      // Scatter start position (a spherical burst around the target)
-      const theta = Math.random() * Math.PI * 2;
-      const phi   = Math.acos(2 * Math.random() - 1);
-      const rad   = 1.2 + Math.random() * 1.8;
-      positions[p3]   = tx + rad * Math.sin(phi) * Math.cos(theta);
-      positions[p3+1] = ty + rad * Math.sin(phi) * Math.sin(theta);
-      positions[p3+2] = rad * Math.cos(phi);
-
-      if (pixels) {
-        const pi = (y * cols + x) * 4;
-        colors[p3]   = pixels[pi]   / 255;
-        colors[p3+1] = pixels[pi+1] / 255;
-        colors[p3+2] = pixels[pi+2] / 255;
-      } else {
-        colors[p3]   = 0.65 + Math.random() * 0.2;
-        colors[p3+1] = 0.55 + Math.random() * 0.15;
-        colors[p3+2] = 0.98;
-      }
-    }
-  }
-
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-  geo.setAttribute('color',    new THREE.BufferAttribute(colors, 3));
-
-  const mat = new THREE.PointsMaterial({
-    size: 0.018,
-    vertexColors: true,
-    transparent: true,
-    opacity: 0.95,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending,
-    sizeAttenuation: true
-  });
-
-  const points = new THREE.Points(geo, mat);
-
-  const canvasEl = document.createElement('canvas');
-  canvasEl.className = 'particle-portrait-canvas';
-  mount.appendChild(canvasEl);
-
-  const pr = new THREE.WebGLRenderer({ canvas: canvasEl, antialias: true, alpha: true });
+  const pr = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   pr.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  pr.setSize(window.innerWidth, window.innerHeight);
+  mount.appendChild(pr.domElement);
 
   const pscene = new THREE.Scene();
-  const pcam = new THREE.PerspectiveCamera(45, 1, 0.1, 10);
-  pcam.position.z = Math.max(boxW, boxH) * 0.9 + 0.6;
-  pscene.add(points);
+  const pcam = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 20);
+  pcam.position.z = 5.0;
 
-  const mouse = new THREE.Vector2(0, 0);
+  let points = null;
+  let geo = null;
+  let targets = null;
+  let velocities = null;
+  let baseColors = null;
+  let reform = 0;
+  let zoomDisperse = 0; // 0 = formed, 1 = slightly dispersed when zoomed into a tile
+  let active = false;
+  let raf = null;
+
+  function buildCloud() {
+    if (points) {
+      pscene.remove(points);
+      geo.dispose();
+    }
+
+    const vFov = (pcam.fov * Math.PI) / 180;
+    const viewH = 2 * Math.tan(vFov / 2) * pcam.position.z;
+    const viewW = viewH * (window.innerWidth / window.innerHeight);
+
+    const imgAspect = (img && img.naturalWidth && img.naturalHeight)
+      ? img.naturalWidth / img.naturalHeight
+      : 0.75;
+    const screenAspect = viewW / viewH;
+
+    // Cover fit so image fills screen without distortion
+    let planeW, planeH;
+    if (screenAspect > imgAspect) {
+      planeW = viewW;
+      planeH = viewW / imgAspect;
+    } else {
+      planeH = viewH;
+      planeW = viewH * imgAspect;
+    }
+
+    // High-resolution particle grid fitted to viewport
+    const density = isMobile() ? 140 : 220;
+    const cols = density;
+    const rows = Math.round(density * (planeH / planeW));
+
+    let pixels = null;
+    if (img && img.complete && img.naturalWidth > 0) {
+      try {
+        const sample = document.createElement('canvas');
+        sample.width = cols;
+        sample.height = rows;
+        const sctx = sample.getContext('2d');
+        sctx.drawImage(img, 0, 0, cols, rows);
+        pixels = sctx.getImageData(0, 0, cols, rows).data;
+      } catch (e) {
+        pixels = null; // Fallback if opened via file:// without local server
+      }
+    }
+
+    const count = cols * rows;
+    const positions = new Float32Array(count * 3);
+    targets = new Float32Array(count * 3);
+    velocities = new Float32Array(count * 3);
+    baseColors = new Float32Array(count * 3);
+
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < cols; x++) {
+        const i = y * cols + x;
+        const p3 = i * 3;
+        const u = x / (cols - 1) - 0.5;
+        const v = -(y / (rows - 1) - 0.5);
+
+        const tx = u * planeW;
+        const ty = v * planeH;
+
+        targets[p3] = tx;
+        targets[p3 + 1] = ty;
+        targets[p3 + 2] = 0;
+
+        // Swirl burst start
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 1.5 + Math.random() * 3.5;
+        positions[p3] = tx + Math.cos(angle) * dist;
+        positions[p3 + 1] = ty + Math.sin(angle) * dist;
+        positions[p3 + 2] = (Math.random() - 0.5) * 3.0;
+
+        if (pixels) {
+          const pi = i * 4;
+          const r = pixels[pi] / 255;
+          const g = pixels[pi + 1] / 255;
+          const b = pixels[pi + 2] / 255;
+          // Subtle luminous contrast boost matching reference aesthetic
+          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+          baseColors[p3]     = Math.min(1, r * 0.92 + lum * 0.16);
+          baseColors[p3 + 1] = Math.min(1, g * 0.90 + lum * 0.14);
+          baseColors[p3 + 2] = Math.min(1, b * 0.98 + lum * 0.24);
+        } else {
+          // Procedural portrait silhouette fallback if image blocked by file:// CORS
+          const distCenter = Math.hypot(u * 1.4, (v + 0.05) * 1.1);
+          const mask = clamp(1.15 - distCenter, 0.15, 1.0);
+          baseColors[p3]     = 0.55 * mask + 0.12;
+          baseColors[p3 + 1] = 0.48 * mask + 0.10;
+          baseColors[p3 + 2] = 0.85 * mask + 0.20;
+        }
+      }
+    }
+
+    geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(baseColors, 3));
+
+    const mat = new THREE.PointsMaterial({
+      size: isMobile() ? 0.024 : 0.022,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.88,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      sizeAttenuation: true
+    });
+
+    points = new THREE.Points(geo, mat);
+    pscene.add(points);
+  }
+
+  buildCloud();
+
+  const mouse = new THREE.Vector2(999, 999);
   const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
   const cursorWorld = new THREE.Vector3(999, 999, 0);
   const pRay = new THREE.Raycaster();
 
   function onMove(e) {
-    const r = mount.getBoundingClientRect();
-    mouse.x = ((e.clientX - r.left) / r.width) * 2 - 1;
-    mouse.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+    if (!active) return;
+    mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+    mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
     pRay.setFromCamera(mouse, pcam);
     pRay.ray.intersectPlane(plane, cursorWorld);
   }
-  mount.addEventListener('pointermove', onMove);
+  window.addEventListener('pointermove', onMove);
 
   function resize() {
-    const w = mount.clientWidth, h = mount.clientHeight;
-    pr.setSize(w, h, false);
-    pcam.aspect = w / h;
+    pr.setSize(window.innerWidth, window.innerHeight);
+    pcam.aspect = window.innerWidth / window.innerHeight;
     pcam.updateProjectionMatrix();
+    buildCloud();
   }
-  resize();
-  const ro = new ResizeObserver(resize);
-  ro.observe(mount);
-
-  // Reform state: 0 = scattered, 1 = fully formed
-  let reform = prefersReducedMotion ? 1 : 0;
-  let raf;
-  let active = false;
 
   function tick() {
     raf = requestAnimationFrame(tick);
-    if (!active) return;
+    if (!active || !geo) return;
 
     if (!prefersReducedMotion) {
-      reform = Math.min(1, reform + 0.014);
+      reform = Math.min(1, reform + 0.016);
+    } else {
+      reform = 1;
     }
-    const e = 1 - Math.pow(1 - reform, 3);
-    const t = performance.now() * 0.001;
 
+    const t = performance.now() * 0.001;
     const posAttr = geo.attributes.position;
     const arr = posAttr.array;
     const n = arr.length / 3;
 
+    const targetZoomDisp = dossier.classList.contains('tile-zoomed') ? 1 : 0;
+    zoomDisperse = lerp(zoomDisperse, targetZoomDisp, 0.06);
+
+    const damping = 0.88;
+    const spring = 0.035 + reform * 0.045;
+    const noiseAmp = (1 - reform) * 0.04 + 0.0022 + zoomDisperse * 0.012;
+
     for (let i = 0; i < n; i++) {
       const ix = i * 3;
-      const swayX = Math.sin(t * 0.9 + i * 0.021) * 0.03 * (1 - e);
-      const swayY = Math.cos(t * 1.1 + i * 0.017) * 0.03 * (1 - e);
-      const tx = targets[ix]   + swayX;
-      const ty = targets[ix+1] + swayY;
-      const tz = targets[ix+2];
+      const tx = targets[ix];
+      const ty = targets[ix + 1];
+      const tz = targets[ix + 2] + zoomDisperse * Math.sin(i * 0.13 + t) * 0.45;
 
-      const k = 0.05 + e * 0.08;
-      arr[ix]   += (tx - arr[ix])   * k;
-      arr[ix+1] += (ty - arr[ix+1]) * k;
-      arr[ix+2] += (tz - arr[ix+2]) * k;
+      // Curl-like organic drift
+      const nx = Math.sin(ty * 2.2 + t * 1.1) * noiseAmp;
+      const ny = Math.cos(tx * 2.2 + t * 0.9) * noiseAmp;
 
-      // Cursor push
-      const dx = arr[ix]   - cursorWorld.x;
-      const dy = arr[ix+1] - cursorWorld.y;
-      const d2 = dx*dx + dy*dy;
-      const R2 = 0.04;
+      // Spring toward target
+      velocities[ix]     = (velocities[ix]     + (tx - arr[ix]) * spring + nx) * damping;
+      velocities[ix + 1] = (velocities[ix + 1] + (ty - arr[ix + 1]) * spring + ny) * damping;
+      velocities[ix + 2] = (velocities[ix + 2] + (tz - arr[ix + 2]) * spring) * damping;
+
+      // Cursor swirl & repulsion
+      const dx = arr[ix] - cursorWorld.x;
+      const dy = arr[ix + 1] - cursorWorld.y;
+      const d2 = dx * dx + dy * dy;
+      const R2 = 0.42;
       if (d2 < R2 && d2 > 1e-6) {
-        const f = (R2 - d2) / R2 * 0.0025;
-        arr[ix]   += (dx / Math.sqrt(d2)) * f;
-        arr[ix+1] += (dy / Math.sqrt(d2)) * f;
+        const dist = Math.sqrt(d2);
+        const force = (1 - dist / Math.sqrt(R2)) * 0.035;
+        // Radial push + tangential swirl
+        velocities[ix]     += (dx / dist) * force - (dy / dist) * force * 0.45;
+        velocities[ix + 1] += (dy / dist) * force + (dx / dist) * force * 0.45;
       }
+
+      arr[ix]     += velocities[ix];
+      arr[ix + 1] += velocities[ix + 1];
+      arr[ix + 2] += velocities[ix + 2];
     }
+
     posAttr.needsUpdate = true;
     pr.render(pscene, pcam);
   }
@@ -1896,17 +1803,24 @@ function initParticlePortrait(img) {
   particlePortrait = {
     restart() {
       active = true;
-      if (!prefersReducedMotion) reform = 0;
+      cursorWorld.set(999, 999, 0);
+      if (!prefersReducedMotion && geo) {
+        reform = 0;
+        const arr = geo.attributes.position.array;
+        for (let i = 0; i < arr.length / 3; i++) {
+          const ix = i * 3;
+          const angle = Math.random() * Math.PI * 2;
+          const dist = 1.2 + Math.random() * 2.8;
+          arr[ix]     = targets[ix] + Math.cos(angle) * dist;
+          arr[ix + 1] = targets[ix + 1] + Math.sin(angle) * dist;
+          arr[ix + 2] = (Math.random() - 0.5) * 2.4;
+          velocities[ix] = velocities[ix + 1] = velocities[ix + 2] = 0;
+        }
+        geo.attributes.position.needsUpdate = true;
+      }
     },
     pause() { active = false; },
-    resize,
-    dispose() {
-      cancelAnimationFrame(raf);
-      ro.disconnect();
-      mount.removeEventListener('pointermove', onMove);
-      pr.dispose();
-      if (canvasEl.parentNode) canvasEl.parentNode.removeChild(canvasEl);
-    }
+    resize
   };
 }
 
@@ -1934,7 +1848,7 @@ document.fonts.ready.then(() => {
   if (archive.classList.contains('open')) buildArchiveGrid();
   checkEntrance();
 });
-setTimeout(() => { fontsReady = true; texturesReady = true; checkEntrance(); }, 2500);
+setTimeout(() => { fontsReady = true; texturesReady = true; checkEntrance(); }, 2200);
 
 (function waitPortrait() {
   const img = new Image();
@@ -1944,159 +1858,204 @@ setTimeout(() => { fontsReady = true; texturesReady = true; checkEntrance(); }, 
     texturesReady = true;
     checkEntrance();
   };
-  img.onerror = () => { texturesReady = true; checkEntrance(); };
+  img.onerror = () => {
+    portraitImg = null;
+    texturesReady = true;
+    checkEntrance();
+  };
   img.src = PORTRAIT_URL;
 })();
 
 /* ============================================================= HUD VISIBILITY */
 function syncHudVisibility() {
-  const modalOpen =
-    dossier.classList.contains('open') || archive.classList.contains('open');
+  const modalOpen = dossier.classList.contains('open') || archive.classList.contains('open');
   hud.classList.toggle('hidden', modalOpen);
 }
 
-/* ============================================================= DOSSIER */
+/* ============================================================= DOSSIER: SCATTERED TILES + SMOOTH ZOOM / UNZOOM */
 let currentChapter = 0;
-let lastFocused = null;
+let zoomedTileEl = null;
+
+// Deterministic pseudo-random helper so tiles look organically scattered around the portrait
+function seededRand(seed) {
+  const x = Math.sin(seed * 9301 + 49297) * 233280;
+  return x - Math.floor(x);
+}
+
+function buildScatteredTiles(index) {
+  const item = ITEMS[index];
+  dossierCamera.innerHTML = '';
+  zoomedTileEl = null;
+  dossier.classList.remove('tile-zoomed');
+  dossierCamera.style.transform = 'translate(0px, 0px) scale(1)';
+
+  // Assemble small information tiles from the chapter data
+  const tileData = [
+    {
+      tag: '01 // OVERVIEW',
+      title: 'Executive Summary',
+      preview: item.lead,
+      bodyHtml: `<p style="margin:0 0 8px;color:var(--accent-primary);font-weight:500;">${item.lead}</p><p style="margin:0;">${item.summary}</p>`
+    },
+    {
+      tag: '02 // RECORD',
+      title: 'Full Narrative',
+      preview: item.story.slice(0, 95) + '…',
+      bodyHtml: `<p style="margin:0;">${item.story}</p>`
+    },
+    ...item.specs.map((spec, idx) => ({
+      tag: `0${idx + 3} // SPEC`,
+      title: spec.label,
+      preview: spec.items.join(' · '),
+      bodyHtml: `<ul>${spec.items.map(li => `<li>${li}</li>`).join('')}</ul>`
+    })),
+    ...Object.entries(item.highlights).map(([k, v], idx) => ({
+      tag: `0${idx + 6} // LENS`,
+      title: k,
+      preview: v,
+      bodyHtml: `<p style="margin:0;">${v}</p>`
+    }))
+  ];
+
+  // Safe scatter zones framing the central portrait (avoiding top header and bottom dock)
+  const anchors = isMobile()
+    ? [
+        { x: 0.06, y: 0.25 }, { x: 0.52, y: 0.23 },
+        { x: 0.05, y: 0.44 }, { x: 0.53, y: 0.46 },
+        { x: 0.07, y: 0.64 }, { x: 0.50, y: 0.66 },
+        { x: 0.26, y: 0.77 }
+      ]
+    : [
+        { x: 0.06, y: 0.28 }, { x: 0.74, y: 0.16 },
+        { x: 0.12, y: 0.56 }, { x: 0.77, y: 0.42 },
+        { x: 0.66, y: 0.69 }, { x: 0.28, y: 0.74 },
+        { x: 0.46, y: 0.15 }
+      ];
+
+  tileData.forEach((td, i) => {
+    const el = document.createElement('div');
+    el.className = 'scatter-tile';
+    el.setAttribute('role', 'button');
+    el.setAttribute('tabindex', '0');
+
+    const anchor = anchors[i % anchors.length];
+    const jitterX = (seededRand(index * 31 + i * 7) - 0.5) * 0.05;
+    const jitterY = (seededRand(index * 47 + i * 13) - 0.5) * 0.05;
+    const tilt = (seededRand(index * 19 + i * 23) - 0.5) * 4.5; // subtle organic tilt
+
+    const leftPct = clamp((anchor.x + jitterX) * 100, 3, isMobile() ? 52 : 78);
+    const topPct  = clamp((anchor.y + jitterY) * 100, 14, 78);
+
+    el.style.left = `${leftPct}%`;
+    el.style.top = `${topPct}%`;
+    el.dataset.tilt = tilt.toFixed(2);
+    el.style.transform = `rotate(${tilt.toFixed(2)}deg)`;
+
+    el.innerHTML = `
+      <div class="st-tag"><span>${td.tag}</span><span>[+]</span></div>
+      <h3 class="st-title">${td.title}</h3>
+      <p class="st-preview">${td.preview}</p>
+      <div class="st-full">${td.bodyHtml}</div>
+    `;
+
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (zoomedTileEl === el) return;
+      zoomIntoTile(el);
+    });
+
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        if (zoomedTileEl === el) unzoomTile();
+        else zoomIntoTile(el);
+      }
+    });
+
+    dossierCamera.appendChild(el);
+  });
+}
+
+function layoutScatteredTiles(index) {
+  buildScatteredTiles(index);
+}
+
+function zoomIntoTile(tileEl) {
+  // Reset any previously zoomed tile
+  if (zoomedTileEl && zoomedTileEl !== tileEl) {
+    zoomedTileEl.classList.remove('active-zoom');
+    zoomedTileEl.style.transform = `rotate(${zoomedTileEl.dataset.tilt}deg)`;
+  }
+
+  zoomedTileEl = tileEl;
+  dossier.classList.add('tile-zoomed');
+  tileEl.classList.add('active-zoom');
+  tileEl.style.transform = 'rotate(0deg)';
+
+  // Calculate smooth camera pan & zoom to center the clicked tile in viewport
+  requestAnimationFrame(() => {
+    const rect = tileEl.getBoundingClientRect();
+    const tileCenterX = rect.left + rect.width / 2;
+    const tileCenterY = rect.top + rect.height / 2;
+
+    const viewCenterX = window.innerWidth / 2;
+    const viewCenterY = window.innerHeight / 2;
+
+    const zoomScale = isMobile() ? 1.08 : 1.32;
+    const dx = (viewCenterX - tileCenterX) * zoomScale;
+    const dy = (viewCenterY - tileCenterY) * zoomScale;
+
+    dossierCamera.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(${zoomScale})`;
+  });
+}
+
+function unzoomTile() {
+  if (!zoomedTileEl) return;
+  const el = zoomedTileEl;
+  zoomedTileEl = null;
+
+  dossier.classList.remove('tile-zoomed');
+  el.classList.remove('active-zoom');
+  el.style.transform = `rotate(${el.dataset.tilt}deg)`;
+  dossierCamera.style.transform = 'translate(0px, 0px) scale(1)';
+}
+
+// Clicking empty canvas space while zoomed smoothly unzooms
+dossier.addEventListener('click', (e) => {
+  if (dossier.classList.contains('tile-zoomed') && !e.target.closest('.scatter-tile') && !e.target.closest('.dossier-controls')) {
+    unzoomTile();
+  }
+});
 
 function openDossier(index) {
-  lastFocused = document.activeElement;
   currentChapter = index;
   const item = ITEMS[index];
   openPill.classList.remove('show');
 
-  const card = cards[index];
-  if (card && !prefersReducedMotion) {
-    const p = card.frame.geometry.parameters;
-    const hw = (p.width || 1.72) / 2;
-    const hh = (p.height || 2.08) / 2;
-
-    const wPos1 = new THREE.Vector3(-hw, hh, 0.04);
-    card.art.localToWorld(wPos1); wPos1.project(camera);
-    const x1 = (wPos1.x * 0.5 + 0.5) * window.innerWidth;
-    const y1 = (-wPos1.y * 0.5 + 0.5) * window.innerHeight;
-    const wPos2 = new THREE.Vector3(hw, -hh, 0.04);
-    card.art.localToWorld(wPos2); wPos2.project(camera);
-    const x2 = (wPos2.x * 0.5 + 0.5) * window.innerWidth;
-    const y2 = (-wPos2.y * 0.5 + 0.5) * window.innerHeight;
-
-    const flyer = document.createElement('div');
-    flyer.className = 'flyer';
-    flyer.style.backgroundImage = `url('${item.image}')`;
-    flyer.style.left = Math.min(x1,x2) + 'px';
-    flyer.style.top = Math.min(y1,y2) + 'px';
-    flyer.style.width = Math.abs(x2-x1) + 'px';
-    flyer.style.height = Math.abs(y2-y1) + 'px';
-    document.body.appendChild(flyer);
-
-    dossier.classList.add('open');
-    dossier.scrollTop = 0;
-    syncHudVisibility();
-    const targetRect = dossier.querySelector('.dossier-portrait').getBoundingClientRect();
-
-    flyer.animate([
-      { left: flyer.style.left, top: flyer.style.top, width: flyer.style.width, height: flyer.style.height, opacity: 1 },
-      { left: targetRect.left + 'px', top: targetRect.top + 'px', width: targetRect.width + 'px', height: targetRect.height + 'px', opacity: 0 }
-    ], { duration: 300, easing: 'cubic-bezier(.25,.75,.25,1)' }).onfinish = () => flyer.remove();
-  } else {
-    dossier.classList.add('open');
-    dossier.scrollTop = 0;
-    syncHudVisibility();
-  }
-
-  document.getElementById('dossier-code').textContent = item.code;
+  document.getElementById('dossier-code').textContent = `${item.code}  //  CLICK ANY TILE TO ZOOM`;
   document.getElementById('dossier-title').textContent = item.title;
   document.getElementById('dossier-role').textContent = item.subtitle;
-  document.getElementById('dossier-lead').textContent = item.lead;
-  document.getElementById('dossier-body').textContent = item.story;
-  document.getElementById('dossier-meta').textContent = `CHAPTER ${String(index+1).padStart(2,'0')} / ${String(ITEMS.length).padStart(2,'0')}`;
 
-  const chipsEl = document.getElementById('dossier-chips');
-  const outputEl = document.getElementById('dossier-output');
-  chipsEl.innerHTML = '';
-  item.tags.forEach((tag, i) => {
-    const b = document.createElement('button');
-    b.className = 'chip' + (i === 0 ? ' selected' : '');
-    b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
-    b.textContent = tag;
-    b.addEventListener('click', () => {
-      [...chipsEl.children].forEach(c => {
-        c.classList.remove('selected');
-        c.setAttribute('aria-pressed', 'false');
-      });
-      b.classList.add('selected');
-      b.setAttribute('aria-pressed', 'true');
-      outputEl.innerHTML = `<b>${tag}</b> — ${item.highlights[tag] || ''}`;
-    });
-    chipsEl.appendChild(b);
-  });
-  outputEl.innerHTML = `<b>${item.tags[0]}</b> — ${item.highlights[item.tags[0]] || ''}`;
+  buildScatteredTiles(index);
 
-  const accEl = document.getElementById('dossier-accordion');
-  accEl.innerHTML = '';
-  item.specs.forEach((spec, si) => {
-    const row = document.createElement('div');
-    row.className = 'acc-row';
-    const bodyId = `acc-body-${index}-${si}`;
-    const head = document.createElement('button');
-    head.className = 'acc-head';
-    head.setAttribute('aria-expanded', 'false');
-    head.setAttribute('aria-controls', bodyId);
-    head.innerHTML = `<span>${spec.label}</span><span class="acc-ind">+</span>`;
-    const body = document.createElement('div');
-    body.className = 'acc-body';
-    body.id = bodyId;
-    body.innerHTML = `<div class="acc-body-inner"><ul>${spec.items.map(x => `<li>${x}</li>`).join('')}</ul></div>`;
-    head.addEventListener('click', () => {
-      const open = row.classList.toggle('open');
-      head.setAttribute('aria-expanded', open ? 'true' : 'false');
-      body.style.height = open ? body.scrollHeight + 'px' : '0px';
-    });
-    row.appendChild(head); row.appendChild(body);
-    accEl.appendChild(row);
-  });
-
-  const stripEl = document.getElementById('strip-cards');
-  stripEl.innerHTML = '';
-  ITEMS.forEach((c, i) => {
-    if (i === index) return;
-    const btn = document.createElement('button');
-    btn.className = 'strip-card';
-    btn.innerHTML = `
-      <div class="strip-thumb" style="background-image:url('${c.image}')"></div>
-      <div class="strip-meta"><div class="sm-code">${c.code}</div><div class="sm-title">${c.title}</div></div>`;
-    btn.addEventListener('click', () => {
-      dossier.classList.remove('open');
-      syncHudVisibility();
-      setTimeout(() => openDossier(i), 180);
-    });
-    stripEl.appendChild(btn);
-  });
-
+  dossier.classList.add('open');
   dossier.setAttribute('aria-hidden', 'false');
+  syncHudVisibility();
 
-  // Particle portrait — only for chapter 0, and only if the photo loaded
-  if (index === 0 && portraitImg) {
-    if (!particlePortrait) initParticlePortrait(portraitImg);
-    if (particlePortrait) particlePortrait.restart();
-  } else if (particlePortrait) {
-    particlePortrait.pause();
-  }
-
-  setTimeout(() => document.getElementById('dossier-close').focus(), 60);
+  // Initialize & trigger fullscreen particle portrait swirl-in
+  if (!particlePortrait) initParticlePortrait(portraitImg);
+  if (particlePortrait) particlePortrait.restart();
 }
 
 function closeDossier() {
+  unzoomTile();
   dossier.classList.remove('open');
   dossier.setAttribute('aria-hidden', 'true');
   syncHudVisibility();
   if (particlePortrait) particlePortrait.pause();
-  if (lastFocused && typeof lastFocused.focus === 'function') {
-    lastFocused.focus();
-    lastFocused = null;
-  }
 }
 
+/* ============================================================= ARCHIVE */
 function openArchive() {
   buildArchiveGrid();
   openPill.classList.remove('show');
@@ -2106,7 +2065,6 @@ function openArchive() {
   syncHudVisibility();
   modeArchive.classList.add('active');
   modeCorridor.classList.remove('active');
-  setTimeout(() => document.getElementById('archive-close').focus(), 60);
 }
 
 function closeArchive() {
@@ -2142,7 +2100,6 @@ function openDrawer() {
   drawer.classList.add('open');
   drawerVeil.classList.add('show');
   drawer.setAttribute('aria-hidden', 'false');
-  setTimeout(() => document.getElementById('drawer-close').focus(), 60);
 }
 function closeDrawer() {
   drawer.classList.remove('open');
@@ -2157,10 +2114,16 @@ document.getElementById('mode-archive').addEventListener('click', openArchive);
 document.getElementById('mode-corridor').addEventListener('click', () => { closeArchive(); closeDossier(); });
 document.getElementById('open-archive-link').addEventListener('click', (e) => { e.preventDefault(); openArchive(); });
 document.getElementById('signal-btn').addEventListener('click', openDrawer);
-document.getElementById('open-drawer-btn').addEventListener('click', openDrawer);
+document.getElementById('dossier-signal').addEventListener('click', openDrawer);
 document.getElementById('dossier-close').addEventListener('click', closeDossier);
+document.getElementById('unzoom-btn').addEventListener('click', unzoomTile);
+document.getElementById('dossier-prev').addEventListener('click', () => openDossier((currentChapter - 1 + ITEMS.length) % ITEMS.length));
+document.getElementById('dossier-next').addEventListener('click', () => openDossier((currentChapter + 1) % ITEMS.length));
 document.getElementById('archive-close').addEventListener('click', closeArchive);
-document.getElementById('back-3d').addEventListener('click', () => { closeDossier(); if (camState.mode !== 'focused') focusItem(currentChapter); });
+document.getElementById('back-3d').addEventListener('click', () => {
+  closeDossier();
+  if (camState.mode !== 'focused') focusItem(currentChapter);
+});
 document.getElementById('drawer-close').addEventListener('click', closeDrawer);
 drawerVeil.addEventListener('click', closeDrawer);
 
@@ -2175,6 +2138,7 @@ document.querySelectorAll('[data-nav]').forEach(a => {
     else if (nav === 'contact') { openDrawer(); }
   });
 });
+
 document.getElementById('brand-home').addEventListener('click', (e) => {
   e.preventDefault(); closeArchive(); closeDossier(); closeDrawer();
   camState.targetTh = WALK_START;
@@ -2209,18 +2173,6 @@ backdropBtn.addEventListener('click', () => {
   backdropBtn.textContent = mode;
   if (codeWall) codeWall.mode = mode;
 });
-
-/* ============================================================= SR CHAPTER INDEX */
-(function buildSrIndex() {
-  const list = document.getElementById('sr-chapters');
-  ITEMS.forEach((item, i) => {
-    const li = document.createElement('li');
-    const b = document.createElement('button');
-    b.textContent = `${item.code} — ${item.title}`;
-    b.addEventListener('click', () => openDossier(i));
-    list.appendChild(li);
-  });
-})();
 
 /* ============================================================= BOOT */
 initThree();
