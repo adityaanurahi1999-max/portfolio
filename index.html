@@ -8,6 +8,11 @@
 <meta name="theme-color" content="#050C09">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050C09'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23A78BFA' stroke-width='2'/%3E%3C/svg%3E">
 
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Aditya Anurahi — Software Engineer">
+<meta property="og:description" content="Dublin-based Software Engineer & QA Specialist working on FinTech backend systems, reliability, and GenAI.">
+<meta property="og:image" content="WhatsApp Image 2026-12-08 at 6.03.06 PM.jpg">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -176,14 +181,13 @@ h1.display .line:nth-child(2) > span{transition-delay:.06s}
 }
 #open-pill.show{opacity:1}
 
-/* ============================================================= SPATIAL DOSSIER (FULLSCREEN PARTICLE PORTRAIT + SCATTERED ZOOM TILES) */
+/* ============================================================= SPATIAL DOSSIER */
 #dossier{
   position:fixed;inset:0;z-index:35;background:var(--page);overflow:hidden;
   opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s;
 }
 #dossier.open{opacity:1;visibility:visible}
 
-/* Fullscreen Particle Canvas Stage */
 #particle-stage{
   position:absolute;inset:0;width:100vw;height:100vh;z-index:1;
   background:radial-gradient(circle at 50% 45%, #0e1a16 0%, #050C09 78%);
@@ -192,13 +196,11 @@ h1.display .line:nth-child(2) > span{transition-delay:.06s}
   display:block;width:100%!important;height:100%!important;
 }
 
-/* Vignette so floating tiles stay ultra-legible */
 .dossier-vignette{
   position:absolute;inset:0;z-index:2;pointer-events:none;
-  background:radial-gradient(circle at 50% 50%, rgba(5,12,9,0.08) 25%, rgba(5,12,9,0.72) 100%);
+  background:radial-gradient(circle at 50% 50%, rgba(5,12,9,0.06) 25%, rgba(5,12,9,0.68) 100%);
 }
 
-/* Top-left chapter header overlay */
 .dossier-header-hud{
   position:fixed;top:calc(74 * var(--u));left:calc(28 * var(--u));z-index:15;
   pointer-events:none;max-width:460px;
@@ -221,7 +223,6 @@ h1.display .line:nth-child(2) > span{transition-delay:.06s}
   color:var(--accent-primary);margin:0;text-shadow:0 2px 12px rgba(0,0,0,0.9);
 }
 
-/* Camera Zoom Viewport for Scattered Information Tiles */
 #dossier-camera{
   position:absolute;inset:0;z-index:6;
   transform-origin:50% 50%;
@@ -230,20 +231,19 @@ h1.display .line:nth-child(2) > span{transition-delay:.06s}
   pointer-events:none;
 }
 
-/* Scattered Small Information Tiles */
 .scatter-tile{
   position:absolute;
-  width:230px;
-  background:rgba(7, 19, 14, 0.76);
+  width:154px;
+  background:rgba(7, 19, 14, 0.68);
   backdrop-filter:blur(12px);
   -webkit-backdrop-filter:blur(12px);
   border:1px solid rgba(167, 139, 250, 0.38);
-  border-radius:8px;
-  padding:14px 16px;
+  border-radius:5px;
+  padding:8px 10px;
   color:var(--ink);
   pointer-events:auto;
   cursor:pointer;
-  box-shadow:0 14px 38px rgba(0,0,0,0.65), inset 0 0 0 1px rgba(230,247,238,0.04);
+  box-shadow:0 12px 32px rgba(0,0,0,0.65), inset 0 0 0 1px rgba(230,247,238,0.04);
   transition:
     transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
     opacity 0.45s ease,
@@ -259,18 +259,18 @@ h1.display .line:nth-child(2) > span{transition-delay:.06s}
   z-index:12;
 }
 .scatter-tile .st-tag{
-  font-family:"IBM Plex Mono",monospace;font-size:9.5px;font-weight:600;
-  letter-spacing:.12em;text-transform:uppercase;color:var(--accent-primary);
-  display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;
+  font-family:"IBM Plex Mono",monospace;font-size:8px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--accent-primary);
+  display:flex;align-items:center;justify-content:space-between;margin-bottom:3px;
 }
 .scatter-tile .st-title{
-  font-family:"Syne",sans-serif;font-weight:700;font-size:15px;
-  text-transform:uppercase;line-height:1.15;margin:0 0 6px;color:var(--ink);
+  font-family:"Syne",sans-serif;font-weight:700;font-size:11px;
+  text-transform:uppercase;line-height:1.15;margin:0 0 3px;color:var(--ink);
 }
 .scatter-tile .st-preview{
-  font-family:"Newsreader",serif;font-size:13px;line-height:1.4;
+  font-family:"Newsreader",serif;font-size:10.5px;line-height:1.3;
   color:var(--ink-65);margin:0;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;
 }
 .scatter-tile .st-full{
   display:none;
@@ -292,7 +292,6 @@ h1.display .line:nth-child(2) > span{transition-delay:.06s}
   margin-bottom:4px;
 }
 
-/* Zoomed state on active tile */
 #dossier.tile-zoomed .scatter-tile{
   opacity:0.14;
   pointer-events:none;
@@ -303,11 +302,18 @@ h1.display .line:nth-child(2) > span{transition-delay:.06s}
   pointer-events:auto;
   filter:none;
   width:340px;
+  padding:14px 16px;
   background:rgba(6, 16, 12, 0.94);
   border-color:var(--accent-primary);
   box-shadow:0 24px 70px rgba(0,0,0,0.85), 0 0 30px rgba(167,139,250,0.25);
   cursor:default;
   z-index:20;
+}
+#dossier.tile-zoomed .scatter-tile.active-zoom .st-tag{
+  font-size:9.5px;margin-bottom:6px;
+}
+#dossier.tile-zoomed .scatter-tile.active-zoom .st-title{
+  font-size:15px;margin-bottom:6px;
 }
 #dossier.tile-zoomed .scatter-tile.active-zoom .st-preview{
   display:none;
@@ -316,7 +322,6 @@ h1.display .line:nth-child(2) > span{transition-delay:.06s}
   display:block;
 }
 
-/* Unzoom & Dossier Bottom Controls */
 .dossier-controls{
   position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:25;
   display:flex;align-items:center;gap:10px;
@@ -460,7 +465,7 @@ h1.display .line:nth-child(2) > span{transition-delay:.06s}
   .mode-toggle{right:12px;bottom:102px}
   .hero-caption{left:14px;bottom:16px;right:14px;padding:10px 14px}
   h1.display{font-size:clamp(34px, 10.5vw, 64px)}
-  .scatter-tile{width:165px;padding:10px 12px}
+  .scatter-tile{width:136px;padding:7px 9px}
   #dossier.tile-zoomed .scatter-tile.active-zoom{width:min(310px, 88vw)}
   .archive-grid{grid-template-columns:1fr;gap:16px}
   #drawer{width:min(387px,90vw)}
@@ -534,24 +539,19 @@ h1.display .line:nth-child(2) > span{transition-delay:.06s}
 
 <!-- ============ FULLSCREEN DOSSIER WITH PARTICLE PORTRAIT & ZOOMABLE TILES ============ -->
 <section id="dossier" aria-hidden="true" aria-label="Chapter dossier">
-  <!-- Fullscreen Particle Portrait Stage -->
   <div id="particle-stage"></div>
   <div class="dossier-vignette"></div>
 
-  <!-- Top Left Chapter Title -->
   <div class="dossier-header-hud">
     <p class="dossier-code" id="dossier-code"></p>
     <h2 class="dossier-title" id="dossier-title"></h2>
     <p class="dossier-role" id="dossier-role"></p>
   </div>
 
-  <!-- Camera Viewport containing randomly scattered tiles -->
   <div id="dossier-camera"></div>
 
-  <!-- Close Button -->
   <button class="close-btn" id="dossier-close" aria-label="Close dossier">✕</button>
 
-  <!-- Bottom Floating Controls -->
   <div class="dossier-controls">
     <button class="ctrl-pill primary" id="unzoom-btn">← UNZOOM VIEW</button>
     <button class="ctrl-pill" id="dossier-prev">← PREV</button>
@@ -600,7 +600,7 @@ h1.display .line:nth-child(2) > span{transition-delay:.06s}
 import * as THREE from 'three';
 
 /* ============================================================= DATA */
-const PORTRAIT_URL = 'front.jpg';
+const PORTRAIT_URL = 'WhatsApp Image 2026-12-08 at 6.03.06 PM.jpg';
 const NAME = 'ADITYA ANURAHI';
 const EMAIL = 'adityaanurahi1999@gmail.com';
 const GLYPH_SET = '0123456789ABCDEF{}[]()<>=+-*/;:_#@$%&アイウエオカキクケコサシスセソタチツテトナニヌネノ';
@@ -1146,7 +1146,6 @@ function updateGlyphCards(now) {
     if (now - gc.lastDraw < 45) return;
     gc.lastDraw = now;
 
-    // Smoothly assemble glyphs into readable tiles as viewer slides near
     let lock = clamp(1 - (dist - 0.16) / 0.82, 0, 1);
     if (camState.mode === 'focused' && camState.focusIndex === gc.index) lock = 1;
     if (prefersReducedMotion) lock = 1;
@@ -1580,9 +1579,6 @@ function updateHUD() {
 }
 
 /* ============================================================= FULLSCREEN PARTICLE PORTRAIT ENGINE */
-// Fits front.jpg cleanly across the entire viewport (object-fit: cover math),
-// forms particles into the portrait, and supports organic curl-noise drift,
-// cursor repulsion swirl, and zoom-dispersion transitions.
 function initParticlePortrait(img) {
   if (particlePortrait) return;
   const mount = document.getElementById('particle-stage');
@@ -1603,7 +1599,7 @@ function initParticlePortrait(img) {
   let velocities = null;
   let baseColors = null;
   let reform = 0;
-  let zoomDisperse = 0; // 0 = formed, 1 = slightly dispersed when zoomed into a tile
+  let zoomDisperse = 0;
   let active = false;
   let raf = null;
 
@@ -1622,7 +1618,6 @@ function initParticlePortrait(img) {
       : 0.75;
     const screenAspect = viewW / viewH;
 
-    // Cover fit so image fills screen without distortion
     let planeW, planeH;
     if (screenAspect > imgAspect) {
       planeW = viewW;
@@ -1632,8 +1627,7 @@ function initParticlePortrait(img) {
       planeW = viewH * imgAspect;
     }
 
-    // High-resolution particle grid fitted to viewport
-    const density = isMobile() ? 140 : 220;
+    const density = isMobile() ? 240 : 400;
     const cols = density;
     const rows = Math.round(density * (planeH / planeW));
 
@@ -1647,7 +1641,7 @@ function initParticlePortrait(img) {
         sctx.drawImage(img, 0, 0, cols, rows);
         pixels = sctx.getImageData(0, 0, cols, rows).data;
       } catch (e) {
-        pixels = null; // Fallback if opened via file:// without local server
+        pixels = null;
       }
     }
 
@@ -1667,29 +1661,49 @@ function initParticlePortrait(img) {
         const tx = u * planeW;
         const ty = v * planeH;
 
-        targets[p3] = tx;
-        targets[p3 + 1] = ty;
-        targets[p3 + 2] = 0;
-
-        // Swirl burst start
-        const angle = Math.random() * Math.PI * 2;
-        const dist = 1.5 + Math.random() * 3.5;
-        positions[p3] = tx + Math.cos(angle) * dist;
-        positions[p3 + 1] = ty + Math.sin(angle) * dist;
-        positions[p3 + 2] = (Math.random() - 0.5) * 3.0;
-
         if (pixels) {
           const pi = i * 4;
           const r = pixels[pi] / 255;
           const g = pixels[pi + 1] / 255;
           const b = pixels[pi + 2] / 255;
-          // Subtle luminous contrast boost matching reference aesthetic
+          const a = pixels[pi + 3] / 255;
           const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-          baseColors[p3]     = Math.min(1, r * 0.92 + lum * 0.16);
-          baseColors[p3 + 1] = Math.min(1, g * 0.90 + lum * 0.14);
-          baseColors[p3 + 2] = Math.min(1, b * 0.98 + lum * 0.24);
+          const isSubject = a > 0.2 && lum > 0.085;
+
+          if (!isSubject) {
+            targets[p3] = 999;
+            targets[p3 + 1] = 999;
+            targets[p3 + 2] = -50;
+            positions[p3] = 999;
+            positions[p3 + 1] = 999;
+            positions[p3 + 2] = -50;
+            continue;
+          }
+
+          targets[p3] = tx;
+          targets[p3 + 1] = ty;
+          targets[p3 + 2] = 0;
+
+          const angle = Math.random() * Math.PI * 2;
+          const dist = 1.5 + Math.random() * 3.5;
+          positions[p3] = tx + Math.cos(angle) * dist;
+          positions[p3 + 1] = ty + Math.sin(angle) * dist;
+          positions[p3 + 2] = (Math.random() - 0.5) * 3.0;
+
+          baseColors[p3]     = Math.min(1, r * 0.92 + lum * 0.18);
+          baseColors[p3 + 1] = Math.min(1, g * 0.88 + lum * 0.15);
+          baseColors[p3 + 2] = Math.min(1, b * 1.0 + lum * 0.26);
         } else {
-          // Procedural portrait silhouette fallback if image blocked by file:// CORS
+          targets[p3] = tx;
+          targets[p3 + 1] = ty;
+          targets[p3 + 2] = 0;
+
+          const angle = Math.random() * Math.PI * 2;
+          const dist = 1.5 + Math.random() * 3.5;
+          positions[p3] = tx + Math.cos(angle) * dist;
+          positions[p3 + 1] = ty + Math.sin(angle) * dist;
+          positions[p3 + 2] = (Math.random() - 0.5) * 3.0;
+
           const distCenter = Math.hypot(u * 1.4, (v + 0.05) * 1.1);
           const mask = clamp(1.15 - distCenter, 0.15, 1.0);
           baseColors[p3]     = 0.55 * mask + 0.12;
@@ -1704,10 +1718,10 @@ function initParticlePortrait(img) {
     geo.setAttribute('color', new THREE.BufferAttribute(baseColors, 3));
 
     const mat = new THREE.PointsMaterial({
-      size: isMobile() ? 0.024 : 0.022,
+      size: isMobile() ? 0.015 : 0.013,
       vertexColors: true,
       transparent: true,
-      opacity: 0.88,
+      opacity: 0.94,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
       sizeAttenuation: true
@@ -1765,29 +1779,28 @@ function initParticlePortrait(img) {
     for (let i = 0; i < n; i++) {
       const ix = i * 3;
       const tx = targets[ix];
+      if (tx > 500) continue; // Keep ignored background pixels parked off-screen
+
       const ty = targets[ix + 1];
       const tz = targets[ix + 2] + zoomDisperse * Math.sin(i * 0.13 + t) * 0.45;
 
-      // Curl-like organic drift
       const nx = Math.sin(ty * 2.2 + t * 1.1) * noiseAmp;
       const ny = Math.cos(tx * 2.2 + t * 0.9) * noiseAmp;
 
-      // Spring toward target
       velocities[ix]     = (velocities[ix]     + (tx - arr[ix]) * spring + nx) * damping;
       velocities[ix + 1] = (velocities[ix + 1] + (ty - arr[ix + 1]) * spring + ny) * damping;
       velocities[ix + 2] = (velocities[ix + 2] + (tz - arr[ix + 2]) * spring) * damping;
 
-      // Cursor swirl & repulsion
       const dx = arr[ix] - cursorWorld.x;
       const dy = arr[ix + 1] - cursorWorld.y;
       const d2 = dx * dx + dy * dy;
-      const R2 = 0.42;
+      const R2 = 0.65;
       if (d2 < R2 && d2 > 1e-6) {
         const dist = Math.sqrt(d2);
-        const force = (1 - dist / Math.sqrt(R2)) * 0.035;
-        // Radial push + tangential swirl
-        velocities[ix]     += (dx / dist) * force - (dy / dist) * force * 0.45;
-        velocities[ix + 1] += (dy / dist) * force + (dx / dist) * force * 0.45;
+        const falloff = Math.pow(1 - dist / Math.sqrt(R2), 1.5);
+        const force = falloff * 0.055;
+        velocities[ix]     += (-dy / dist) * force * 0.85 + (dx / dist) * force * 0.35;
+        velocities[ix + 1] += (dx / dist) * force * 0.85 + (dy / dist) * force * 0.35;
       }
 
       arr[ix]     += velocities[ix];
@@ -1809,6 +1822,7 @@ function initParticlePortrait(img) {
         const arr = geo.attributes.position.array;
         for (let i = 0; i < arr.length / 3; i++) {
           const ix = i * 3;
+          if (targets[ix] > 500) continue;
           const angle = Math.random() * Math.PI * 2;
           const dist = 1.2 + Math.random() * 2.8;
           arr[ix]     = targets[ix] + Math.cos(angle) * dist;
@@ -1876,7 +1890,6 @@ function syncHudVisibility() {
 let currentChapter = 0;
 let zoomedTileEl = null;
 
-// Deterministic pseudo-random helper so tiles look organically scattered around the portrait
 function seededRand(seed) {
   const x = Math.sin(seed * 9301 + 49297) * 233280;
   return x - Math.floor(x);
@@ -1889,7 +1902,6 @@ function buildScatteredTiles(index) {
   dossier.classList.remove('tile-zoomed');
   dossierCamera.style.transform = 'translate(0px, 0px) scale(1)';
 
-  // Assemble small information tiles from the chapter data
   const tileData = [
     {
       tag: '01 // OVERVIEW',
@@ -1917,19 +1929,18 @@ function buildScatteredTiles(index) {
     }))
   ];
 
-  // Safe scatter zones framing the central portrait (avoiding top header and bottom dock)
   const anchors = isMobile()
     ? [
-        { x: 0.06, y: 0.25 }, { x: 0.52, y: 0.23 },
-        { x: 0.05, y: 0.44 }, { x: 0.53, y: 0.46 },
-        { x: 0.07, y: 0.64 }, { x: 0.50, y: 0.66 },
-        { x: 0.26, y: 0.77 }
+        { x: 0.06, y: 0.25 }, { x: 0.56, y: 0.23 },
+        { x: 0.05, y: 0.44 }, { x: 0.57, y: 0.46 },
+        { x: 0.07, y: 0.64 }, { x: 0.54, y: 0.66 },
+        { x: 0.28, y: 0.77 }
       ]
     : [
-        { x: 0.06, y: 0.28 }, { x: 0.74, y: 0.16 },
-        { x: 0.12, y: 0.56 }, { x: 0.77, y: 0.42 },
-        { x: 0.66, y: 0.69 }, { x: 0.28, y: 0.74 },
-        { x: 0.46, y: 0.15 }
+        { x: 0.06, y: 0.28 }, { x: 0.78, y: 0.16 },
+        { x: 0.12, y: 0.56 }, { x: 0.80, y: 0.42 },
+        { x: 0.72, y: 0.69 }, { x: 0.28, y: 0.74 },
+        { x: 0.48, y: 0.15 }
       ];
 
   tileData.forEach((td, i) => {
@@ -1941,9 +1952,9 @@ function buildScatteredTiles(index) {
     const anchor = anchors[i % anchors.length];
     const jitterX = (seededRand(index * 31 + i * 7) - 0.5) * 0.05;
     const jitterY = (seededRand(index * 47 + i * 13) - 0.5) * 0.05;
-    const tilt = (seededRand(index * 19 + i * 23) - 0.5) * 4.5; // subtle organic tilt
+    const tilt = (seededRand(index * 19 + i * 23) - 0.5) * 4.5;
 
-    const leftPct = clamp((anchor.x + jitterX) * 100, 3, isMobile() ? 52 : 78);
+    const leftPct = clamp((anchor.x + jitterX) * 100, 3, isMobile() ? 58 : 82);
     const topPct  = clamp((anchor.y + jitterY) * 100, 14, 78);
 
     el.style.left = `${leftPct}%`;
@@ -1981,7 +1992,6 @@ function layoutScatteredTiles(index) {
 }
 
 function zoomIntoTile(tileEl) {
-  // Reset any previously zoomed tile
   if (zoomedTileEl && zoomedTileEl !== tileEl) {
     zoomedTileEl.classList.remove('active-zoom');
     zoomedTileEl.style.transform = `rotate(${zoomedTileEl.dataset.tilt}deg)`;
@@ -1992,7 +2002,6 @@ function zoomIntoTile(tileEl) {
   tileEl.classList.add('active-zoom');
   tileEl.style.transform = 'rotate(0deg)';
 
-  // Calculate smooth camera pan & zoom to center the clicked tile in viewport
   requestAnimationFrame(() => {
     const rect = tileEl.getBoundingClientRect();
     const tileCenterX = rect.left + rect.width / 2;
@@ -2020,7 +2029,6 @@ function unzoomTile() {
   dossierCamera.style.transform = 'translate(0px, 0px) scale(1)';
 }
 
-// Clicking empty canvas space while zoomed smoothly unzooms
 dossier.addEventListener('click', (e) => {
   if (dossier.classList.contains('tile-zoomed') && !e.target.closest('.scatter-tile') && !e.target.closest('.dossier-controls')) {
     unzoomTile();
@@ -2042,7 +2050,6 @@ function openDossier(index) {
   dossier.setAttribute('aria-hidden', 'false');
   syncHudVisibility();
 
-  // Initialize & trigger fullscreen particle portrait swirl-in
   if (!particlePortrait) initParticlePortrait(portraitImg);
   if (particlePortrait) particlePortrait.restart();
 }
