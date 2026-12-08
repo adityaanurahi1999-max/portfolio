@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Neo-Verve — Rain Over Sector 09</title>
-<meta name="description" content="Neo-Verve — an interactive personal narrative and engineering portfolio. Curved gallery corridor over Sector 09.">
+<title>Aditya Anurahi — Software Engineer</title>
+<meta name="description" content="Aditya Anurahi — Dublin-based Software Engineer & QA Specialist working on FinTech backend systems, reliability, and GenAI.">
 <meta name="theme-color" content="#090B10">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23090B10'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%2300F0FF' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23F3B562'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23090B10'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23F3B562' stroke-width='2'/%3E%3C/svg%3E">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -439,7 +439,7 @@ h1.display .line:nth-child(2) > span{transition-delay:.06s}
 
 <!-- ============ NAV ============ -->
 <header class="nav">
-  <a href="#" class="brand" id="brand-home">NEO-VERVE</a>
+  <a href="#" class="brand" id="brand-home">ADITYA ANURAHI</a>
   <nav class="nav-links">
     <a href="#" data-nav="corridor">Corridor</a>
     <a href="#" data-nav="dossier">Dossier</a>
@@ -481,10 +481,10 @@ h1.display .line:nth-child(2) > span{transition-delay:.06s}
   </div>
 
   <div class="hero-caption">
-    <p class="kicker" id="kicker"><span>SCROLL STORYTELLING // SECTOR 09</span></p>
+    <p class="kicker" id="kicker"><span>SOFTWARE ENGINEER // SECTOR 09</span></p>
     <h1 class="display" id="headline">
-      <span class="line"><span>SIGNAL IN</span></span>
-      <span class="line"><span>THE RAIN</span></span>
+      <span class="line"><span>ADITYA</span></span>
+      <span class="line"><span>ANURAHI</span></span>
     </h1>
     <a href="#" class="action" id="open-archive-link">OPEN ARCHIVE →</a>
   </div>
@@ -567,60 +567,68 @@ h1.display .line:nth-child(2) > span{transition-delay:.06s}
 import * as THREE from 'three';
 
 /* ============================================================= DATA */
-const PORTRAIT_URL = 'front.jpg';
+// Using a professional placeholder for the portrait
+const PORTRAIT_URL = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80';
 const NAME = 'ADITYA ANURAHI';
 const EMAIL = 'adityaanurahi1999@gmail.com';
+
+// Cyberpunk/tech background images from Unsplash to ensure they load
+const BG1 = 'https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1200&q=80'; // Alleyway
+const BG2 = 'https://images.unsplash.com/photo-1545063914-a1a6ec821c88?auto=format&fit=crop&w=1200&q=80'; // Moonwater
+const BG3 = 'https://images.unsplash.com/photo-1555680202-c86f0e12f086?auto=format&fit=crop&w=1200&q=80'; // Lantern
 
 const ITEMS = [
   {
     type: 'PORTRAIT',
     code: 'PORTRAIT // 00',
     title: NAME,
-    subtitle: 'Software Engineer & 3D Builder',
+    subtitle: 'Software Engineer & QA Specialist',
     meta: '2026 · DUBLIN',
     image: PORTRAIT_URL,
     side: 'outer',
-    summary: 'Dublin-based software engineer working where FinTech backend reliability meets real-time 3D interfaces.',
-    lead: 'Engineering dependable backend systems by day, wiring WebGL corridors by night. Currently open to select roles and creative collaborations.',
-    story: `I build dependable backend systems, help teams recover faster, and turn repetitive work into better workflows. My background spans FinTech transaction monitoring, incident command, DevOps automation, and AI-assisted workflow tooling — plus a persistent habit of building 3D interfaces on the side.
+    summary: 'Dublin-based Software Engineer bridging high-stakes FinTech backend engineering with a strong QA and reliability foundation.',
+    lead: 'Engineering dependable backend systems by day, ensuring zero-downtime reliability by design. Currently open to select roles.',
+    story: `Aditya currently works as a Software Engineer in FinTech (Financial-Crime Compliance), bridging backend development, DevOps, and production reliability. He owns the core Transaction Monitoring platform serving 15,000+ users.
 
-Based in Dublin. Available for select engineering leadership, creative technology collaborations, and ambitious product builds.`,
+His unique advantage is his evolution: transitioning from a strong Quality Assurance foundation at Optum to building high-stakes, production-grade backend systems. He writes Java/Spring Boot code with a QA engineer's mindset for edge cases, observability, and zero-downtime reliability.
+
+Based in Dublin, Ireland (Stamp 1G). Available for engineering leadership and ambitious product builds.`,
     tags: ['Overview', 'Architecture', 'Highlights'],
     specs: [
-      { label: 'Stack & Craft', items: ['Java · Spring Boot · Azure DevOps', 'WebGL · three.js · canvas', 'Reliability engineering · incident response'] },
-      { label: 'Key Takeaways', items: ['15,000+ users served on production FinTech platform', '99.9% availability sustained through 30+ P2 incidents', 'First place — company-wide GenAI hackathon'] },
+      { label: 'Stack & Craft', items: ['Java · Spring Boot · Python', 'Azure DevOps · Grafana · SonarCloud', 'Selenium · JUnit · Jenkins'] },
+      { label: 'Key Takeaways', items: ['15,000+ users served on production FinTech platform', '99.9% availability sustained', '1st place — company-wide GenAI hackathon'] },
       { label: 'Notes', items: ['Pragmatic automation over theatre', 'Recovery is a design surface', 'Ship the smallest useful thing, then iterate'] }
     ],
     highlights: {
       'Overview': 'Software engineer with a dual focus on FinTech backend reliability and creative real-time 3D work.',
       'Architecture': 'Strong preference for observable, self-recovering services and low-latency interfaces.',
-      'Highlights': 'GenAI hackathon winner. 25-project migration lead. 99.9% uptime sustained under P2 pressure.'
+      'Highlights': 'GenAI hackathon winner. 25-project migration lead. 99.9% uptime sustained.'
     }
   },
   {
     type: 'CHAPTER',
     code: 'CHAPTER 01 // ORIGIN',
     title: 'SIGNAL IN THE RAIN',
-    subtitle: 'Background & Journey',
-    meta: '2022–2026',
-    image: './cyberpunk-approach-path-2.jpg',
+    subtitle: 'QA Foundation at Optum',
+    meta: '2021–2022',
+    image: BG1,
     side: 'inner',
-    summary: 'How a QA foundation in Dublin turned into a full-stack engineering practice spanning FinTech, reliability, and 3D interfaces.',
-    lead: 'From a QA foundation to full-stack engineering. The through-line has always been the same: validate behaviour, understand failure modes, ship with intent.',
-    story: `My engineering path started in quality assurance — writing tests, tracing bugs, and learning to distrust the happy path. That foundation shaped everything since: I read code like an incident, I design for the failure case first, and I treat observability as a first-class feature.
+    summary: 'Identifying critical bugs prior to release and automating UI tests, building the foundation for a production-grade engineering mindset.',
+    lead: 'From QA to Backend Engineering. The through-line has always been the same: validate behaviour, understand failure modes, ship with intent.',
+    story: `Aditya's engineering path started in quality assurance at Optum. As a QA Analyst, he worked as a full-time member of the global support and quality engineering team, collaborating closely with senior leadership.
 
-From there: FinTech transaction monitoring at scale, incident command under P2 pressure, DevOps automation that removes the boring parts, and a growing body of real-time 3D work as a creative release valve.
+He identified and reported 56 critical bugs prior to release. He developed and maintained 16+ automated UI test scripts using Selenium, JUnit, and Maven, committing daily to the main repository. He also executed functional, performance, stress, unit, integration, sanity, regression, usability, acceptance, and load testing.
 
-The thread is continuous — every role has been a refinement of the same underlying question: how do I build things that stay dependable when everything goes wrong at once?`,
+He built and maintained Jenkins pipelines to streamline continuous integration and deployment. This foundation shaped everything since: reading code like an incident, designing for failure first, and treating observability as a first-class feature.`,
     tags: ['Overview', 'Journey', 'Highlights'],
     specs: [
-      { label: 'Stack & Craft', items: ['Java · Spring Boot · JavaScript', 'Jira · Azure DevOps · CI/CD', 'RCA · incident command · postmortems'] },
-      { label: 'Key Takeaways', items: ['QA foundation shapes everything downstream', 'Every role sharpened the same underlying craft', 'Reliability is a discipline, not a checkbox'] },
+      { label: 'Stack & Craft', items: ['Selenium · JUnit · TestNG · Maven', 'Jenkins · CI/CD Pipelines', 'Performance/Load Testing · Postman'] },
+      { label: 'Key Takeaways', items: ['56 critical bugs found pre-release', '16+ automated UI test scripts', 'Daily commits to main repository'] },
       { label: 'Notes', items: ['Learn by owning the incident, not just reading about it', 'Write tests that fail for the right reason', 'Document the decision, not just the code'] }
     ],
     highlights: {
-      'Overview': 'Six years of engineering built on a QA foundation — always designed for what happens when the happy path breaks.',
-      'Journey': 'QA → FinTech backend → reliability → DevOps → AI tooling → real-time 3D.',
+      'Overview': 'Quality engineering foundation at Optum — always designed for what happens when the happy path breaks.',
+      'Journey': 'QA → FinTech backend → reliability → DevOps → AI tooling.',
       'Highlights': 'Shipped to 15K+ users. Owned 30+ P2 incidents. Won a GenAI hackathon. Kept 99.9% uptime.'
     }
   },
@@ -628,21 +636,25 @@ The thread is continuous — every role has been a refinement of the same underl
     type: 'CHAPTER',
     code: 'CHAPTER 02 // CRAFT',
     title: "THE BUILDER'S GRID",
-    subtitle: 'Systems, WebGL & Engineering',
-    meta: '2025–2026',
-    image: './cyberpunk-moonwater-reflection-wide-4.jpg',
+    subtitle: 'FinTech Backend & DevOps',
+    meta: 'Current',
+    image: BG2,
     side: 'outer',
-    summary: 'Production Java and Spring Boot services, WebGL environments, and low-latency interfaces built for tactile precision.',
+    summary: 'Designing and shipping production-grade Java/Spring Boot features, owning P2 incidents, and automating enterprise migrations.',
     lead: 'Resilient services, low-latency interfaces, real-time WebGL. The craft sits at the intersection of things that must not break and things that must feel alive.',
-    story: `On the systems side: production Java and Spring Boot services with clear contracts, health-check-driven rollout, and observability baked in. Migrations that move thousands of work items without data loss. Pipelines that fail loudly and recover quietly.
-
-On the interface side: WebGL environments, custom shader work, particle systems, and camera choreography tuned for tactile precision. The point is never the tech for its own sake — the point is an interface that feels inevitable.
-
-The overlap is where I do my best work: systems that stay calm under load, interfaces that respect attention, teams that ship with confidence.`,
+    story: `Current Role: Software Engineer in FinTech (Financial-Crime Compliance). 
+    
+    Core Product: Transaction Monitoring platform — a mission-critical financial-crime compliance system serving 15,000+ users.
+    
+    Backend Engineering: Designed and shipped 8+ production-grade backend features using Java and Spring Boot, improving functionality, scalability, and maintainability across 12 releases and 20 enhancements.
+    
+    Production Support & Reliability: Owned production support for 30+ P2 incidents. Performed deep root-cause analysis (RCA) across logs and microservices, collaborating with product managers, architects, and QA engineers to restore service 35% faster, sustain 99.9% platform availability, and reduce recurring production issues by 25%.
+    
+    DevOps & Tooling: Automated a large-scale enterprise tooling migration of 25 projects, 3,500 work items, and 40 engineering workflows from Jira to Azure DevOps with minimal disruption. Enhanced system observability using Grafana and SonarCloud.`,
     tags: ['Overview', 'Architecture', 'Highlights'],
     specs: [
-      { label: 'Stack & Craft', items: ['Java · Spring Boot · REST · microservices', 'three.js · WebGL · custom shaders', 'Azure DevOps · pipelines · observability'] },
-      { label: 'Key Takeaways', items: ['Distributed services tuned for failure and recovery', 'Real-time 3D as a first-class engineering surface', 'Zero-downtime release cadence'] },
+      { label: 'Stack & Craft', items: ['Java · Spring Boot · REST · microservices', 'Azure DevOps · Grafana · SonarCloud', 'CI/CD pipelines · observability'] },
+      { label: 'Key Takeaways', items: ['Distributed services tuned for failure and recovery', '35% faster incident resolution', 'Zero-downtime release cadence'] },
       { label: 'Notes', items: ['Fail visible, recover fast', 'Optimize for the failure case first', 'Make the demo the product'] }
     ],
     highlights: {
@@ -655,21 +667,23 @@ The overlap is where I do my best work: systems that stay calm under load, inter
     type: 'CHAPTER',
     code: 'CHAPTER 03 // WORKS',
     title: 'SELECTED ARTIFACTS',
-    subtitle: '3D Web, Tools & Shipped Builds',
+    subtitle: 'GenAI & Enterprise Tooling',
     meta: '2024–2026',
-    image: './cyberpunk-lantern-court-3.jpg',
+    image: BG3,
     side: 'inner',
-    summary: 'A curated archive of production platforms, migration tooling, GenAI experiments, and interactive 3D builds.',
+    summary: 'Pioneering GenAI-assisted development, winning 1st place in a hackathon, and delivering across 15 agile sprints.',
     lead: 'The artifacts: production platforms, migration engines, GenAI workflow tools, and one increasingly elaborate portfolio.',
-    story: `Production work: eight-plus backend features on a Transaction Monitoring platform used by 15,000+ people. A Jira-to-Azure DevOps migration spanning 25 projects, 3,500 work items, and 40 workflows — automated end to end.
+    story: `Agile Delivery & GenAI Innovation: Delivered across 15 agile sprints with a 95% on-time delivery rate via rigorous code reviews, test automation, and release management.
 
-Experimental work: a GenAI workflow assistant that won first place in a company-wide hackathon. Smaller utilities for incident triage, log correlation, and release hygiene.
+Pioneered Generative AI-assisted development workflows, cutting implementation time by 20% on targeted tasks — an initiative that won 1st Place in the company-wide Generative AI Hackathon.
 
-Creative work: this portfolio — a single-file three.js narrative engine dressed as a rain-slicked cyberpunk gallery corridor. Each artifact shipped under real constraints. Time, scale, uncertainty.`,
+Enterprise Migration: Automated a large-scale tooling migration of 25 projects, 3,500 work items, and 40 workflows.
+
+Creative work: A single-file three.js narrative engine dressed as a rain-slicked cyberpunk gallery corridor. Each artifact shipped under real constraints. Time, scale, uncertainty.`,
     tags: ['Overview', 'Architecture', 'Highlights'],
     specs: [
-      { label: 'Stack & Craft', items: ['Java · Spring Boot · Azure DevOps', 'Jira → DevOps migration engine', 'GenAI workflow assistant · three.js portfolio'] },
-      { label: 'Key Takeaways', items: ['1st place — company-wide GenAI hackathon', '3,500 work items migrated without data loss', '25 projects consolidated into one pipeline'] },
+      { label: 'Stack & Craft', items: ['Generative AI Workflows', 'Jira → DevOps migration engine', 'three.js portfolio · Java'] },
+      { label: 'Key Takeaways', items: ['1st place — company-wide GenAI hackathon', '20% reduction in implementation time', '95% on-time delivery rate'] },
       { label: 'Notes', items: ['Measure before optimizing', 'Every migration is a test suite in disguise', 'The portfolio should be the demo'] }
     ],
     highlights: {
@@ -681,28 +695,35 @@ Creative work: this portfolio — a single-file three.js narrative engine dresse
   {
     type: 'CHAPTER',
     code: 'CHAPTER 04 // LENS',
-    title: 'NIGHT & ATMOSPHERE',
-    subtitle: 'Aesthetics, Sound & Visuals',
-    meta: '2026',
-    image: './cyberpunk-approach-path-2.jpg',
+    title: 'BEYOND THE CODE',
+    subtitle: 'Leadership & Achievements',
+    meta: '2012–2026',
+    image: BG1,
     side: 'outer',
-    summary: 'Rain-slicked alleys, curved neon reflections, and the deliberate shaping of mood in interactive interfaces.',
+    summary: 'College Cricket Team Captain, short film producer, theatre arts, and national ranks in Cyber Olympiad.',
     lead: 'Atmosphere is not decoration. It is the difference between a UI that works and one that feels inevitable.',
-    story: `Design decisions I return to: dark backgrounds with high-contrast warm accents. Rain as a repeating motif — quiet, rhythmic, unbounded. Curved geometry over straight edges because it moves the eye forward without asking permission.
-
-Sound design principles: minimal, punctuated, never looped. Visual atmosphere principles: fog as depth, color as information, motion as punctuation.
-
-The interface should never feel like it's waiting for you to leave. It should invite you to stay, explore, and come back.`,
+    story: `Aditya brings a creative and analytical edge to everything he does.
+    
+    Leadership & Teamwork: College Cricket Team Captain (2020).
+    
+    Creative Arts: Produced short films and completed formal training in theatre arts (2019).
+    
+    Analytical & Athletic: All-India Rank in the Unified Cyber Olympiad (2013); Gold Medalist in District-level Swimming (2012).
+    
+    Education: 
+    Higher Diploma in Computing at Griffith College Dublin, Ireland (2022 – 2024).
+    Bachelor of Technology in Mechanical Engineering (7.3/10) at Gokaraju Rangaraju Institute of Engineering and Technology (2016 – 2021).
+    Major Project: Non-destructive evaluation of weld defects using visual, liquid penetrant, ultrasonic, and radiographic examinations.`,
     tags: ['Overview', 'Aesthetics', 'Highlights'],
     specs: [
-      { label: 'Stack & Craft', items: ['three.js · WebGL · custom shaders', 'Canvas 2D · procedural textures', 'CSS variables · fluid scaling systems'] },
-      { label: 'Key Takeaways', items: ['Atmosphere shapes comprehension as much as layout', 'Motion is punctuation, not decoration', 'Color carries information; contrast carries mood'] },
+      { label: 'Stack & Craft', items: ['Griffith College Dublin (Higher Diploma)', 'GRIET (B.Tech Mechanical Engineering)', 'Theatre Arts & Film Production'] },
+      { label: 'Key Takeaways', items: ['Cricket Team Captain', 'All-India Rank in Cyber Olympiad', 'Gold Medalist in Swimming'] },
       { label: 'Notes', items: ['Design the reaction, not just the render', 'Restraint is the hardest skill', 'Perfection is a moving target — ship when it hurts'] }
     ],
     highlights: {
       'Overview': 'Aesthetic decisions as engineering decisions — how mood shapes usability.',
       'Aesthetics': 'Dark warm palettes, rain, curved geometry, punctuated motion.',
-      'Highlights': 'Rain particle systems, procedural textures, curved ring galleries.'
+      'Highlights': 'Cricket Captain. Film Producer. Cyber Olympiad Rank.'
     }
   },
   {
@@ -710,14 +731,19 @@ The interface should never feel like it's waiting for you to leave. It should in
     code: 'CHAPTER 05 // SIGNAL',
     title: 'OPEN CHANNEL',
     subtitle: 'Collaboration & Contact',
-    meta: '2026',
-    image: './cyberpunk-moonwater-reflection-wide-4.jpg',
+    meta: 'Stamp 1G · Ireland',
+    image: BG2,
     side: 'inner',
     summary: 'Available for engineering leadership, creative technology collaborations, and ambitious product builds.',
     lead: 'Open channel. If you are building something ambitious and want an engineer who cares about the failure case as much as the pitch, send a signal.',
-    story: `I am interested in roles and collaborations that mix engineering rigor with genuine craft. Engineering leadership where reliability matters. Creative technology partnerships from prototype through production. Ambitious product builds that have to work in production, not just in a demo.
+    story: `Aditya is interested in roles and collaborations that mix engineering rigor with genuine craft. Engineering leadership where reliability matters. Creative technology partnerships from prototype through production. Ambitious product builds that have to work in production, not just in a demo.
 
-If any of that sounds like your world, the drawer on the right is where the conversation starts. Direct email is also fine — I read everything.`,
+He is based in Dublin, Ireland and holds a Stamp 1G visa.
+
+If any of that sounds like your world, the drawer on the right is where the conversation starts. Direct email is also fine — he reads everything.
+
+Email: adityaanurahi1999@gmail.com
+Phone: +353 89 942 9793`,
     tags: ['Overview', 'Collaboration', 'Highlights'],
     specs: [
       { label: 'Stack & Craft', items: ['Full-stack product engineering', 'Reliability · incident response · team mentoring', 'Creative technology direction'] },
@@ -769,8 +795,8 @@ const itemTheta = (i) => -i * 0.8;
 
 const getWalkPose = (th) => {
   const mobile = isMobile();
-  const r = mobile ? 15.2 : 15.1;
-  const y = mobile ? 1.95 : 1.98;
+  const r = mobile ? 16.2 : 16.4;
+  const y = mobile ? 2.0 : 2.1;
   const yaw = mobile ? -0.35 : -0.26;
   const pitch = -0.08;
   const x = r * Math.cos(th);
@@ -789,10 +815,10 @@ const getFocusPose = (index) => {
   const item = ITEMS[index];
   const th = itemTheta(index);
   const isOuter = item.side === 'outer';
-  const offset = isMobile() ? 4.5 : 3.6;
+  const offset = isMobile() ? 3.5 : 2.8;
   const cardR = isOuter ? 17.75 : 12.35;
   const camR = isOuter ? cardR - offset : cardR + offset;
-  const y = 2.02;
+  const y = 2.05;
   const cardPos = new THREE.Vector3(
     cardR * Math.cos(th), 2.05, cardR * Math.sin(th)
   );
@@ -866,7 +892,6 @@ function loadMaterialTexture(material, url, aspect) {
   }, undefined, () => {});
 }
 
-/* ---- procedural halo ---- */
 function makeHaloTexture() {
   const c = document.createElement('canvas'); c.width = 256; c.height = 256;
   const ctx = c.getContext('2d');
@@ -881,7 +906,6 @@ function makeHaloTexture() {
   return tex;
 }
 
-/* ---- floor radial gradient ---- */
 function makeFloorTexture() {
   const c = document.createElement('canvas'); c.width = 512; c.height = 512;
   const ctx = c.getContext('2d');
@@ -890,7 +914,6 @@ function makeFloorTexture() {
   g.addColorStop(.55, '#111520');
   g.addColorStop(1, '#090B10');
   ctx.fillStyle = g; ctx.fillRect(0,0,512,512);
-  // subtle neon hints
   for (let i=0;i<8;i++) {
     ctx.strokeStyle = i % 2 ? 'rgba(0,240,255,0.04)' : 'rgba(243,181,98,0.04)';
     ctx.lineWidth = 1;
@@ -903,7 +926,6 @@ function makeFloorTexture() {
   return tex;
 }
 
-/* ---- card typography plate ---- */
 function makePlateCanvas(item) {
   const c = document.createElement('canvas'); c.width = 640; c.height = 240;
   const ctx = c.getContext('2d');
@@ -936,7 +958,6 @@ function makePlateCanvas(item) {
   return c;
 }
 
-/* ============================================================= BUILD SCENE */
 function initThree() {
   renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -947,7 +968,6 @@ function initThree() {
 
   scene = new THREE.Scene();
   scene.background = new THREE.Color(0x090b10);
-  scene.fog = new THREE.FogExp2(0x090b10, 0.014);
 
   const fov = window.innerWidth >= window.innerHeight ? 56 : 70;
   camera = new THREE.PerspectiveCamera(fov, window.innerWidth/window.innerHeight, 0.08, 140);
@@ -956,10 +976,13 @@ function initThree() {
   raycaster = new THREE.Raycaster();
   pointerNDC = new THREE.Vector2();
 
-  scene.add(new THREE.AmbientLight(0x2a3442, 0.9));
-  const key = new THREE.DirectionalLight(0x8899bb, 0.5);
+  scene.add(new THREE.AmbientLight(0xffffff, 1.8)); 
+  const key = new THREE.DirectionalLight(0xffffff, 2.5);
   key.position.set(6, 10, 5);
   scene.add(key);
+  const fill = new THREE.DirectionalLight(0x8899bb, 1.5);
+  fill.position.set(-6, 5, -5);
+  scene.add(fill);
 
   buildFloorCeiling();
   buildWalls();
@@ -992,34 +1015,27 @@ function buildFloorCeiling() {
 }
 
 function buildWalls() {
-  // Outer wall (r=18, BackSide since we're inside)
   const outerWallGeo = new THREE.CylinderGeometry(R_OUTER, R_OUTER, H, 96, 1, true);
-  const outerWallMat = new THREE.MeshStandardMaterial({ color: 0x0a0d14, side: THREE.BackSide, roughness: 0.9, metalness: 0.2 });
+  const outerWallMat = new THREE.MeshStandardMaterial({ color: 0x1a202c, side: THREE.BackSide, roughness: 0.9, metalness: 0.2 });
   const outerWall = new THREE.Mesh(outerWallGeo, outerWallMat);
   outerWall.position.y = H/2;
   scene.add(outerWall);
 
-  // Inner wall (r=12.2, FrontSide since we're outside it)
   const innerWallGeo = new THREE.CylinderGeometry(R_INNER, R_INNER, H, 96, 1, true);
-  const innerWallMat = new THREE.MeshStandardMaterial({ color: 0x0c1018, side: THREE.FrontSide, roughness: 0.9, metalness: 0.2 });
+  const innerWallMat = new THREE.MeshStandardMaterial({ color: 0x1a202c, side: THREE.FrontSide, roughness: 0.9, metalness: 0.2 });
   const innerWall = new THREE.Mesh(innerWallGeo, innerWallMat);
   innerWall.position.y = H/2;
   scene.add(innerWall);
 }
 
 function buildMurals() {
-  const images = [
-    './cyberpunk-approach-path-2.jpg',
-    './cyberpunk-moonwater-reflection-wide-4.jpg',
-    './cyberpunk-lantern-court-3.jpg'
-  ];
+  const images = [BG1, BG2, BG3];
   const arc = 0.5;
   const panelH = 5.4;
   const panelY = 2.8;
   const angles = [0.1, -0.7, -1.5, -2.3, -3.1, -3.9];
 
   angles.forEach((th, i) => {
-    // Outer panel (facing inward)
     const outerUrl = images[i % 3];
     const outerW = R_OUTER * arc * 0.96;
     const outerGeo = new THREE.PlaneGeometry(outerW, panelH);
@@ -1032,7 +1048,6 @@ function buildMurals() {
     scene.add(outerMesh);
     murals.push(outerMesh);
 
-    // Inner panel (offset for stagger, facing outward)
     const thInner = th - 0.35;
     const innerUrl = images[(i+1) % 3];
     const innerW = R_INNER * arc * 0.96;
@@ -1060,7 +1075,6 @@ function buildCards() {
     group.position.set(cardR * Math.cos(th), 2.05, cardR * Math.sin(th));
     group.rotation.y = isOuter ? -(th + Math.PI/2) : (Math.PI/2 - th);
 
-    // Back halo
     const halo = new THREE.Mesh(
       new THREE.PlaneGeometry(2.25, 2.45),
       new THREE.MeshBasicMaterial({ map: haloTexture, transparent: true, opacity: 0.7, blending: THREE.AdditiveBlending, depthWrite: false })
@@ -1068,7 +1082,6 @@ function buildCards() {
     halo.position.z = -0.02;
     group.add(halo);
 
-    // Frame mat
     const matColor = item.type === 'PORTRAIT' ? 0xB8893E : 0x1B2030;
     const frame = new THREE.Mesh(
       new THREE.BoxGeometry(1.73, 2.03, 0.05),
@@ -1076,7 +1089,6 @@ function buildCards() {
     );
     group.add(frame);
 
-    // Artwork plane (upper)
     const artGeo = new THREE.PlaneGeometry(1.58, 1.30);
     const artMat = new THREE.MeshBasicMaterial({ color: 0x0a0d14 });
     const art = new THREE.Mesh(artGeo, artMat);
@@ -1084,7 +1096,6 @@ function buildCards() {
     loadMaterialTexture(artMat, item.image, 1.58 / 1.30);
     group.add(art);
 
-    // Typography plate
     const plateCanvas = makePlateCanvas(item);
     const plateTex = new THREE.CanvasTexture(plateCanvas);
     plateTex.colorSpace = THREE.SRGBColorSpace;
@@ -1095,14 +1106,12 @@ function buildCards() {
     plate.position.set(0, -0.65, 0.04);
     group.add(plate);
 
-    // Candle accent for portrait
     if (item.type === 'PORTRAIT') {
-      const candle = new THREE.PointLight(0xFFAA55, 1.5, 3.5, 2);
-      candle.position.set(0, 0.2, 0.5);
+      const candle = new THREE.PointLight(0xFFAA55, 2.5, 4.5, 2);
+      candle.position.set(0, 0.2, 0.8);
       group.add(candle);
     }
 
-    // tag for raycasting
     const tag = { type: 'card', index: i };
     art.userData = tag; plate.userData = tag; halo.userData = tag; frame.userData = tag;
 
@@ -1126,25 +1135,24 @@ function buildRain() {
   }
   rainGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
   rainMesh = new THREE.LineSegments(rainGeo, new THREE.LineBasicMaterial({
-    color: 0xb4d8ff, transparent: true, opacity: 0.28
+    color: 0xb4d8ff, transparent: true, opacity: 0.15 
   }));
   rainMesh.frustumCulled = false;
   scene.add(rainMesh);
 }
 
 function buildLights() {
-  const cyan = new THREE.PointLight(0x00F0FF, 1.4, 20, 2);
+  const cyan = new THREE.PointLight(0x00F0FF, 2.5, 20, 2);
   cyan.position.set(0, 3.5, 0);
   scene.add(cyan);
-  const amber = new THREE.PointLight(0xF3B562, 1.0, 20, 2);
+  const amber = new THREE.PointLight(0xF3B562, 2.0, 20, 2);
   amber.position.set(10, 3.5, 10);
   scene.add(amber);
-  const crimson = new THREE.PointLight(0xFF2A85, 0.9, 20, 2);
+  const crimson = new THREE.PointLight(0xFF2A85, 1.5, 20, 2);
   crimson.position.set(-10, 3.5, -10);
   scene.add(crimson);
 }
 
-/* ============================================================= INTERACTION */
 let isDragging = false;
 let dragStartX = 0, dragStartY = 0, dragMoved = 0;
 let hoveringCard = null;
@@ -1263,7 +1271,6 @@ function updateHover(e) {
   if (hit) {
     hoveringCard = hit.index;
     galleryEl.classList.add('pointing');
-    // Show pill only when focused on this card
     if (camState.mode === 'focused' && camState.focusIndex === hit.index) {
       openPill.classList.add('show');
       if (!isMobile()) {
@@ -1283,7 +1290,6 @@ function updateHover(e) {
   }
 }
 
-/* ============================================================= CAMERA ACTIONS */
 function currentLook() {
   const dir = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion);
   return camera.position.clone().add(dir.multiplyScalar(8));
@@ -1339,18 +1345,15 @@ function currentItemIndex() {
   return closest;
 }
 
-/* ============================================================= ANIMATE */
 function animate() {
   requestAnimationFrame(animate);
   const dt = Math.min(clock.getDelta(), 0.05);
-  const elapsed = clock.elapsedTime;
 
   if (!camState.entranceStarted) {
     renderer.render(scene, camera);
     return;
   }
 
-  // Entrance
   if (!camState.entranceDone) {
     camState.entranceT += dt / 1.4;
     const t = clamp(camState.entranceT, 0, 1);
@@ -1396,7 +1399,6 @@ function animate() {
     camera.lookAt(look);
   }
 
-  // Rain
   if (!prefersReducedMotion && rainMesh) {
     const pos = rainGeo.attributes.position.array;
     for (let i = 0; i < pos.length; i += 6) {
@@ -1416,7 +1418,6 @@ function updateHUD() {
   telemetry.textContent = String(Math.round(pct * 100)).padStart(2, '0') + '%';
 }
 
-/* ============================================================= ENTRANCE */
 let fontsReady = false;
 let texturesReady = false;
 
@@ -1435,7 +1436,6 @@ function checkEntrance() {
 document.fonts.ready.then(() => { fontsReady = true; checkEntrance(); });
 setTimeout(() => { fontsReady = true; texturesReady = true; checkEntrance(); }, 4000);
 
-// Texture readiness: wait for portrait to load or fail
 (function waitPortrait() {
   const img = new Image();
   img.crossOrigin = 'anonymous';
@@ -1444,14 +1444,12 @@ setTimeout(() => { fontsReady = true; texturesReady = true; checkEntrance(); }, 
   img.src = PORTRAIT_URL;
 })();
 
-/* ============================================================= DOSSIER */
 let currentChapter = 0;
 
 function openDossier(index) {
   currentChapter = index;
   const item = ITEMS[index];
 
-  // Flyer from card's screen position
   const card = cards[index];
   if (card && !prefersReducedMotion) {
     const wPos1 = new THREE.Vector3(-0.79, 0.65, 0.04);
@@ -1472,7 +1470,6 @@ function openDossier(index) {
     flyer.style.height = Math.abs(y2-y1) + 'px';
     document.body.appendChild(flyer);
 
-    // target rect
     dossier.classList.add('open');
     const targetRect = dossier.querySelector('.dossier-portrait').getBoundingClientRect();
 
@@ -1484,7 +1481,6 @@ function openDossier(index) {
     dossier.classList.add('open');
   }
 
-  // populate
   document.getElementById('dossier-portrait-bg').style.backgroundImage = `url(${item.image})`;
   document.getElementById('dossier-code').textContent = item.code;
   document.getElementById('dossier-title').textContent = item.title;
@@ -1493,7 +1489,6 @@ function openDossier(index) {
   document.getElementById('dossier-body').textContent = item.story;
   document.getElementById('dossier-meta').textContent = `CHAPTER ${String(index+1).padStart(2,'0')} / ${String(ITEMS.length).padStart(2,'0')}`;
 
-  // chips
   const chipsEl = document.getElementById('dossier-chips');
   const outputEl = document.getElementById('dossier-output');
   chipsEl.innerHTML = '';
@@ -1510,7 +1505,6 @@ function openDossier(index) {
   });
   outputEl.innerHTML = `<b>${item.tags[0]}</b> — ${item.highlights[item.tags[0]] || ''}`;
 
-  // accordion
   const accEl = document.getElementById('dossier-accordion');
   accEl.innerHTML = '';
   item.specs.forEach((spec) => {
@@ -1530,7 +1524,6 @@ function openDossier(index) {
     accEl.appendChild(row);
   });
 
-  // strip cards
   const stripEl = document.getElementById('strip-cards');
   stripEl.innerHTML = '';
   ITEMS.forEach((c, i) => {
@@ -1558,7 +1551,6 @@ function closeDossier() {
   hud.classList.remove('hidden');
 }
 
-/* ============================================================= ARCHIVE */
 function openArchive() {
   buildArchiveGrid();
   archive.classList.add('open');
@@ -1595,7 +1587,6 @@ function buildArchiveGrid() {
   });
 }
 
-/* ============================================================= DRAWER */
 function openDrawer() {
   drawer.classList.add('open');
   drawerVeil.classList.add('show');
@@ -1607,7 +1598,6 @@ function closeDrawer() {
   drawer.setAttribute('aria-hidden', 'true');
 }
 
-/* ============================================================= WIRING */
 document.getElementById('step-prev').addEventListener('click', () => stepItem(-1));
 document.getElementById('step-next').addEventListener('click', () => stepItem(1));
 document.getElementById('mode-archive').addEventListener('click', openArchive);
@@ -1621,7 +1611,6 @@ document.getElementById('back-3d').addEventListener('click', () => { closeDossie
 document.getElementById('drawer-close').addEventListener('click', closeDrawer);
 drawerVeil.addEventListener('click', closeDrawer);
 
-// Nav links
 document.querySelectorAll('[data-nav]').forEach(a => {
   a.addEventListener('click', (e) => {
     e.preventDefault();
@@ -1639,7 +1628,6 @@ document.getElementById('brand-home').addEventListener('click', (e) => {
   if (camState.mode !== 'walk') stepBack();
 });
 
-// Copy email
 document.getElementById('copy-email').addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(EMAIL);
@@ -1649,7 +1637,6 @@ document.getElementById('copy-email').addEventListener('click', async () => {
   } catch(e) {}
 });
 
-// Form submit
 document.getElementById('drawer-form').addEventListener('submit', (e) => {
   e.preventDefault();
   const btn = e.target.querySelector('.send-btn');
@@ -1657,7 +1644,6 @@ document.getElementById('drawer-form').addEventListener('submit', (e) => {
   setTimeout(() => { btn.textContent = 'SEND MESSAGE →'; e.target.reset(); }, 1600);
 });
 
-// Backdrop switcher
 const BACKDROP_MODES = ['ALL SCENES', 'ALLEYWAY', 'MOONWATER', 'LANTERN CT'];
 let backdropIdx = 0;
 backdropBtn.addEventListener('click', () => {
@@ -1670,16 +1656,15 @@ function applyBackdropMode() {
   murals.forEach(m => {
     let visible = true;
     if (mode !== 'ALL SCENES') {
-      if (mode === 'ALLEYWAY') visible = m.userData.image.includes('approach');
-      else if (mode === 'MOONWATER') visible = m.userData.image.includes('moonwater');
-      else if (mode === 'LANTERN CT') visible = m.userData.image.includes('lantern');
+      if (mode === 'ALLEYWAY') visible = m.userData.image.includes('1519501025264');
+      else if (mode === 'MOONWATER') visible = m.userData.image.includes('1545063914');
+      else if (mode === 'LANTERN CT') visible = m.userData.image.includes('1555680202');
     }
     m.material.opacity = visible ? 1 : 0.25;
     m.material.transparent = true;
   });
 }
 
-/* ============================================================= BOOT */
 initThree();
 animate();
 </script>
