@@ -18,6 +18,7 @@
       --muted: #a5b2b6;
       --cyan: #69e8e1;
       --mint: #a2e8c1;
+      --amber: #ffb86c;
       --line: rgba(207, 232, 231, .18);
       --mono: 'DM Mono', monospace;
       --sans: 'Space Grotesk', sans-serif;
@@ -244,6 +245,13 @@
     }
     .hud strong { color: var(--cyan); font-weight: 400; }
 
+    #debug-status {
+      position: fixed; z-index: 50; left: 24px; top: 84px; max-width: 420px;
+      padding: 8px 10px; border: 1px solid rgba(255, 184, 108, .45);
+      background: rgba(12, 8, 6, .88); color: var(--amber);
+      font: 9px/1.5 var(--mono); display: none;
+    }
+
     .fallback {
       position: fixed; z-index: 4; right: 20px; bottom: 20px; display: none;
       padding: 9px 12px; border: 1px solid var(--line); background: #09111a;
@@ -311,6 +319,7 @@
   <canvas id="city" aria-hidden="true"></canvas>
   <div class="vignette" aria-hidden="true"></div>
   <div id="grain" aria-hidden="true"></div>
+  <div id="debug-status" role="status"></div>
 
   <header class="header" id="header">
     <div class="header-inner">
@@ -419,8 +428,12 @@
     <a href="#top">Return to start ↑</a>
   </footer>
 
-    <script type="module">
+  <script type="module">
     import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js';
+    import { EffectComposer } from 'https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/postprocessing/UnrealBloomPass.js';
+    import { OutputPass } from 'https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/postprocessing/OutputPass.js';
 
     const debugBox = document.querySelector('#debug-status');
     const logIssue = msg => {
@@ -514,30 +527,94 @@
       if (!canvas) { logIssue('Missing <canvas id="city">'); return; }
 
       const scene = new THREE.Scene();
-      scene.fog = new THREE.FogExp2(0x05080d, mobile ? .007 : .0055);
+      scene.fog = new THREE.FogExp2(0x05080d, mobile ? .0065 : .0052);
 
       const camera = new THREE.PerspectiveCamera(mobile ? 64 : 56, innerWidth / innerHeight, .1, 480);
       camera.position.set(0, 7.5, 22);
-      scene.add(camera); // needed because backdrop planes are children of the camera
+      scene.add(camera);
 
-      // FIX: was `reduced` (undefined) -> ReferenceError that stopped the whole scene
       const pixelRatio = Math.min(devicePixelRatio || 1, reduce ? 1 : (mobile ? 1.25 : 1.65));
       renderer.setPixelRatio(pixelRatio);
       renderer.setSize(innerWidth, innerHeight);
-      renderer.setClearColor(0x05080d, 0);
+      renderer.setClearColor(0x05080d, 1);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.05;
 
+      // Post-processing pipeline: RenderPass -> UnrealBloomPass -> OutputPass
+      const composer = new EffectComposer(renderer);
+      composer.setPixelRatio(pixelRatio);
+      composer.setSize(innerWidth, innerHeight);
+
+      const renderPass = new RenderPass(scene, camera);
+      composer.addPass(renderPass);
+
+      const bloomPass = new UnrealBloomPass(
+        new THREE.Vector2(innerWidth, innerHeight),
+        reduce ? 0 : (mobile ? 0.32 : 0.42),
+        0.55,
+        0.78
+      );
+      composer.addPass(bloomPass);
+
+      const outputPass = new OutputPass();
+      composer.addPass(outputPass);
+
+      // Background image (`./backgropund.jpg`) integrated as atmospheric sky/canyon planes
+      const textureLoader = new THREE.TextureLoader();
+      const parallaxPlanes = [];
+
+      function addImagePlane({ file, w, h, x, y, z, rotY = 0, parallax = 0, opacity = 1, backdrop = false, order = 0 }) {
+        const mat = new THREE.MeshBasicMaterial({
+          transparent: true,
+          opacity,
+          depthWrite: false,
+          side: THREE.DoubleSide,
+          fog: !backdrop
+        });
+        const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+        mesh.position.set(x, y, z);
+        mesh.rotation.y = rotY;
+        mesh.renderOrder = order;
+        mesh.visible = false;
+        (backdrop ? camera : scene).add(mesh);
+
+        textureLoader.load(
+          `./${file}`,
+          tex => {
+            tex.colorSpace = THREE.SRGBColorSpace;
+            tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+            mat.map = tex;
+            mat.needsUpdate = true;
+            const aw = tex.image.width, ah = tex.image.height;
+            const s = Math.min(w / aw, h / ah);
+            mesh.scale.set((aw * s) / w, (ah * s) / h, 1);
+            mesh.visible = true;
+            if (!backdrop) parallaxPlanes.push({ mesh, baseX: x, baseY: y, parallax });
+            requestFrame();
+          },
+          undefined,
+          () => logIssue(`Failed to load ./${file} — ensure it is next to this HTML file.`)
+        );
+      }
+
+      // Camera-locked distant skyline backdrop + deeper canyon planes along the spline
+      addImagePlane({ file: 'backgropund.jpg', w: 120, h: 120, x: 0, y: 8, z: -155, opacity: 0.42, backdrop: true, order: -20 });
+      addImagePlane({ file: 'backgropund.jpg', w: 46, h: 68, x: -16, y: 16, z: -65, rotY: 0.22, parallax: 0.25, opacity: 0.34, order: -12 });
+      addImagePlane({ file: 'backgropund.jpg', w: 46, h: 68, x: 16, y: 16, z: -95, rotY: -0.22, parallax: 0.25, opacity: 0.34, order: -12 });
+
+      // Procedural city grid & wireframe/dark towers
       const neonGrid = new THREE.GridHelper(320, 80, 0x69e8e1, 0x227882);
       neonGrid.position.set(0, 0, -90);
       neonGrid.material.transparent = true;
-      neonGrid.material.opacity = 0.55;
+      neonGrid.material.opacity = 0.48;
       scene.add(neonGrid);
 
       const towerGeo = new THREE.BoxGeometry(1, 1, 1);
       const towerMat = new THREE.MeshStandardMaterial({
-        color: 0x0e1d2c, roughness: 0.55, metalness: 0.4,
-        emissive: 0x0d2b38, emissiveIntensity: 1.0
+        color: 0x0c1926, roughness: 0.55, metalness: 0.45,
+        emissive: 0x09202b, emissiveIntensity: 0.9
       });
-      const edgeMat = new THREE.LineBasicMaterial({ color: 0x69e8e1, transparent: true, opacity: 0.65 });
+      const edgeMat = new THREE.LineBasicMaterial({ color: 0x69e8e1, transparent: true, opacity: 0.52 });
       const edgeGeo = new THREE.EdgesGeometry(towerGeo);
 
       for (let i = 0; i < 24; i++) {
@@ -546,7 +623,7 @@
           const w = 5 + (i % 4) * 1.6;
           const h = 16 + ((i * 7) % 5) * 10;
           const d = 6 + (i % 3) * 2;
-          const x = side * (mobile ? 8.5 + (i % 2) * 3.5 : 13 + (i % 3) * 5.5);
+          const x = side * (mobile ? 9.5 + (i % 2) * 3.5 : 14.5 + (i % 3) * 5.5);
 
           const m = new THREE.Mesh(towerGeo, towerMat);
           m.position.set(x, h / 2 - 2, z);
@@ -562,64 +639,162 @@
         }
       }
 
-      const textureLoader = new THREE.TextureLoader();
-      const spritePlanes = [];
+      // 3D Neon Billboards carrying Geejula Anurahi's portfolio data
+      function createBillboardTexture({ code, tag, title, lines, accent = '#69e8e1', glow = 'rgba(105, 232, 225, 0.35)' }) {
+        const c = document.createElement('canvas');
+        c.width = 1024;
+        c.height = 640;
+        const ctx = c.getContext('2d');
 
-      // Sprites keep their real aspect ratio: each is fitted inside a w x h box.
-      // `backdrop` planes are attached to the camera so you never fly through them.
-      function addSpritePlane({ file, w, h, x, y, z, rotY = 0, parallax = 0, bobAmp = 0, bobSpeed = 0, backdrop = false, order = 0 }) {
-        const mat = new THREE.MeshBasicMaterial({
-          transparent: true, opacity: 1, depthWrite: false, side: THREE.DoubleSide,
-          fog: !backdrop
-        });
-        const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
-        mesh.position.set(x, y, z);
-        mesh.rotation.y = rotY;
-        mesh.renderOrder = order;
-        mesh.visible = false; // hidden until the texture arrives (no white boxes)
-        (backdrop ? camera : scene).add(mesh);
+        // Dark glass backing
+        const bgGrad = ctx.createLinearGradient(0, 0, 1024, 640);
+        bgGrad.addColorStop(0, 'rgba(6, 13, 22, 0.94)');
+        bgGrad.addColorStop(1, 'rgba(9, 18, 29, 0.90)');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, 1024, 640);
 
-        textureLoader.load(
-          `./${file}`,
-          tex => {
-            tex.colorSpace = THREE.SRGBColorSpace;
-            tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-            mat.map = tex;
-            mat.needsUpdate = true;
-            const aw = tex.image.width, ah = tex.image.height;
-            const s = Math.min(w / aw, h / ah);
-            mesh.scale.set((aw * s) / w, (ah * s) / h, 1);
-            mesh.visible = true;
-            if (!backdrop) spritePlanes.push({ mesh, baseX: x, baseY: y, parallax, bobAmp, bobSpeed });
-            requestFrame();
-          },
-          undefined,
-          () => logIssue(`Missing sprite: ./${file}`)
-        );
+        // Subtle scanlines
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.025)';
+        for (let y = 0; y < 640; y += 6) ctx.fillRect(0, y, 1024, 2);
+
+        // Outer neon frame
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 6;
+        ctx.strokeRect(24, 24, 976, 592);
+
+        // Top accent bar
+        ctx.fillStyle = accent;
+        ctx.fillRect(24, 24, 180, 10);
+
+        // Metadata header
+        ctx.font = '600 24px "DM Mono", monospace';
+        ctx.fillStyle = accent;
+        ctx.fillText(`${code}  //  ${tag}`, 56, 86);
+
+        // Main title
+        ctx.font = '700 54px "Space Grotesk", sans-serif';
+        ctx.fillStyle = '#eef4f3';
+        ctx.fillText(title, 56, 168);
+
+        // Divider
+        ctx.fillStyle = glow;
+        ctx.fillRect(56, 198, 912, 3);
+
+        // Info lines
+        ctx.font = '500 32px "Space Grotesk", sans-serif';
+        ctx.fillStyle = '#d3e1e2';
+        let yPos = 262;
+        for (const line of lines) {
+          ctx.fillText(line, 56, yPos);
+          yPos += 54;
+        }
+
+        // Bottom status strip
+        ctx.font = '500 22px "DM Mono", monospace';
+        ctx.fillStyle = '#a2e8c1';
+        ctx.fillText('GEEJULA ANURAHI · DUBLIN, IE · VERIFIED NODE', 56, 576);
+
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+        return tex;
       }
 
-      // Backdrops: fixed distance from the camera (local coords), drawn first
-      addSpritePlane({ file: '01_background_city_sky.png', w: 150, h: 48, x: 0, y: 10.5, z: -137, backdrop: true, order: -20 });
-      addSpritePlane({ file: '16_wet_street_fog_background.png', w: 80, h: 34, x: 0, y: 0.5, z: -94, backdrop: true, order: -19 });
+      const billboardsData = [
+        {
+          code: 'BB-00',
+          tag: 'DUBLIN NODE',
+          title: 'Geejula Anurahi',
+          lines: [
+            'Software Engineer · FinTech & Reliability',
+            '15K+ Users · 99.9% Uptime · 35% Faster Recovery',
+            'Dublin, Ireland · Stamp 1G'
+          ],
+          accent: '#69e8e1',
+          x: 7.2, y: 9.2, z: 6, rotY: -0.28, w: 9.2, h: 5.75
+        },
+        {
+          code: 'BB-01',
+          tag: 'CORE SYSTEMS',
+          title: 'FinTech Backend Engineering',
+          lines: [
+            '8+ backend features for Transaction Monitoring',
+            'Used by 15,000+ users across 12 releases',
+            'Stack: Java · Spring Boot · Event & API Services'
+          ],
+          accent: '#69e8e1',
+          x: -7.6, y: 9.5, z: -16, rotY: 0.28, w: 9.6, h: 6.0
+        },
+        {
+          code: 'BB-02',
+          tag: 'RELIABILITY',
+          title: 'Production Incident & RCA',
+          lines: [
+            'Owned 30+ P2 incidents & deep log/service RCA',
+            'Cut recovery time by 35% & recurring faults by 25%',
+            'Sustained 99.9% service availability'
+          ],
+          accent: '#a2e8c1',
+          x: 7.8, y: 9.5, z: -48, rotY: -0.28, w: 9.6, h: 6.0
+        },
+        {
+          code: 'BB-03',
+          tag: 'DEVOPS & GENAI',
+          title: 'Automation & Hackathon Win',
+          lines: [
+            'Automated Jira → Azure DevOps migration',
+            '25 projects · 3,500 work items · 40 workflows',
+            '1st Place · Company-Wide GenAI Hackathon'
+          ],
+          accent: '#ffb86c',
+          x: -7.8, y: 9.6, z: -82, rotY: 0.28, w: 9.6, h: 6.0
+        },
+        {
+          code: 'BB-04',
+          tag: 'CONTACT & LINKS',
+          title: 'Let’s Build Dependable Systems',
+          lines: [
+            'Email: adityaanurahi1999@gmail.com',
+            'Phone: +353 89 942 9793',
+            'GitHub: github.com/adityaanurahi1999-max'
+          ],
+          accent: '#69e8e1',
+          x: 7.4, y: 9.4, z: -106, rotY: -0.26, w: 9.6, h: 6.0
+        }
+      ];
 
-      // Midground
-      addSpritePlane({ file: '02_left_tower.png', w: 14, h: 28, x: mobile ? -6.5 : -13, y: 12, z: -18, rotY: 0.14, parallax: 0.5 });
-      addSpritePlane({ file: '03_night_city_ramen_building.png', w: 15, h: 20, x: mobile ? 5.5 : 11, y: 10, z: -28, rotY: -0.16, parallax: 0.6 });
-      addSpritePlane({ file: '04_techcorp_building.png', w: 15, h: 22, x: mobile ? -6 : -12, y: 11, z: -46, rotY: 0.15, parallax: 0.6 });
-      addSpritePlane({ file: '05_neon_sign_building.png', w: 16, h: 22, x: mobile ? 6 : 12, y: 11, z: -66, rotY: -0.15, parallax: 0.6 });
-      addSpritePlane({ file: '06_right_techcorp_building.png', w: 15, h: 22, x: mobile ? 6.5 : 13, y: 11, z: -88, rotY: -0.16, parallax: 0.6 });
-      addSpritePlane({ file: '07_overhead_cables.png', w: 34, h: 12, x: 0, y: 15, z: -36, parallax: 0.4 });
-      addSpritePlane({ file: '09_faded_midground_building.png', w: 18, h: 22, x: mobile ? -7 : -14, y: 11, z: -102, rotY: 0.12, parallax: 0.4 });
-      addSpritePlane({ file: '08_flying_car.png', w: 8, h: 5, x: mobile ? 3.5 : 6.5, y: 10, z: -14, rotY: -0.3, parallax: 1.0, bobAmp: 0.45, bobSpeed: 1.8 });
+      const billboardMeshes = [];
+      for (const bb of billboardsData) {
+        const tex = createBillboardTexture(bb);
+        const mat = new THREE.MeshBasicMaterial({
+          map: tex,
+          transparent: true,
+          opacity: 0.96,
+          side: THREE.DoubleSide
+        });
+        const plane = new THREE.Mesh(new THREE.PlaneGeometry(bb.w, bb.h), mat);
+        plane.position.set(bb.x, bb.y, bb.z);
+        plane.rotation.y = bb.rotY;
 
-      // Foreground
-      addSpritePlane({ file: '11_ramen_food_cart.png', w: 7.5, h: 7.5, x: mobile ? 3.8 : 7.5, y: 5.2, z: 6, rotY: -0.2, parallax: 1.2 });
-      addSpritePlane({ file: '12_pedestrian.png', w: 4.5, h: 7.5, x: mobile ? -3.6 : -6.5, y: 5.2, z: 9, rotY: 0.15, parallax: 1.4 });
-      addSpritePlane({ file: '10_foreground_scaffold.png', w: 8.5, h: 10, x: mobile ? -4.5 : -9, y: 6.5, z: -4, rotY: 0.2, parallax: 1.2 });
-      addSpritePlane({ file: '13_neon_cable_wall.png', w: 7.5, h: 7.5, x: mobile ? 4.5 : 9, y: 6, z: -22, rotY: -0.2, parallax: 1.1 });
-      addSpritePlane({ file: '14_small_shopfront.png', w: 8.5, h: 7.5, x: mobile ? -4.8 : -9.5, y: 5.2, z: -40, rotY: 0.2, parallax: 1.1 });
-      addSpritePlane({ file: '15_motorcycle.png', w: 6, h: 4.8, x: mobile ? 3.2 : 6, y: 4.2, z: 13, rotY: -0.28, parallax: 1.5 });
+        // Subtle backing frame
+        const frame = new THREE.Mesh(
+          new THREE.BoxGeometry(bb.w + 0.24, bb.h + 0.24, 0.16),
+          new THREE.MeshStandardMaterial({
+            color: 0x09131e,
+            emissive: new THREE.Color(bb.accent),
+            emissiveIntensity: 0.22,
+            roughness: 0.4,
+            metalness: 0.7
+          })
+        );
+        frame.position.z = -0.1;
+        plane.add(frame);
 
+        scene.add(plane);
+        billboardMeshes.push({ mesh: plane, baseX: bb.x, baseY: bb.y });
+      }
+
+      // Rain particles
       const rainCount = reduce ? 0 : (mobile ? 180 : 380);
       const rainPositions = new Float32Array(rainCount * 3);
       for (let i = 0; i < rainCount; i++) {
@@ -643,6 +818,7 @@
       glowB.position.set(8, 12, -35);
       scene.add(glowB);
 
+      // Scroll spline path
       const path = new THREE.CatmullRomCurve3([
         new THREE.Vector3(0, 7.5, 22),
         new THREE.Vector3(-1.5, 8, -15),
@@ -653,7 +829,6 @@
 
       let target = 0, current = 0, pointerX = 0, pointerY = 0, last = 0, visible = true, queued = false;
 
-      // Reduced motion: no continuous loop, but still redraw on scroll / pointer / resize / texture load
       const requestFrame = () => {
         if (reduce && !queued && visible) {
           queued = true;
@@ -676,10 +851,14 @@
       }, { passive: true });
 
       addEventListener('resize', () => {
+        const pr = Math.min(devicePixelRatio || 1, reduce ? 1 : (mobile ? 1.25 : 1.65));
         camera.aspect = innerWidth / innerHeight;
         camera.updateProjectionMatrix();
-        renderer.setPixelRatio(Math.min(devicePixelRatio || 1, reduce ? 1 : (mobile ? 1.25 : 1.65)));
+        renderer.setPixelRatio(pr);
         renderer.setSize(innerWidth, innerHeight);
+        composer.setPixelRatio(pr);
+        composer.setSize(innerWidth, innerHeight);
+        bloomPass.setSize(innerWidth, innerHeight);
         updateTarget();
       });
 
@@ -701,10 +880,15 @@
         camera.position.set(pos.x + (mobile ? 0 : pointerX * 1.1), pos.y - (mobile ? 0 : pointerY * .5), pos.z);
         camera.lookAt(look.x + (mobile ? 0 : pointerX * .5), look.y, look.z);
 
-        for (const item of spritePlanes) {
-          const bob = item.bobAmp ? Math.sin(time * 0.001 * item.bobSpeed) * item.bobAmp : 0;
+        for (const item of parallaxPlanes) {
           item.mesh.position.x = item.baseX + (mobile ? 0 : pointerX * item.parallax * 0.55);
-          item.mesh.position.y = item.baseY + bob - (mobile ? 0 : pointerY * item.parallax * 0.25);
+          item.mesh.position.y = item.baseY - (mobile ? 0 : pointerY * item.parallax * 0.25);
+        }
+
+        for (let i = 0; i < billboardMeshes.length; i++) {
+          const b = billboardMeshes[i];
+          const hover = reduce ? 0 : Math.sin(time * 0.0012 + i) * 0.14;
+          b.mesh.position.y = b.baseY + hover;
         }
 
         if (rain) {
@@ -719,7 +903,7 @@
         glowA.intensity = 32 + Math.sin(time * .0007) * 4;
         glowB.intensity = 26 + Math.sin(time * .0005 + 2) * 4;
 
-        renderer.render(scene, camera);
+        composer.render();
         finishLoading();
         if (!reduce) requestAnimationFrame(render);
       }
