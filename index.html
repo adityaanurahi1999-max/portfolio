@@ -6,7 +6,7 @@
 <title>Aditya Anurahi — Software Engineer</title>
 <meta name="description" content="Aditya Anurahi — Dublin-based Software Engineer & QA Specialist working on FinTech backend systems, reliability, and GenAI.">
 <meta name="theme-color" content="#050C09">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050C09'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%2339FF9C' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050C09'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23A78BFA' stroke-width='2'/%3E%3C/svg%3E">
 
 <!-- ============ SOCIAL / SEO ============ -->
 <meta property="og:type" content="profile">
@@ -46,14 +46,14 @@
   --ink-65:rgba(230,247,238,.68);
   --ink-35:rgba(230,247,238,.28);
   --ink-15:rgba(230,247,238,.12);
-  --chip-on:#39FF9C;
+  --chip-on:#A78BFA;
   --chip-ink:#04110B;
   --drawer:#091611;
   --page:#06100C;
   --band:#0B1B14;
-  --mat:#1E6B47;
-  --accent-primary:#39FF9C;
-  --accent-secondary:#10B981;
+  --mat:#5B3A8E;
+  --accent-primary:#A78BFA;
+  --accent-secondary:#8B5CF6;
   --btn-ink:#04110B;
 
   --u:min(calc(100vw / 1440), calc(100vh / 900));
@@ -178,7 +178,7 @@ h1.display{
   font-family:"Syne",sans-serif;font-weight:700;
   font-size:max(38px, calc(94 * var(--u)));line-height:.92;text-transform:uppercase;
   margin:0;letter-spacing:-.02em;color:var(--ink);
-  text-shadow:0 0 28px rgba(57,255,156,.22);
+  text-shadow:0 0 28px rgba(167,139,250,.22);
   white-space:nowrap;
 }
 h1.display .line{display:block;overflow:hidden}
@@ -198,7 +198,7 @@ h1.display .line:nth-child(2) > span{transition-delay:.06s}
   font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:max(11px, calc(10 * var(--u)));
   letter-spacing:.14em;padding:calc(8 * var(--u)) calc(15 * var(--u));border-radius:99px;opacity:0;
   transition:opacity .12s;pointer-events:none;transform:translate(-50%,-140%);
-  white-space:nowrap;box-shadow:0 10px 25px rgba(57,255,156,.28);
+  white-space:nowrap;box-shadow:0 10px 25px rgba(167,139,250,.28);
 }
 #open-pill.show{opacity:1}
 
@@ -237,7 +237,11 @@ h1.display .line:nth-child(2) > span{transition-delay:.06s}
   outline:1px solid var(--ink-35);position:relative;
   background:#07140E;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.65);
 }
-.dossier-portrait .pp-bg{position:absolute;inset:0;background-size:cover;background-position:center top;background-repeat:no-repeat}
+/* Particle portrait fills this box; the reticles sit above the canvas */
+.dossier-portrait canvas.particle-portrait-canvas{
+  position:absolute;inset:0;width:100%!important;height:100%!important;
+  display:block;z-index:1;
+}
 .dossier-portrait .reticle{position:absolute;width:14px;height:14px;border:1.5px solid var(--accent-primary);z-index:2}
 .dossier-portrait .r1{top:8px;left:8px;border-right:none;border-bottom:none}
 .dossier-portrait .r2{top:8px;right:8px;border-left:none;border-bottom:none}
@@ -570,8 +574,8 @@ h1.display .line:nth-child(2) > span{transition-delay:.06s}
   <button class="close-btn" id="dossier-close" aria-label="Close dossier">✕</button>
   <div class="dossier-inner">
     <div class="dossier-left">
-      <div class="dossier-portrait">
-        <div class="pp-bg" id="dossier-portrait-bg"></div>
+      <div class="dossier-portrait" id="dossier-portrait">
+        <!-- Particle portrait canvas is injected here on open -->
         <span class="reticle r1"></span><span class="reticle r2"></span>
         <span class="reticle r3"></span><span class="reticle r4"></span>
       </div>
@@ -646,7 +650,6 @@ const EMAIL = 'adityaanurahi1999@gmail.com';
 
 const GLYPH_SET = '0123456789ABCDEF{}[]()<>=+-*/;:_#@$%&アイウエオカキクケコサシスセソタチツテトナニヌネノ';
 
-// Tile dimensions shared by portrait + chapter canvases
 const TILE_W = 640, TILE_H = 780;
 
 /* ============================================================= CODE THUMBNAILS */
@@ -657,23 +660,23 @@ function makeCodeThumbDataUrl(codeLabel, titleLabel) {
   ctx.fillStyle = '#050C09';
   ctx.fillRect(0, 0, 640, 400);
 
-  ctx.font = '500 13px "IBM Plex Mono", monospace';
-  for (let x = 8; x < 640; x += 14) {
-    for (let y = 14; y < 400; y += 16) {
+  ctx.font = '500 12px "IBM Plex Mono", monospace';
+  for (let x = 8; x < 640; x += 13) {
+    for (let y = 14; y < 400; y += 15) {
       const ch = GLYPH_SET[(x * 7 + y * 13) % GLYPH_SET.length];
       const alpha = 0.08 + ((x + y) % 5) * 0.045;
-      ctx.fillStyle = `rgba(57, 255, 156, ${alpha})`;
+      ctx.fillStyle = `rgba(167, 139, 250, ${alpha})`;
       ctx.fillText(ch, x, y);
     }
   }
 
   ctx.fillStyle = 'rgba(5, 12, 9, 0.82)';
   ctx.fillRect(36, 120, 568, 160);
-  ctx.strokeStyle = '#39FF9C';
+  ctx.strokeStyle = '#A78BFA';
   ctx.lineWidth = 1.5;
   ctx.strokeRect(36, 120, 568, 160);
 
-  ctx.fillStyle = '#39FF9C';
+  ctx.fillStyle = '#A78BFA';
   ctx.font = '500 16px "IBM Plex Mono", monospace';
   ctx.fillText(codeLabel, 58, 162);
 
@@ -953,10 +956,9 @@ const camState = {
 let renderer, scene, camera, clock, raycaster, pointerNDC;
 const cards = [];
 const glyphCards = [];
-let codeWall = null;
-let portraitImg = null;        // HTMLImageElement once loaded
-let portraitPhotoCanvas = null; // duotone-processed photo, same TILE_W/TILE_H
-let portraitTileCtx = null;     // canvas ctx for the portrait glyph tile (needed for reveal)
+let rainLayers = [];     // [{ canvas, ctx, cols, rows, drops, grid, texture, mesh, speed, alpha, fontHead }]
+let portraitImg = null;  // HTMLImageElement once loaded
+let particlePortrait = null;
 
 function applyCoverFit(tex, aspect, anchorTop = false) {
   if (!tex.image) return;
@@ -987,8 +989,8 @@ function makeHaloTexture() {
   const c = document.createElement('canvas'); c.width = 256; c.height = 256;
   const ctx = c.getContext('2d');
   const g = ctx.createRadialGradient(128,128,0,128,128,128);
-  g.addColorStop(0,'rgba(57,255,156,0.34)');
-  g.addColorStop(.5,'rgba(16,185,129,0.14)');
+  g.addColorStop(0,'rgba(167,139,250,0.34)');
+  g.addColorStop(.5,'rgba(139,92,246,0.14)');
   g.addColorStop(1,'rgba(5,12,9,0)');
   ctx.fillStyle = g; ctx.fillRect(0,0,256,256);
   const tex = new THREE.CanvasTexture(c);
@@ -1001,12 +1003,12 @@ function makeFloorTexture() {
   const ctx = c.getContext('2d');
   const g = ctx.createRadialGradient(256,256,0,256,256,256);
   g.addColorStop(0, '#040907');
-  g.addColorStop(.62, '#0A2217');
-  g.addColorStop(.86, '#144931');
-  g.addColorStop(1, '#091E14');
+  g.addColorStop(.62, '#150A22');
+  g.addColorStop(.86, '#3A1E5C');
+  g.addColorStop(1, '#1A0E2A');
   ctx.fillStyle = g; ctx.fillRect(0,0,512,512);
   for (let i=0;i<10;i++) {
-    ctx.strokeStyle = i % 2 ? 'rgba(57,255,156,0.12)' : 'rgba(16,185,129,0.08)';
+    ctx.strokeStyle = i % 2 ? 'rgba(167,139,250,0.12)' : 'rgba(139,92,246,0.08)';
     ctx.lineWidth = 1.2;
     ctx.beginPath();
     ctx.arc(256,256, 110 + i*16, 0, Math.PI*2);
@@ -1017,84 +1019,31 @@ function makeFloorTexture() {
   return tex;
 }
 
-/* ============================================================= PORTRAIT PHOTO PROCESSING */
-// Cover-fit + duotone in the site's palette + scanlines.
-function buildPortraitPhotoCanvas(img) {
-  const c = document.createElement('canvas');
-  c.width = TILE_W; c.height = TILE_H;
-  const ctx = c.getContext('2d');
+/* ============================================================= CASCADING CODE WALL — PURPLE, LAYERED */
+// Three independent rain layers at different depths/speeds. Each layer is a
+// seamless canvas that scrolls its own glyph columns downward. The layers
+// share the same GLYPH_SET and drop logic but differ in font size, palette,
+// opacity, and speed — giving a parallax "Terminal Rain" feel.
+const RAIN_PALETTES = [
+  // Head (brightest), trail, body (dimmest)
+  { head: '#D9C7FF', trail: '#B794F6', body: 'rgba(109, 75, 184, 0.30)' },
+  { head: '#C4B5FD', trail: '#A78BFA', body: 'rgba(88, 60, 150, 0.26)' },
+  { head: '#A78BFA', trail: '#8B5CF6', body: 'rgba(64, 44, 110, 0.22)' }
+];
 
-  const iw = img.naturalWidth || img.width || 4;
-  const ih = img.naturalHeight || img.height || 4;
-  const imgAspect = iw / ih;
-  const TILE_ASPECT = TILE_W / TILE_H;
-  let sw, sh, sx, sy;
-  if (imgAspect > TILE_ASPECT) {
-    sh = ih; sw = ih * TILE_ASPECT;
-    sx = (iw - sw) / 2; sy = 0;
-  } else {
-    sw = iw; sh = iw / TILE_ASPECT;
-    sx = 0; sy = 0;
-  }
-  ctx.drawImage(img, sx, sy, sw, sh, 0, 0, TILE_W, TILE_H);
-
-  // Duotone into emerald palette
-  let data;
-  try {
-    data = ctx.getImageData(0, 0, TILE_W, TILE_H);
-  } catch (e) {
-    // canvas tainted — skip duotone and just tint with a wash
-    ctx.globalCompositeOperation = 'source-atop';
-    ctx.fillStyle = 'rgba(6, 48, 32, 0.55)';
-    ctx.fillRect(0, 0, TILE_W, TILE_H);
-    ctx.globalCompositeOperation = 'source-over';
-    return c;
-  }
-  const p = data.data;
-  const sh0 = [5, 12, 9], mid0 = [16, 185, 129], hi0 = [217, 255, 236];
-  for (let i = 0; i < p.length; i += 4) {
-    const lum = (0.2126 * p[i] + 0.7152 * p[i+1] + 0.0722 * p[i+2]) / 255;
-    let r, g, b;
-    if (lum < 0.5) {
-      const t = lum * 2;
-      r = sh0[0] + (mid0[0] - sh0[0]) * t;
-      g = sh0[1] + (mid0[1] - sh0[1]) * t;
-      b = sh0[2] + (mid0[2] - sh0[2]) * t;
-    } else {
-      const t = (lum - 0.5) * 2;
-      r = mid0[0] + (hi0[0] - mid0[0]) * t;
-      g = mid0[1] + (hi0[1] - mid0[1]) * t;
-      b = mid0[2] + (hi0[2] - mid0[2]) * t;
-    }
-    p[i] = r; p[i+1] = g; p[i+2] = b;
-  }
-  ctx.putImageData(data, 0, 0);
-
-  // Scanlines
-  ctx.globalAlpha = 0.06;
-  ctx.fillStyle = '#39FF9C';
-  for (let y = 0; y < TILE_H; y += 4) ctx.fillRect(0, y, TILE_W, 1);
-  ctx.globalAlpha = 1;
-
-  return c;
-}
-
-/* ============================================================= CASCADING CODE WALL */
-function createCodeWallSystem() {
+function createRainLayer(opts) {
+  const { width, height, cellW, cellH, fontHead, fontBody, palette } = opts;
   const canvas = document.createElement('canvas');
-  canvas.width = 2048;
-  canvas.height = 512;
+  canvas.width = width; canvas.height = height;
   const ctx = canvas.getContext('2d');
 
-  const cellW = 14;
-  const cellH = 16;
-  const cols = Math.floor(canvas.width / cellW);
-  const rows = Math.floor(canvas.height / cellH);
+  const cols = Math.floor(width / cellW);
+  const rows = Math.floor(height / cellH);
 
   const drops = Array.from({ length: cols }, () => ({
     y: Math.random() * rows,
-    speed: 6 + Math.random() * 14,
-    len: 8 + Math.floor(Math.random() * 18)
+    speed: 5 + Math.random() * 10,
+    len: 6 + Math.floor(Math.random() * 12)
   }));
 
   const grid = Array.from({ length: cols }, () =>
@@ -1105,56 +1054,96 @@ function createCodeWallSystem() {
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.wrapS = THREE.RepeatWrapping;
   texture.wrapT = THREE.ClampToEdgeWrapping;
-  texture.repeat.set(3, 1);
+  texture.repeat.set(opts.repeatX || 2, 1);
 
-  return { canvas, ctx, cols, rows, cellW, cellH, drops, grid, texture, accum: 0, mode: 'LIVE STREAM' };
+  return {
+    canvas, ctx, cols, rows, cellW, cellH, drops, grid, texture,
+    palette, fontHead, fontBody,
+    speedMul: opts.speedMul ?? 1,
+    accum: 0,
+    densitySkip: opts.densitySkip ?? 2,
+    glowHeight: opts.glowHeight ?? 0.22,
+    clearAlpha: opts.clearAlpha ?? 0.78,
+  };
 }
 
-function updateCodeWall(dt) {
-  if (!codeWall) return;
-  codeWall.accum += dt;
-  const stepInterval = codeWall.mode === 'CALM MATRIX' ? 0.11 : 0.045;
-  if (codeWall.accum < stepInterval) return;
-  const stepDt = codeWall.accum;
-  codeWall.accum = 0;
+function createCodeWallSystem() {
+  // Layer 0: far background — large, slow, sparse
+  // Layer 1: mid — medium
+  // Layer 2: near — small, fast, densest
+  rainLayers = [
+    createRainLayer({
+      width: 1024, height: 512, cellW: 14, cellH: 18,
+      fontHead: '600 12px "IBM Plex Mono", monospace',
+      fontBody: '500 11px "IBM Plex Mono", monospace',
+      palette: RAIN_PALETTES[0],
+      speedMul: 0.55, densitySkip: 3, repeatX: 2, glowHeight: 0.14
+    }),
+    createRainLayer({
+      width: 1024, height: 512, cellW: 11, cellH: 15,
+      fontHead: '600 10px "IBM Plex Mono", monospace',
+      fontBody: '500 9px "IBM Plex Mono", monospace',
+      palette: RAIN_PALETTES[1],
+      speedMul: 0.85, densitySkip: 2, repeatX: 2.5, glowHeight: 0.18
+    }),
+    createRainLayer({
+      width: 1024, height: 512, cellW: 9, cellH: 13,
+      fontHead: '600 9px "IBM Plex Mono", monospace',
+      fontBody: '500 8px "IBM Plex Mono", monospace',
+      palette: RAIN_PALETTES[2],
+      speedMul: 1.15, densitySkip: 1, repeatX: 3, glowHeight: 0.22
+    })
+  ];
 
-  const { ctx, canvas, cols, rows, cellW, cellH, drops, grid, texture, mode } = codeWall;
-  ctx.fillStyle = '#040B08';
+  // Prime each layer once
+  rainLayers.forEach(l => updateRainLayer(l, 1));
+
+  return { layers: rainLayers, mode: 'LIVE STREAM' };
+}
+
+function updateRainLayer(layer, dt) {
+  const { ctx, canvas, cols, rows, cellW, cellH, drops, grid, texture, palette, fontHead, fontBody } = layer;
+  ctx.fillStyle = `rgba(4, 11, 8, ${layer.clearAlpha})`;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  const baseGlow = ctx.createLinearGradient(0, canvas.height * 0.72, 0, canvas.height);
-  baseGlow.addColorStop(0, 'rgba(57, 255, 156, 0)');
-  baseGlow.addColorStop(1, 'rgba(57, 255, 156, 0.22)');
+  // Purple floor glow band
+  const baseGlow = ctx.createLinearGradient(0, canvas.height * (1 - layer.glowHeight), 0, canvas.height);
+  baseGlow.addColorStop(0, 'rgba(167, 139, 250, 0)');
+  baseGlow.addColorStop(1, 'rgba(167, 139, 250, 0.22)');
   ctx.fillStyle = baseGlow;
-  ctx.fillRect(0, canvas.height * 0.72, canvas.width, canvas.height * 0.28);
+  ctx.fillRect(0, canvas.height * (1 - layer.glowHeight), canvas.width, canvas.height * layer.glowHeight);
 
-  ctx.font = '600 13px "IBM Plex Mono", monospace';
   ctx.textBaseline = 'top';
-
-  const densitySkip = mode === 'HIGH DENSITY' ? 1 : 2;
 
   for (let c = 0; c < cols; c++) {
     const drop = drops[c];
     if (!prefersReducedMotion) {
-      drop.y = (drop.y + drop.speed * stepDt) % rows;
+      drop.y = (drop.y + drop.speed * layer.speedMul * dt) % rows;
     }
     const headRow = Math.floor(drop.y);
 
+    // Alternate font size per column for visual variety
+    const colFont = (c % 3 === 0) ? fontHead : fontBody;
+
     for (let r = 0; r < rows; r++) {
-      if ((c + r) % densitySkip !== 0 && r !== headRow) continue;
+      if ((c + r) % layer.densitySkip !== 0 && r !== headRow) continue;
 
       if (!prefersReducedMotion && Math.random() < 0.035) {
         grid[c][r] = GLYPH_SET[Math.floor(Math.random() * GLYPH_SET.length)];
       }
 
       const dist = (headRow - r + rows) % rows;
+
+      ctx.font = colFont;
       if (dist === 0) {
-        ctx.fillStyle = '#D9FFEC';
+        ctx.fillStyle = palette.head;
       } else if (dist < drop.len) {
         const alpha = Math.max(0.14, 1 - dist / drop.len);
-        ctx.fillStyle = `rgba(57, 255, 156, ${alpha.toFixed(2)})`;
+        // Use rgba for trail so we can fade
+        const rgb = hexToRgb(palette.trail);
+        ctx.fillStyle = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alpha.toFixed(2)})`;
       } else {
-        ctx.fillStyle = 'rgba(22, 130, 82, 0.28)';
+        ctx.fillStyle = palette.body;
       }
 
       ctx.fillText(grid[c][r], c * cellW, r * cellH);
@@ -1162,6 +1151,31 @@ function updateCodeWall(dt) {
   }
 
   texture.needsUpdate = true;
+}
+
+function hexToRgb(hex) {
+  const h = hex.replace('#','');
+  return {
+    r: parseInt(h.substring(0,2),16),
+    g: parseInt(h.substring(2,4),16),
+    b: parseInt(h.substring(4,6),16)
+  };
+}
+
+let codeWall = null;
+function updateCodeWall(dt) {
+  if (!rainLayers.length) return;
+  const stepInterval = (codeWall.mode === 'CALM MATRIX') ? 0.11 : 0.045;
+  rainLayers.forEach(layer => {
+    layer.accum = (layer.accum || 0) + dt;
+    if (layer.accum < stepInterval) return;
+    const stepDt = layer.accum;
+    layer.accum = 0;
+    if (codeWall.mode === 'HIGH DENSITY') layer.densitySkip = 1;
+    else if (codeWall.mode === 'CALM MATRIX') layer.densitySkip = 3;
+    else layer.densitySkip = layer === rainLayers[0] ? 3 : (layer === rainLayers[1] ? 2 : 1);
+    updateRainLayer(layer, stepDt);
+  });
 }
 
 /* ============================================================= GLYPH TILES */
@@ -1207,9 +1221,8 @@ function createGlyphCardSystem(item, index) {
   return { canvas, ctx, texture, item, index, lastDraw: 0, isPortrait: item.type === 'PORTRAIT' };
 }
 
-// Draw the static glyph version of the tile. Used for non-portrait tiles and
-// as the base layer for the portrait tile underneath its photo reveal.
-function paintGlyphTile(ctx, canvas, item, index, lock, now, withPhotoLayer) {
+// No more photo layer — the portrait card is now a plain glyph tile like the rest.
+function paintGlyphTile(ctx, canvas, item, index, lock, now) {
   const W = canvas.width, H = canvas.height;
   const SCALE = W / TILE_W;
 
@@ -1217,7 +1230,6 @@ function paintGlyphTile(ctx, canvas, item, index, lock, now, withPhotoLayer) {
   ctx.fillStyle = lock > 0.5 ? 'rgba(5, 14, 10, 0.94)' : 'rgba(4, 11, 8, 0.78)';
   ctx.fillRect(0, 0, W, H);
 
-  // Ambient code matrix background
   ctx.font = `500 ${Math.round(14 * SCALE)}px "IBM Plex Mono", monospace`;
   ctx.textBaseline = 'top';
   const bgAlpha = lerp(0.32, 0.07, lock);
@@ -1227,36 +1239,22 @@ function paintGlyphTile(ctx, canvas, item, index, lock, now, withPhotoLayer) {
     for (let y = 14 * SCALE; y < H - 14 * SCALE; y += stepY) {
       const tick = prefersReducedMotion ? 0 : Math.floor(now * (0.012 * (1 - lock * 0.85)));
       const ch = GLYPH_SET[(x * 3 + y * 5 + tick + index * 7) % GLYPH_SET.length];
-      ctx.fillStyle = `rgba(57, 255, 156, ${bgAlpha.toFixed(3)})`;
+      ctx.fillStyle = `rgba(167, 139, 250, ${bgAlpha.toFixed(3)})`;
       ctx.fillText(ch, x, y);
     }
   }
 
-  // Photo reveal — only for portrait tile, only if the photo is ready
-  if (withPhotoLayer && portraitPhotoCanvas) {
-    const reveal = clamp((lock - 0.55) / 0.35, 0, 1);
-    if (reveal > 0) {
-      ctx.save();
-      ctx.globalAlpha = reveal * 0.96;
-      ctx.drawImage(portraitPhotoCanvas, 0, 0, W, H);
-      ctx.restore();
-    }
-  }
-
-  // Frame (emerald border)
-  ctx.strokeStyle = `rgba(57, 255, 156, ${lerp(0.25, 0.95, lock).toFixed(2)})`;
+  ctx.strokeStyle = `rgba(167, 139, 250, ${lerp(0.25, 0.95, lock).toFixed(2)})`;
   ctx.lineWidth = lerp(1.5, 4, lock) * SCALE;
   const pad = 10 * SCALE;
   ctx.strokeRect(pad, pad, W - pad * 2, H - pad * 2);
 
-  // Status text
-  ctx.fillStyle = `rgba(57, 255, 156, ${lerp(0.55, 1, lock).toFixed(2)})`;
+  ctx.fillStyle = `rgba(167, 139, 250, ${lerp(0.55, 1, lock).toFixed(2)})`;
   ctx.font = `600 ${Math.round(20 * SCALE)}px "IBM Plex Mono", monospace`;
   const statusTag = lock >= 0.96 ? `${item.code} // LOCKED` : `${item.code} // ${Math.round(lock * 100)}%`;
   ctx.fillText(scrambleText(statusTag, lock, index * 3), 36 * SCALE, 44 * SCALE);
 
-  // Title
-  ctx.fillStyle = lock >= 0.85 ? '#E6F7EE' : '#39FF9C';
+  ctx.fillStyle = lock >= 0.85 ? '#E6F7EE' : '#A78BFA';
   ctx.font = `700 ${Math.round(46 * SCALE)}px "Syne", sans-serif`;
   const titleLines = wrapTextLines(ctx, item.title.toUpperCase(), W - 72 * SCALE);
   let curY = 104 * SCALE;
@@ -1265,20 +1263,17 @@ function paintGlyphTile(ctx, canvas, item, index, lock, now, withPhotoLayer) {
     curY += 54 * SCALE;
   });
 
-  // Divider
   curY += 10 * SCALE;
-  ctx.fillStyle = `rgba(57, 255, 156, ${lerp(0.2, 0.7, lock).toFixed(2)})`;
+  ctx.fillStyle = `rgba(167, 139, 250, ${lerp(0.2, 0.7, lock).toFixed(2)})`;
   ctx.fillRect(36 * SCALE, curY, (W - 72 * SCALE) * lerp(0.3, 1, lock), 2 * SCALE);
   curY += 26 * SCALE;
 
-  // Subtitle
-  ctx.fillStyle = '#39FF9C';
+  ctx.fillStyle = '#A78BFA';
   ctx.font = `500 ${Math.round(22 * SCALE)}px "IBM Plex Mono", monospace`;
   ctx.fillText(scrambleText(item.subtitle, lock, index * 19), 36 * SCALE, curY);
   curY += 48 * SCALE;
 
-  // Summary
-  ctx.fillStyle = lock >= 0.85 ? 'rgba(230, 247, 238, 0.9)' : 'rgba(57, 255, 156, 0.75)';
+  ctx.fillStyle = lock >= 0.85 ? 'rgba(230, 247, 238, 0.9)' : 'rgba(167, 139, 250, 0.75)';
   ctx.font = `400 ${Math.round(23 * SCALE)}px "IBM Plex Mono", monospace`;
   const summaryLines = wrapTextLines(ctx, item.summary, W - 72 * SCALE);
   summaryLines.slice(0, 7).forEach((line, li) => {
@@ -1286,8 +1281,7 @@ function paintGlyphTile(ctx, canvas, item, index, lock, now, withPhotoLayer) {
     curY += 34 * SCALE;
   });
 
-  // Footer
-  ctx.fillStyle = '#39FF9C';
+  ctx.fillStyle = '#A78BFA';
   ctx.font = `600 ${Math.round(19 * SCALE)}px "IBM Plex Mono", monospace`;
   ctx.fillText(scrambleText(item.meta, lock, index * 37), 36 * SCALE, H - 64 * SCALE);
 
@@ -1303,7 +1297,6 @@ function updateGlyphCards(now) {
 
   glyphCards.forEach((gc) => {
     const dist = Math.abs(camState.th - itemTheta(gc.index));
-    // Cull off-screen tiles entirely
     if (dist > 1.35 && gc.index !== focusedIdx) return;
     if (now - gc.lastDraw < 45) return;
     gc.lastDraw = now;
@@ -1312,7 +1305,7 @@ function updateGlyphCards(now) {
     if (camState.mode === 'focused' && camState.focusIndex === gc.index) lock = 1;
     if (prefersReducedMotion) lock = 1;
 
-    paintGlyphTile(gc.ctx, gc.canvas, gc.item, gc.index, lock, now, gc.isPortrait);
+    paintGlyphTile(gc.ctx, gc.canvas, gc.item, gc.index, lock, now);
     gc.texture.needsUpdate = true;
   });
 }
@@ -1337,13 +1330,12 @@ function initThree() {
   raycaster = new THREE.Raycaster();
   pointerNDC = new THREE.Vector2();
 
-  scene.add(new THREE.AmbientLight(0xB8FFE0, 1.4));
-  const key = new THREE.DirectionalLight(0x39FF9C, 1.5);
+  scene.add(new THREE.AmbientLight(0xD8CCFF, 1.4));
+  const key = new THREE.DirectionalLight(0xA78BFA, 1.5);
   key.position.set(6, 10, 5);
   scene.add(key);
 
   codeWall = createCodeWallSystem();
-  updateCodeWall(1);
 
   buildFloorCeiling();
   buildWalls();
@@ -1366,7 +1358,7 @@ function buildFloorCeiling() {
   scene.add(floor);
 
   const ceilGeo = new THREE.CircleGeometry(18, 160);
-  const ceilMat = new THREE.MeshStandardMaterial({ color: 0x040907, roughness: 0.9, metalness: 0.1 });
+  const ceilMat = new THREE.MeshStandardMaterial({ color: 0x08060F, roughness: 0.9, metalness: 0.1 });
   const ceil = new THREE.Mesh(ceilGeo, ceilMat);
   ceil.rotation.x = Math.PI/2;
   ceil.position.y = H;
@@ -1374,15 +1366,25 @@ function buildFloorCeiling() {
 }
 
 function buildWalls() {
-  const outerWallGeo = new THREE.CylinderGeometry(R_OUTER, R_OUTER, H, 128, 1, true);
-  const outerWallMat = new THREE.MeshBasicMaterial({ map: codeWall.texture, side: THREE.BackSide });
-  const outerWall = new THREE.Mesh(outerWallGeo, outerWallMat);
-  outerWall.position.y = H/2;
-  scene.add(outerWall);
+  // Three nested cylinder shells, each textured with a different rain layer,
+  // at slightly different radii — giving parallax depth to the rain.
+  const shells = [
+    { r: R_OUTER,       layer: rainLayers[0], side: THREE.BackSide },
+    { r: R_OUTER - 0.6, layer: rainLayers[1], side: THREE.BackSide },
+    { r: R_OUTER - 1.2, layer: rainLayers[2], side: THREE.BackSide }
+  ];
+  shells.forEach(({ r, layer, side }) => {
+    const geo = new THREE.CylinderGeometry(r, r, H, 128, 1, true);
+    const mat = new THREE.MeshBasicMaterial({ map: layer.texture, side, transparent: true, opacity: 1 });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.y = H/2;
+    scene.add(mesh);
+  });
 
-  const innerWallGeo = new THREE.CylinderGeometry(R_INNER, R_INNER, H, 128, 1, true);
-  const innerWallMat = new THREE.MeshBasicMaterial({ map: codeWall.texture, side: THREE.FrontSide });
-  const innerWall = new THREE.Mesh(innerWallGeo, innerWallMat);
+  // Inner wall gets the frontmost (densest) layer
+  const innerGeo = new THREE.CylinderGeometry(R_INNER, R_INNER, H, 128, 1, true);
+  const innerMat = new THREE.MeshBasicMaterial({ map: rainLayers[2].texture, side: THREE.FrontSide, transparent: true });
+  const innerWall = new THREE.Mesh(innerGeo, innerMat);
   innerWall.position.y = H/2;
   scene.add(innerWall);
 }
@@ -1406,7 +1408,6 @@ function buildCards() {
     halo.position.z = -0.02;
     group.add(halo);
 
-    // All tiles now use the same geometry + material pipeline.
     const gc = createGlyphCardSystem(item, i);
     glyphCards.push(gc);
 
@@ -1422,18 +1423,17 @@ function buildCards() {
     scene.add(group);
   });
 
-  // Prime all tiles at "far" lock so there's no flash of empty tile
-  glyphCards.forEach(gc => paintGlyphTile(gc.ctx, gc.canvas, gc.item, gc.index, 0, performance.now(), gc.isPortrait));
+  glyphCards.forEach(gc => paintGlyphTile(gc.ctx, gc.canvas, gc.item, gc.index, 0, performance.now()));
 }
 
 function buildLights() {
-  const g1 = new THREE.PointLight(0x39FF9C, 2.2, 24, 1.8);
+  const g1 = new THREE.PointLight(0xA78BFA, 2.2, 24, 1.8);
   g1.position.set(0, 3.8, 0);
   scene.add(g1);
-  const g2 = new THREE.PointLight(0x10B981, 2.0, 24, 1.8);
+  const g2 = new THREE.PointLight(0x8B5CF6, 2.0, 24, 1.8);
   g2.position.set(10, 3.8, 10);
   scene.add(g2);
-  const g3 = new THREE.PointLight(0x39FF9C, 1.8, 24, 1.8);
+  const g3 = new THREE.PointLight(0xA78BFA, 1.8, 24, 1.8);
   g3.position.set(-10, 3.8, -10);
   scene.add(g3);
 }
@@ -1513,7 +1513,6 @@ function attachInteraction() {
   });
 
   window.addEventListener('keydown', (e) => {
-    // Focus trap for open modals
     if (drawer.classList.contains('open')) {
       if (e.key === 'Escape') closeDrawer();
       return;
@@ -1545,6 +1544,7 @@ function onResize() {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.fov = window.innerWidth >= window.innerHeight ? 56 : 70;
   camera.updateProjectionMatrix();
+  if (particlePortrait) particlePortrait.resize();
 }
 
 function pickAt(x, y) {
@@ -1728,6 +1728,188 @@ function updateHUD() {
   telemetry.textContent = String(Math.round(pct * 100)).padStart(2, '0') + '%';
 }
 
+/* ============================================================= PARTICLE PORTRAIT (DOSSIER) */
+// Samples front.jpg into a THREE.Points cloud at true photo colors.
+// Particles scatter on dossier close, swirl apart, and reform into the
+// photo shape. Cursor movement gently pushes nearby particles.
+function initParticlePortrait(img) {
+  if (particlePortrait || !img) return;
+  const mount = document.getElementById('dossier-portrait');
+  if (!mount) return;
+
+  // Downsample the photo into a pixel grid we can read colour from
+  const SAMPLE = 110;
+  const cols = SAMPLE;
+  const rows = Math.round(SAMPLE * (img.naturalHeight / img.naturalWidth));
+  const sample = document.createElement('canvas');
+  sample.width = cols; sample.height = rows;
+  const sctx = sample.getContext('2d');
+  sctx.drawImage(img, 0, 0, cols, rows);
+
+  let pixels;
+  try {
+    pixels = sctx.getImageData(0, 0, cols, rows).data;
+  } catch (e) {
+    // CORS-tainted — fall back to a solid purple cloud
+    pixels = null;
+  }
+
+  const boxW = 2.0, boxH = boxW * (mount.clientHeight / mount.clientWidth || 1.33);
+
+  const count = cols * rows;
+  const positions = new Float32Array(count * 3);
+  const targets   = new Float32Array(count * 3);
+  const colors    = new Float32Array(count * 3);
+
+  for (let y = 0; y < rows; y++) {
+    for (let x = 0; x < cols; x++) {
+      const i = y * cols + x;
+      const p3 = i * 3;
+      const tx = (x / (cols - 1) - 0.5) * boxW;
+      const ty = -(y / (rows - 1) - 0.5) * boxH;
+
+      targets[p3]   = tx;
+      targets[p3+1] = ty;
+      targets[p3+2] = 0;
+
+      // Scatter start position (a spherical burst around the target)
+      const theta = Math.random() * Math.PI * 2;
+      const phi   = Math.acos(2 * Math.random() - 1);
+      const rad   = 1.2 + Math.random() * 1.8;
+      positions[p3]   = tx + rad * Math.sin(phi) * Math.cos(theta);
+      positions[p3+1] = ty + rad * Math.sin(phi) * Math.sin(theta);
+      positions[p3+2] = rad * Math.cos(phi);
+
+      if (pixels) {
+        const pi = (y * cols + x) * 4;
+        colors[p3]   = pixels[pi]   / 255;
+        colors[p3+1] = pixels[pi+1] / 255;
+        colors[p3+2] = pixels[pi+2] / 255;
+      } else {
+        colors[p3]   = 0.65 + Math.random() * 0.2;
+        colors[p3+1] = 0.55 + Math.random() * 0.15;
+        colors[p3+2] = 0.98;
+      }
+    }
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  geo.setAttribute('color',    new THREE.BufferAttribute(colors, 3));
+
+  const mat = new THREE.PointsMaterial({
+    size: 0.018,
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.95,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    sizeAttenuation: true
+  });
+
+  const points = new THREE.Points(geo, mat);
+
+  const canvasEl = document.createElement('canvas');
+  canvasEl.className = 'particle-portrait-canvas';
+  mount.appendChild(canvasEl);
+
+  const pr = new THREE.WebGLRenderer({ canvas: canvasEl, antialias: true, alpha: true });
+  pr.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+  const pscene = new THREE.Scene();
+  const pcam = new THREE.PerspectiveCamera(45, 1, 0.1, 10);
+  pcam.position.z = Math.max(boxW, boxH) * 0.9 + 0.6;
+  pscene.add(points);
+
+  const mouse = new THREE.Vector2(0, 0);
+  const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
+  const cursorWorld = new THREE.Vector3(999, 999, 0);
+  const pRay = new THREE.Raycaster();
+
+  function onMove(e) {
+    const r = mount.getBoundingClientRect();
+    mouse.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+    mouse.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+    pRay.setFromCamera(mouse, pcam);
+    pRay.ray.intersectPlane(plane, cursorWorld);
+  }
+  mount.addEventListener('pointermove', onMove);
+
+  function resize() {
+    const w = mount.clientWidth, h = mount.clientHeight;
+    pr.setSize(w, h, false);
+    pcam.aspect = w / h;
+    pcam.updateProjectionMatrix();
+  }
+  resize();
+  const ro = new ResizeObserver(resize);
+  ro.observe(mount);
+
+  // Reform state: 0 = scattered, 1 = fully formed
+  let reform = prefersReducedMotion ? 1 : 0;
+  let raf;
+  let active = false;
+
+  function tick() {
+    raf = requestAnimationFrame(tick);
+    if (!active) return;
+
+    if (!prefersReducedMotion) {
+      reform = Math.min(1, reform + 0.014);
+    }
+    const e = 1 - Math.pow(1 - reform, 3);
+    const t = performance.now() * 0.001;
+
+    const posAttr = geo.attributes.position;
+    const arr = posAttr.array;
+    const n = arr.length / 3;
+
+    for (let i = 0; i < n; i++) {
+      const ix = i * 3;
+      const swayX = Math.sin(t * 0.9 + i * 0.021) * 0.03 * (1 - e);
+      const swayY = Math.cos(t * 1.1 + i * 0.017) * 0.03 * (1 - e);
+      const tx = targets[ix]   + swayX;
+      const ty = targets[ix+1] + swayY;
+      const tz = targets[ix+2];
+
+      const k = 0.05 + e * 0.08;
+      arr[ix]   += (tx - arr[ix])   * k;
+      arr[ix+1] += (ty - arr[ix+1]) * k;
+      arr[ix+2] += (tz - arr[ix+2]) * k;
+
+      // Cursor push
+      const dx = arr[ix]   - cursorWorld.x;
+      const dy = arr[ix+1] - cursorWorld.y;
+      const d2 = dx*dx + dy*dy;
+      const R2 = 0.04;
+      if (d2 < R2 && d2 > 1e-6) {
+        const f = (R2 - d2) / R2 * 0.0025;
+        arr[ix]   += (dx / Math.sqrt(d2)) * f;
+        arr[ix+1] += (dy / Math.sqrt(d2)) * f;
+      }
+    }
+    posAttr.needsUpdate = true;
+    pr.render(pscene, pcam);
+  }
+  tick();
+
+  particlePortrait = {
+    restart() {
+      active = true;
+      if (!prefersReducedMotion) reform = 0;
+    },
+    pause() { active = false; },
+    resize,
+    dispose() {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      mount.removeEventListener('pointermove', onMove);
+      pr.dispose();
+      if (canvasEl.parentNode) canvasEl.parentNode.removeChild(canvasEl);
+    }
+  };
+}
+
 /* ============================================================= ENTRANCE */
 let fontsReady = false;
 let texturesReady = false;
@@ -1746,7 +1928,6 @@ function checkEntrance() {
 
 document.fonts.ready.then(() => {
   fontsReady = true;
-  // Regenerate thumbnails with real fonts now that they're available
   ITEMS.forEach(it => {
     if (it.type !== 'PORTRAIT') it.image = makeCodeThumbDataUrl(it.code, it.title);
   });
@@ -1760,14 +1941,7 @@ setTimeout(() => { fontsReady = true; texturesReady = true; checkEntrance(); }, 
   img.crossOrigin = 'anonymous';
   img.onload = () => {
     portraitImg = img;
-    portraitPhotoCanvas = buildPortraitPhotoCanvas(img);
     texturesReady = true;
-    // Repaint portrait tile so the reveal texture is up to date
-    const pgc = glyphCards.find(g => g.isPortrait);
-    if (pgc) {
-      pgc.lastDraw = 0;
-      pgc.texture.needsUpdate = true;
-    }
     checkEntrance();
   };
   img.onerror = () => { texturesReady = true; checkEntrance(); };
@@ -1830,7 +2004,6 @@ function openDossier(index) {
     syncHudVisibility();
   }
 
-  document.getElementById('dossier-portrait-bg').style.backgroundImage = `url('${item.image}')`;
   document.getElementById('dossier-code').textContent = item.code;
   document.getElementById('dossier-title').textContent = item.title;
   document.getElementById('dossier-role').textContent = item.subtitle;
@@ -1901,7 +2074,15 @@ function openDossier(index) {
   });
 
   dossier.setAttribute('aria-hidden', 'false');
-  // Move focus into the modal
+
+  // Particle portrait — only for chapter 0, and only if the photo loaded
+  if (index === 0 && portraitImg) {
+    if (!particlePortrait) initParticlePortrait(portraitImg);
+    if (particlePortrait) particlePortrait.restart();
+  } else if (particlePortrait) {
+    particlePortrait.pause();
+  }
+
   setTimeout(() => document.getElementById('dossier-close').focus(), 60);
 }
 
@@ -1909,6 +2090,7 @@ function closeDossier() {
   dossier.classList.remove('open');
   dossier.setAttribute('aria-hidden', 'true');
   syncHudVisibility();
+  if (particlePortrait) particlePortrait.pause();
   if (lastFocused && typeof lastFocused.focus === 'function') {
     lastFocused.focus();
     lastFocused = null;
@@ -2008,7 +2190,6 @@ document.getElementById('copy-email').addEventListener('click', async () => {
   } catch(e) {}
 });
 
-// Real contact form → mailto:
 document.getElementById('drawer-form').addEventListener('submit', (e) => {
   e.preventDefault();
   const name  = document.getElementById('f-name').value.trim();
@@ -2037,7 +2218,6 @@ backdropBtn.addEventListener('click', () => {
     const b = document.createElement('button');
     b.textContent = `${item.code} — ${item.title}`;
     b.addEventListener('click', () => openDossier(i));
-    li.appendChild(b);
     list.appendChild(li);
   });
 })();
