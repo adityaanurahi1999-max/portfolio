@@ -10,7 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js');</script>
+<!-- GSAP & ScrollTrigger -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 <style>
 /* ============================================================= TOKENS */
 :root{
@@ -51,7 +53,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ============================================================= BACKGROUND & LAYERS */
 #bg-container{
   position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;
-  perspective: 1000px;
 }
 #bg-image{
   position:absolute; inset:-10%; 
@@ -63,26 +64,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #bg-overlay{
   position:absolute; inset:0;
   background:
-    linear-gradient(180deg, rgba(5,7,10,0.7) 0%, rgba(5,7,10,0.2) 30%, rgba(5,7,10,0.7) 80%, rgba(5,7,10,1) 100%),
-    radial-gradient(circle at 70% 30%, rgba(224,35,28,0.15), transparent 60%);
+    linear-gradient(180deg, rgba(5,7,10,0.8) 0%, rgba(5,7,10,0.3) 40%, rgba(5,7,10,0.9) 100%),
+    radial-gradient(circle at 75% 20%, rgba(224,35,28,0.15), transparent 60%);
 }
 #grain{
   position:fixed; inset:0; z-index:60; pointer-events:none;
   opacity:.04; mix-blend-mode:overlay;
   background-repeat:repeat; background-size:180px 180px;
 }
-
-/* Foreground Parallax Cutouts */
-#fg-layer{
-  position:fixed; inset:0; z-index:5; pointer-events:none; overflow:hidden;
-}
-.fg-el{
-  position:absolute; bottom:-10vh;
-  filter:brightness(0.3) saturate(0.8) drop-shadow(0 0 40px rgba(0,0,0,0.9));
-  will-change:transform;
-}
-.fg-sakura { left:-10%; width:clamp(400px,50vw,800px); bottom:-15vh; }
-.fg-grass  { right:-10%; width:clamp(450px,60vw,1000px); bottom:-10vh; }
 
 /* ============================================================= TYPE */
 .eyebrow{
@@ -95,7 +84,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   font-weight:600; font-family:'Space Grotesk', sans-serif;
   text-shadow:0 4px 30px rgba(0,0,0,0.8);
 }
-.h-hero{ font-size:clamp(48px,8vw,120px); margin:0 0 24px 0; }
+.h-hero{ font-size:clamp(48px, 8vw, 110px); margin:0 0 24px 0; }
 .h-sec{ font-size:clamp(28px,3.5vw,48px); margin:0 0 16px 0; }
 .body-lg{ font-size:clamp(16px,1.2vw,22px); line-height:1.6; color:#cbd6cf; font-weight:300; }
 .body{ font-size:clamp(14px,1.1vw,16px); line-height:1.7; color:var(--bone-dim); font-weight:300; }
@@ -116,40 +105,55 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .nav-links a{ color:var(--bone-dim); transition:color 0.3s; }
 .nav-links a:hover{ color:var(--bone); }
 
-/* ============================================================= SCROLLYTELLING LAYOUT */
-.scrollytelling{
-  position:relative; height: 900vh; /* Extended for smoother 3D pacing */
+/* ============================================================= HERO SECTION */
+.hero{
+  min-height:100svh; padding:calc(var(--nav-h) + 40px) var(--pad) 60px;
+  display:flex; align-items:center; justify-content:space-between; gap:40px;
+  position:relative; z-index:10;
 }
-.sticky-viewport{
-  position:sticky; top:0; height:100svh; overflow:hidden;
-  display:flex; flex-direction:column; justify-content:center;
-  perspective: 1200px; /* Crucial for 3D depth */
+.hero-content{ max-width:600px; }
+.hero-image-wrap{
+  position:relative; width:clamp(300px, 30vw, 450px); aspect-ratio:3/4;
+  border-radius:4px; overflow:hidden;
+  box-shadow:0 30px 80px rgba(0,0,0,0.9), 0 0 40px rgba(224,35,28,0.1);
+  border:1px solid var(--line-bright);
+}
+.hero-image{
+  width:100%; height:100%; object-fit:cover;
+  filter:contrast(1.1) brightness(0.85) saturate(0.8) grayscale(20%);
+}
+.hero-image-wrap::after{
+  content:''; position:absolute; inset:0;
+  background:
+    linear-gradient(to bottom, transparent 50%, rgba(5,7,10,1) 100%),
+    linear-gradient(45deg, rgba(224,35,28,0.2), transparent 60%);
+  pointer-events:none;
+}
+
+/* ============================================================= SCROLLYTELLING (GSAP) */
+.scrollytelling{
+  position:relative; height:100svh; /* Height is managed by ScrollTrigger pin */
+  overflow:hidden;
 }
 .content-track{
   display:flex; align-items:center; gap:clamp(40px, 10vw, 200px);
   padding: 0 calc(50vw - 250px); 
   will-change:transform;
   transform-style: preserve-3d;
+  perspective: 1200px;
+  height:100%;
 }
 .scene{
   width:clamp(320px, 45vw, 550px); flex-shrink:0;
   position:relative;
-  /* Base state - overwritten by JS */
-  opacity:0; 
+  opacity:0; /* GSAP takes over */
   will-change:transform, opacity, filter;
-}
-.scene-hero { width:clamp(320px, 80vw, 900px); text-align:left; transform-style: preserve-3d; }
-
-.hero-meta{ 
-  display:inline-flex; padding:8px 16px; border:1px solid var(--line);
-  background:rgba(5,7,10,0.6); backdrop-filter:blur(8px);
-  font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--bone);
-  border-radius:100px; margin-top:20px;
+  transform-style: preserve-3d;
 }
 
 /* Cards inside scenes */
 .card-glass{
-  background:rgba(8, 12, 18, 0.75); border:1px solid var(--line-bright);
+  background:rgba(6, 9, 14, 0.9); border:1px solid var(--line);
   backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
   padding:clamp(24px, 3vw, 40px); border-radius:4px;
   box-shadow:0 30px 80px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.05);
@@ -163,7 +167,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .chapter-num{
   font-family:'Space Grotesk',sans-serif; font-size:12px; font-weight:600;
   color:var(--vermilion); letter-spacing:.2em; margin-bottom:20px; display:block;
-  transform: translateZ(20px); /* Pops out in 3D */
+  transform: translateZ(20px);
 }
 .card-glass h3 { transform: translateZ(30px); }
 .card-glass p { transform: translateZ(15px); }
@@ -177,8 +181,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* Scroll progress line */
 .scroll-progress{
-  position:fixed; bottom:0; left:0; height:3px; background:var(--vermilion); z-index:100;
-  width:0%; will-change:width;
+  position:fixed; bottom:0; left:0; height:2px; background:var(--vermilion); z-index:100;
+  width:0%; will-change:width; opacity:0.8;
 }
 
 /* ============================================================= FOOTER */
@@ -200,36 +204,24 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted);
 }
 
-/* ============================================================= PRELOADER */
-#pre{
-  position:fixed; inset:0; z-index:100; background:var(--ink);
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
-  transition:opacity 0.8s ease, visibility 0.8s;
-}
-#pre.done{ opacity:0; visibility:hidden; pointer-events:none; }
-.pre-mark{ width:48px; height:48px; margin-bottom:24px; animation:spin 4s linear infinite; }
-@keyframes spin{ 100%{transform:rotate(360deg)} }
-.pre-bar{ width:200px; height:2px; background:rgba(255,255,255,0.1); overflow:hidden; }
-.pre-bar i{ display:block; height:100%; width:0%; background:var(--vermilion); transition:width 0.2s ease; }
-.pre-text{ margin-top:16px; font-size:10px; letter-spacing:.3em; text-transform:uppercase; color:var(--muted); }
-
 /* ============================================================= MOBILE & FALLBACKS */
 @media (max-width: 900px) {
-  .scrollytelling { height: auto; }
-  .sticky-viewport { position:relative; height:auto; overflow:visible; padding:120px 0; perspective:none; }
-  .content-track { flex-direction:column; padding:0 var(--pad); transform:none !important; gap:40px; }
+  .hero { flex-direction:column; justify-content:center; text-align:center; padding-top:120px; gap:20px; }
+  .hero-image-wrap { width:100%; max-width:320px; margin-top:20px; }
+  .hero-content .eyebrow { justify-content:center; }
+  
+  .scrollytelling { height: auto; overflow:visible; padding:100px 0; }
+  .content-track { flex-direction:column; padding:0 var(--pad); transform:none !important; gap:40px; height:auto; }
   .scene { width:100%; opacity:1 !important; transform:none !important; filter:none !important; }
   .card-glass { transform:none !important; }
+  
   .footer-grid { grid-template-columns:1fr; gap:40px; }
   .nav-links { display:none; }
-  #fg-layer { display:none; }
-  #bg-image { filter:brightness(0.15); }
   .scroll-progress { display:none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scrollytelling { height:auto; }
-  .sticky-viewport { position:relative; height:auto; overflow:visible; padding:120px 0; perspective:none; }
+  .scrollytelling { height:auto; overflow:visible; padding:100px 0; }
   .content-track { flex-direction:column; padding:0 var(--pad); transform:none !important; }
   .scene { opacity:1 !important; transform:none !important; filter:none !important; }
   * { animation:none !important; transition:none !important; }
@@ -238,28 +230,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 </head>
 <body>
 
-<!-- Preloader -->
-<div id="pre">
-  <svg class="pre-mark" viewBox="0 0 44 44" fill="none">
-    <circle cx="22" cy="24" r="9.5" stroke="#e0231c" stroke-width="1.2"/>
-    <path d="M6 12h32M9.5 17h25M22 8v28" stroke="#dfe7e0" stroke-width="1.2"/>
-  </svg>
-  <div class="pre-bar"><i id="pre-fill"></i></div>
-  <div class="pre-text">Initializing Reality</div>
-</div>
-
 <!-- Background Layers -->
 <div id="bg-container">
   <div id="bg-image"></div>
   <div id="bg-overlay"></div>
 </div>
 <div id="grain"></div>
-
-<!-- Fixed Foreground Cutouts -->
-<div id="fg-layer" aria-hidden="true">
-  <img src="isolated-cyberpunk-sakura-branch-8.jpg" alt="" class="fg-el fg-sakura" id="fg-sakura">
-  <img src="isolated-row-of-tall-7.jpg" alt="" class="fg-el fg-grass" id="fg-grass">
-</div>
 
 <!-- Nav -->
 <header class="nav" id="nav">
@@ -283,26 +259,28 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <!-- Scroll Progress Bar -->
   <div class="scroll-progress" id="scroll-progress"></div>
 
-  <!-- Scrollytelling Section -->
+  <!-- Hero Section (Now fully visible and readable) -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <div class="eyebrow">Portfolio 2024</div>
+      <h1 class="display h-hero">Geejula<br><span>Anurahi.</span></h1>
+      <p class="body-lg">I build dependable backend systems, help teams recover faster, and turn repetitive work into better workflows.</p>
+      <div class="hero-meta" style="display:inline-flex; padding:8px 16px; border:1px solid var(--line); background:rgba(5,7,10,0.6); backdrop-filter:blur(8px); font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--bone); border-radius:100px; margin-top:20px;">
+        FinTech backend · Systems reliability · Stamp 1G
+      </div>
+    </div>
+    <div class="hero-image-wrap">
+      <img src="front.jpg" alt="Geejula Anurahi" class="hero-image">
+    </div>
+  </section>
+
+  <!-- Scrollytelling Section (Pinned by GSAP) -->
   <section class="scrollytelling" id="story">
     <div class="sticky-viewport">
       
       <div class="content-track" id="content-track">
         
-        <!-- SCENE 1: Hero -->
-        <div class="scene scene-hero" data-scene="0">
-          <div class="eyebrow">Portfolio 2024</div>
-          <h1 class="display h-hero">
-            <span>FinTech Backend</span><br>
-            <span>Engineering.</span>
-          </h1>
-          <p class="body-lg" style="max-width:600px; margin-bottom:0;">
-            I build dependable backend systems, help teams recover faster, and turn repetitive work into better workflows.
-          </p>
-          <div class="hero-meta">FinTech backend · Systems reliability · Stamp 1G</div>
-        </div>
-
-        <!-- SCENE 2: Systems -->
+        <!-- SCENE 1: Systems -->
         <div class="scene" data-scene="1">
           <div class="card-glass">
             <span class="chapter-num">01 / CORE SYSTEMS</span>
@@ -315,7 +293,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
           </div>
         </div>
 
-        <!-- SCENE 3: Reliability -->
+        <!-- SCENE 2: Reliability -->
         <div class="scene" data-scene="2">
           <div class="card-glass">
             <span class="chapter-num">02 / RELIABILITY</span>
@@ -328,7 +306,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
           </div>
         </div>
 
-        <!-- SCENE 4: DevOps -->
+        <!-- SCENE 3: DevOps -->
         <div class="scene" data-scene="3">
           <div class="card-glass">
             <span class="chapter-num">03 / DEVOPS &amp; AI</span>
@@ -341,7 +319,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
           </div>
         </div>
 
-        <!-- SCENE 5: Quality -->
+        <!-- SCENE 4: Quality -->
         <div class="scene" data-scene="4">
           <div class="card-glass">
             <span class="chapter-num">04 / QUALITY</span>
@@ -396,22 +374,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   // Set Year
   document.getElementById('yr').textContent = new Date().getFullYear();
 
-  // Preloader
-  const pre = document.getElementById('pre');
-  const preFill = document.getElementById('pre-fill');
-  let progress = 0;
-  const loadInterval = setInterval(() => {
-    progress += Math.random() * 20;
-    if(progress > 100) progress = 100;
-    preFill.style.width = progress + '%';
-    if(progress === 100) {
-      clearInterval(loadInterval);
-      setTimeout(() => {
-        pre.classList.add('done');
-      }, 400);
-    }
-  }, 80);
-
   // Grain Generation
   const grain = document.getElementById('grain');
   const gc = document.createElement('canvas');
@@ -425,128 +387,104 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   gx.putImageData(img, 0, 0);
   grain.style.backgroundImage = `url(${gc.toDataURL('image/png')})`;
 
-  // Scroll & Nav
+  // Nav Scroll State
   const nav = document.getElementById('nav');
   window.addEventListener('scroll', () => {
     nav.classList.toggle('stuck', window.scrollY > 40);
   }, { passive: true });
 
-  // Scrollytelling Engine
-  const scrollytelling = document.querySelector('.scrollytelling');
-  const track = document.getElementById('content-track');
-  const scenes = document.querySelectorAll('.scene');
-  const bgImage = document.getElementById('bg-image');
-  const fgSakura = document.getElementById('fg-sakura');
-  const fgGrass = document.getElementById('fg-grass');
-  const progressBar = document.getElementById('scroll-progress');
+  // Register GSAP Plugin
+  gsap.registerPlugin(ScrollTrigger);
 
-  let isMobile = window.innerWidth <= 900;
-  let targetScrollY = window.scrollY;
-  let currentScrollY = window.scrollY;
-
-  // Smooth scroll lerp (momentum physics)
-  const lerp = (start, end, factor) => start + (end - start) * factor;
-
-  // The core animation loop
-  function animate() {
-    if (isMobile) {
-      requestAnimationFrame(animate);
-      return;
-    }
-
-    // Smooth out the scroll value for buttery 60fps motion
-    targetScrollY = window.scrollY;
-    currentScrollY = lerp(currentScrollY, targetScrollY, 0.1);
-
-    // Calculate progress inside the sticky section
-    const rect = scrollytelling.getBoundingClientRect();
-    const maxScroll = rect.height - window.innerHeight;
-    
-    // Using our smoothed currentScrollY for calculation
-    const scrollTop = -rect.top + (currentScrollY - targetScrollY); 
-    let progress = Math.max(0, Math.min(1, scrollTop / maxScroll));
-
-    // 1. Overall Track Movement
-    progressBar.style.width = `${progress * 100}%`;
-    const trackWidth = track.scrollWidth;
-    const maxTranslate = trackWidth - window.innerWidth;
-    track.style.transform = `translate3d(-${progress * maxTranslate}px, 0, 0)`;
-
-    // 2. Background Parallax (Zoom & Pan)
-    const bgScale = 1 + (progress * 0.2); 
-    const bgPanX = progress * -5; 
-    const bgPanY = progress * 10; 
-    bgImage.style.transform = `scale(${bgScale}) translate3d(${bgPanX}%, ${bgPanY}%, 0)`;
-
-    // 3. Foreground Parallax
-    fgSakura.style.transform = `translate3d(${progress * 400}px, ${progress * -100}px, 0) rotate(${progress * 20}deg)`;
-    fgGrass.style.transform = `translate3d(${progress * -500}px, ${progress * -50}px, 0)`;
-
-    // 4. NON-LINEAR 3D CARD ANIMATION (The Magic)
-    const viewportCenter = window.innerWidth / 2;
-    
-    scenes.forEach((scene) => {
-      const sceneRect = scene.getBoundingClientRect();
-      const sceneCenter = sceneRect.left + (sceneRect.width / 2);
-      
-      // Calculate distance from center (-1 to 1)
-      // 0 = perfectly centered, 1 = far right, -1 = far left
-      const normalizedOffset = (sceneCenter - viewportCenter) / viewportCenter;
-      const absOffset = Math.abs(normalizedOffset);
-
-      // --- Parabolic Curve Math ---
-      
-      // Y-Axis: Cards swoop down into the center, then float back up
-      // Math.pow makes it parabolic instead of linear
-      const yOffset = Math.pow(absOffset, 2) * 120; 
-
-      // Z-Axis: Cards come forward (towards viewer) when centered, recede when away
-      const zOffset = (1 - absOffset) * 300; 
-
-      // 3D Rotation: Cards tilt towards the center
-      const rotateY = normalizedOffset * -20; // Max 20deg tilt
-      const rotateZ = normalizedOffset * -5;  // Slight roll
-
-      // Scale & Opacity based on distance
-      const scale = 0.85 + ((1 - absOffset) * 0.15);
-      const opacity = 1 - (absOffset * 0.6); // Fades out on edges
-      const blur = absOffset * 8; // Blurs out on edges
-
-      // Apply the transforms
-      scene.style.transform = `
-        translate3d(0, ${yOffset}px, ${zOffset}px) 
-        rotateY(${rotateY}deg) 
-        rotateZ(${rotateZ}deg) 
-        scale(${scale})
-      `;
-      scene.style.opacity = opacity;
-      scene.style.filter = `blur(${blur}px)`;
-      
-      // Add a subtle glow to active cards
-      const glass = scene.querySelector('.card-glass');
-      if(glass) {
-        if(absOffset < 0.2) {
-          glass.style.boxShadow = `0 30px 80px rgba(0,0,0,0.8), 0 0 40px rgba(224,35,28,0.15), inset 0 1px 0 rgba(255,255,255,0.1)`;
-          glass.style.borderColor = `rgba(224,35,28,0.4)`;
-        } else {
-          glass.style.boxShadow = `0 30px 80px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.05)`;
-          glass.style.borderColor = `rgba(223,231,224,.12)`;
-        }
-      }
-    });
-
-    requestAnimationFrame(animate);
-  }
-
-  // Handle Resize
-  window.addEventListener('resize', () => {
-    isMobile = window.innerWidth <= 900;
+  // 1. Initial Hero Reveal Animations
+  gsap.from(".hero-content > *", {
+    y: 40, opacity: 0, duration: 1, stagger: 0.15, ease: "power3.out", delay: 0.2
+  });
+  gsap.from(".hero-image-wrap", {
+    x: 50, opacity: 0, duration: 1.2, ease: "power3.out", delay: 0.5
   });
 
-  // Start loop
-  if(!isMobile) {
-    requestAnimationFrame(animate);
-  }
+  // 2. Horizontal 3D Scrollytelling Engine
+  const track = document.querySelector('.content-track');
+  const cards = gsap.utils.toArray('.scene');
+  const progressBar = document.getElementById('scroll-progress');
+
+  ScrollTrigger.matchMedia({
+    // Desktop Layout
+    "(min-width: 901px)": function() {
+      
+      function getScrollAmount() {
+        return -(track.scrollWidth - window.innerWidth);
+      }
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: ".scrollytelling",
+          start: "top top",
+          // Slower speed: Multiply by 1.5 to lengthen the scroll distance
+          end: () => `+=${track.scrollWidth * 1.5}`,
+          pin: true,
+          scrub: 1, // 1 second smoothing for premium feel
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            
+            // Update Progress Bar
+            progressBar.style.width = `${self.progress * 100}%`;
+
+            // Calculate 3D Card Positions
+            const viewportCenter = window.innerWidth / 2;
+            
+            cards.forEach(card => {
+              const rect = card.getBoundingClientRect();
+              const cardCenter = rect.left + rect.width / 2;
+              const offset = (cardCenter - viewportCenter) / viewportCenter;
+              const absOffset = Math.abs(offset);
+              
+              // Only animate cards that are relatively on screen
+              if (absOffset < 1.5) {
+                // The parabolic arc math
+                const y = Math.pow(absOffset, 2) * 150;
+                const z = (1 - absOffset) * 250;
+                const rotateY = offset * -15;
+                const rotateZ = offset * -4;
+                const scale = 0.85 + ((1 - absOffset) * 0.15);
+                const opacity = Math.max(0, 1 - (absOffset * 0.8));
+                const blur = absOffset * 12;
+
+                gsap.set(card, {
+                  y: y, z: z, rotationY: rotateY, rotationZ: rotateZ,
+                  scale: scale, opacity: opacity, filter: `blur(${blur}px)`
+                });
+                
+                // Highlight active center card
+                const glass = card.querySelector('.card-glass');
+                if (glass) {
+                  if (absOffset < 0.2) {
+                    gsap.to(glass, { borderColor: 'rgba(224,35,28,0.6)', boxShadow: '0 30px 80px rgba(0,0,0,0.8), 0 0 50px rgba(224,35,28,0.2)', duration: 0.3, overwrite: true });
+                  } else {
+                    gsap.to(glass, { borderColor: 'rgba(223,231,224,0.12)', boxShadow: '0 30px 80px rgba(0,0,0,0.8)', duration: 0.3, overwrite: true });
+                  }
+                }
+              }
+            });
+          }
+        }
+      });
+
+      // Animate the X translation of the track
+      tl.to(track, {
+        x: getScrollAmount,
+        ease: "none"
+      });
+    },
+
+    // Mobile Layout
+    "(max-width: 900px)": function() {
+      // Remove desktop transforms so mobile stacking works perfectly
+      gsap.set(cards, { clearProps: "all" });
+      progressBar.style.display = "none";
+    }
+  });
 
 })();
 </script>
