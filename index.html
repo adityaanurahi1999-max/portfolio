@@ -3,7 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Aditya Anurahi — Software & Quality Engineer</title>
+<title>Aditya Anurahi — Software &amp; Quality Engineer</title>
+<meta name="description" content="Portfolio of Aditya Anurahi, a Dublin-based Software &amp; Quality Engineer: FinTech backend (Java, Spring Boot), QA automation and GenAI." />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#16171a" />
+<meta property="og:title" content="Aditya Anurahi — Software &amp; Quality Engineer" />
+<meta property="og:description" content="Interactive 3D portfolio: FinTech backend, QA automation and GenAI." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='10' y='10' width='80' height='80' rx='18' fill='%23d15638'/%3E%3C/svg%3E" />
 <style>
   :root {
     --dark-bg: #16171a;
@@ -11,6 +17,7 @@
     --text-light: #eceef2;
     --text-dim: #9aa0a8;
     --accent: #d15638;
+    --accent-text: #ee7a5c;
     --amber: #e2a33c;
     --border: rgba(255, 255, 255, 0.12);
   }
@@ -79,9 +86,10 @@
   .spec-text {
     position: fixed; z-index: 4; pointer-events: none;
     opacity: 0;
-    transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    visibility: hidden;
+    transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.45s;
     transform: translateY(12px);
-    max-width: 330px;
+    max-width: 330px; max-height: 72vh; overflow-y: auto;
     background: rgba(22, 23, 26, 0.74);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
@@ -89,13 +97,13 @@
     border-radius: 12px;
     padding: 18px 20px;
   }
-  .spec-text.active { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  .spec-text.active { opacity: 1; transform: translateY(0); pointer-events: auto; visibility: visible; transition-delay: 0s; }
   .spec-text.left { left: 5vw; bottom: 14vh; }
   .spec-text.right { right: 5vw; top: 22vh; }
 
   .spec-tag {
     font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em;
-    color: var(--accent); margin-bottom: 6px; font-weight: 600;
+    color: var(--accent-text); margin-bottom: 6px; font-weight: 600;
   }
   .spec-text h2 {
     font-size: 1.3rem; font-weight: 600; margin-bottom: 10px;
@@ -146,13 +154,13 @@
 
   /* Portfolio Q&A Drawer */
   #qa-drawer {
-    position: fixed; top: 0; right: -430px; width: min(420px, 100vw); height: 100vh;
+    position: fixed; top: 0; right: -430px; width: min(420px, 100vw); height: 100vh; height: 100dvh; visibility: hidden;
     background: var(--panel-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
     border-left: 1px solid var(--border); z-index: 20;
     display: flex; flex-direction: column; padding: 24px;
-    transition: right 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: right 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.32s;
   }
-  #qa-drawer.open { right: 0; }
+  #qa-drawer.open { right: 0; visibility: visible; transition-delay: 0s; }
   .qa-header {
     display: flex; justify-content: space-between; align-items: center;
     padding-bottom: 14px; border-bottom: 1px solid var(--border);
@@ -207,10 +215,30 @@
     .spec-text { max-width: 86vw; padding: 14px 16px; }
     .spec-text.left { left: 7vw; bottom: 12vh; }
     .spec-text.right { right: 7vw; top: 18vh; }
+    .nav-left span:not(.active) { display: none; }
+    #qa-input { font-size: 1rem; } /* prevents iOS zoom-on-focus */
+  }
+  [hidden] { display: none !important; }
+  button:focus-visible, a:focus-visible, .qa-chip:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+  .notice {
+    position: fixed; left: 50%; top: 84px; transform: translateX(-50%); z-index: 30;
+    max-width: min(560px, 90vw); background: var(--panel-bg); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 18px; font-size: 0.85rem; line-height: 1.5;
+  }
+  .notice a { color: var(--amber); }
+  #hud > div:first-child { transition: opacity 0.5s ease; }
+  .msg.typing { color: var(--text-dim); }
+  @media (prefers-reduced-motion: reduce) {
+    .spec-text, #qa-drawer, #intro-text, #counter { transition: none; }
+    #intro-text > *, .msg, .msg.typing, #counter span.tick { animation: none; }
+    .spec-text > * { transition: none; filter: none; }
   }
 </style>
 </head>
 <body>
+<noscript><p class="notice">This portfolio is an interactive 3D experience and needs JavaScript. Contact Aditya Anurahi: <a href="mailto:adityaanurahi1999@gmail.com">adityaanurahi1999@gmail.com</a></p></noscript>
+<div id="gl-fallback" class="notice" hidden>The 3D scene couldn't load (WebGL or network issue). Contact Aditya Anurahi: <a href="mailto:adityaanurahi1999@gmail.com">adityaanurahi1999@gmail.com</a></div>
+<script>setTimeout(function(){ if (!window.__sceneReady) document.getElementById('gl-fallback').hidden = false; }, 8000);</script>
 
 <div id="scroll-track"></div>
 <div id="stage"><canvas id="c"></canvas></div>
@@ -220,11 +248,11 @@
   <div class="nav-left">
     <span class="active">ADITYA ANURAHI</span>
     <span>/</span>
-    <span>SOFTWARE & QUALITY ENGINEER</span>
+    <span>SOFTWARE &amp; QUALITY ENGINEER</span>
     <span>/</span>
     <span>DUBLIN (STAMP 1G)</span>
   </div>
-  <button class="nav-right" id="open-qa" type="button">Ask Portfolio AI</button>
+  <button class="nav-right" id="open-qa" type="button">Ask the Portfolio</button>
 </div>
 
 <!-- Intro Text -->
@@ -278,7 +306,7 @@
   <h2>GenAI 1st Place<br>& Credentials</h2>
   <p>1st Place winner in the company-wide Generative AI Hackathon (cutting targeted task time by 20%). Higher Diploma in Computing at Griffith College Dublin (2022–2024); B.Tech Mechanical at GRIET (2016–2021).</p>
   <div class="spec-meta">
-    College Cricket Captain (2020) • Short film producer & theatre arts (2019) • Unified Cyber Olympiad AIR • District Swimming Gold
+    College Cricket Captain (2020) • Short film producer & theatre arts (2019) • Unified Cyber Olympiad All-India Rank (2013) • District Swimming Gold
   </div>
 </div>
 
@@ -287,8 +315,8 @@
   <h2>Dublin, Ireland<br>(Stamp 1G)</h2>
   <p>Open to Software Engineering, Backend, and Quality Engineering opportunities in Dublin and beyond.</p>
   <div class="spec-meta">
-    Email: adityaanurahi1999@gmail.com<br>
-    Phone: +353 89 942 9793
+    Email: <a href="mailto:adityaanurahi1999@gmail.com">adityaanurahi1999@gmail.com</a><br>
+    Phone: <a href="tel:+353899429793">+353 89 942 9793</a>
   </div>
   <div class="spec-actions">
     <a href="mailto:adityaanurahi1999@gmail.com">Email Aditya →</a>
@@ -302,9 +330,9 @@
 </div>
 
 <!-- Portfolio Assistant Drawer -->
-<aside id="qa-drawer" aria-label="Aditya Anurahi Portfolio Assistant">
+<aside id="qa-drawer" aria-label="Aditya Anurahi portfolio Q&amp;A" aria-hidden="true" inert>
   <div class="qa-header">
-    <h3>Aditya's Portfolio Agent</h3>
+    <h3>Portfolio Q&amp;A</h3>
     <button id="qa-close" type="button" aria-label="Close">✕</button>
   </div>
   <div class="qa-prompts">
@@ -314,13 +342,13 @@
     <button class="qa-chip" type="button" data-q="What are his achievements and education?">Education & Wins</button>
     <button class="qa-chip" type="button" data-q="Contact details and Stamp 1G">Contact</button>
   </div>
-  <div id="qa-log">
+  <div id="qa-log" role="log" aria-live="polite">
     <div class="msg bot">
       Hi! I'm Aditya Anurahi's portfolio guide. Ask me about his FinTech backend work with Java and Spring Boot, his QA engineering foundation at Optum, his GenAI Hackathon win, or how to reach him in Dublin.
     </div>
   </div>
   <form id="qa-form">
-    <input id="qa-input" type="text" placeholder="Ask about experience, stack, metrics, or contact..." autocomplete="off" />
+    <input id="qa-input" type="text" maxlength="200" aria-label="Your question" placeholder="Ask about experience, stack, metrics, or contact..." autocomplete="off" />
     <button id="qa-send" type="submit">Ask</button>
   </form>
 </aside>
@@ -342,6 +370,10 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isSmall = window.matchMedia('(max-width: 768px)').matches;
 
 const CONFIG = {
   palette: {
@@ -434,7 +466,7 @@ const KEY_TILE_INFO = {
   '2,12': { title: 'LEAD', sub: 'STAKEHOLDER', tag: 'CROSS-FX' },
   '2,13': { title: 'RELIABLE', sub: 'SYSTEMS', tag: 'CORE' },
 
-  '3,0': { title: 'EMAIL', sub: 'ADITYA1999', tag: '@GMAIL' },
+  '3,0': { title: 'EMAIL', sub: 'ADITYAANURAHI1999', tag: '@GMAIL' },
   '3,1': { title: 'PHONE', sub: '+353 89', tag: '942 9793' },
   '3,2': { title: 'IRELAND', sub: 'DUBLIN', tag: 'EU' },
   '3,3': { title: 'STAMP 1G', sub: 'WORK AUTH', tag: 'VISA' },
@@ -442,7 +474,7 @@ const KEY_TILE_INFO = {
   '3,5': { title: 'QUALITY', sub: 'SPECIALIST', tag: 'AUTOMATION' },
   '3,6': { title: 'NDE WELDS', sub: 'ULTRASONIC', tag: 'B.TECH' },
   '3,7': { title: 'X-RAY', sub: 'PENETRANT', tag: 'PROJECT' },
-  '3,8': { title: 'JIRA ->', sub: 'ADO SYNC', tag: 'TOOLING' },
+  '3,8': { title: 'JIRA →', sub: 'ADO SYNC', tag: 'TOOLING' },
   '3,9': { title: 'LOGS', sub: 'TRACING', tag: 'DEBUG' },
   '3,10': { title: 'UPTIME', sub: 'HIGH AVAIL', tag: 'PROD' },
   '3,12': { title: 'OPTUM', sub: 'QA ANALYST', tag: '2021–22' },
@@ -518,7 +550,7 @@ function createKeycapTileTexture(info, isHero, isAmber, aspect = 1) {
 
 const canvas = document.getElementById('c');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, isSmall ? 1.5 : 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -535,7 +567,10 @@ const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerH
 new RGBELoader().load('./studio.hdr', (tex) => {
   tex.mapping = THREE.EquirectangularReflectionMapping;
   scene.environment = tex;
-}, undefined, () => {});
+}, undefined, () => {
+  // studio.hdr missing/blocked: metals render black without an env map, so fall back to a built-in one
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+});
 
 scene.add(new THREE.AmbientLight(0xdce4f2, 0.55));
 const keyLight = new THREE.DirectionalLight(0xffffff, 1.5);
@@ -562,33 +597,10 @@ ground.position.y = groundY;
 ground.receiveShadow = true;
 scene.add(ground);
 
-// Impact spark / debris shards bursting outward from the strike zone
-const shardCount = 48;
-const shardGeo = new THREE.BoxGeometry(0.11, 0.04, 0.16);
-const shardMat = new THREE.MeshStandardMaterial({
-  color: CONFIG.palette.amber,
-  emissive: CONFIG.palette.terra,
-  emissiveIntensity: 0.65,
-  roughness: 0.3,
-  metalness: 0.4
-});
-const shardInstanced = new THREE.InstancedMesh(shardGeo, shardMat, shardCount);
-const shardData = [];
-for (let i = 0; i < shardCount; i++) {
-  const angle = (i / shardCount) * Math.PI * 2 + (Math.sin(i * 7.1) * 0.15);
-  const speedR = 3.2 + ((i * 19) % 10) * 0.48;
-  const peakY = 1.4 + ((i * 13) % 8) * 0.34;
-  shardData.push({
-    dirX: Math.cos(angle) * 1.45,
-    dirZ: Math.sin(angle) * 0.72,
-    speedR,
-    peakY,
-    spinX: (i % 5 - 2) * 3.2,
-    spinY: (i % 7 - 3) * 2.7
-  });
-}
-shardInstanced.visible = false;
-scene.add(shardInstanced);
+const fxGroup = new THREE.Group();
+fxGroup.visible = false;
+scene.add(fxGroup);
+const shardInstanced = fxGroup; // phase logic toggles .visible on it
 
 function makeCherryKeycap(width = 1, depth = 1, height = 0.62, scoop = 0.06) {
   const w = width * 0.94, d = depth * 0.94, h = height, skirt = 0.06, topInset = 0.045;
@@ -706,7 +718,8 @@ for (let r = 0; r < rows; r++) {
     const tileMat = new THREE.MeshStandardMaterial({
       map: tileTex,
       roughness: hero ? 0.42 : 0.55,
-      metalness: 0.05
+      metalness: 0.05,
+      emissive: 0xffffff, emissiveMap: tileTex, emissiveIntensity: 0
     });
 
     const capGroup = new THREE.Group();
@@ -731,6 +744,7 @@ for (let r = 0; r < rows; r++) {
       homePos: capGroup.position.clone(),
       homeSwitchPos: swGroup.position.clone(),
       hero,
+      tileMat,
       coordKey,
       burst: new THREE.Vector3(),
       burstRot: new THREE.Vector3()
@@ -827,6 +841,9 @@ function getHeroCameraFrame(heroIdx, tourLocalT, timeSec) {
   const pose = getHeroFlightPose(heroIdx, tourLocalT, timeSec);
   const camPos = pose.pos.clone().add(pose.camOffset);
   const lookAt = pose.pos.clone().add(pose.lookOffset);
+  // hero keys live inside the (lowered) keyboard group, so convert local pose to world space
+  camPos.y += keyboard.position.y;
+  lookAt.y += keyboard.position.y;
   return { camPos, lookAt };
 }
 
@@ -836,6 +853,7 @@ const bloom = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.in
 composer.addPass(bloom);
 const bokeh = new BokehPass(scene, camera, { focus: 8.0, aperture: 0.00018, maxblur: 0.006 });
 composer.addPass(bokeh);
+bokeh.enabled = !isSmall; // extra depth pass is too heavy for phones
 
 let progress = 0, targetProgress = 0;
 const clamp01 = x => Math.max(0, Math.min(1, x));
@@ -843,8 +861,13 @@ const easeInOutCubic = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3
 const smootherstep = t => t * t * t * (t * (t * 6 - 15) + 10);
 
 const tmpQ = new THREE.Quaternion();
+const tmpQ2 = new THREE.Quaternion();
+const tmpE = new THREE.Euler();
+const LIFT = new THREE.Vector3(0, 0.35, 0); // matches the lift reached at the end of the impact phase
 const tmpV = new THREE.Vector3();
 const tmpDummy = new THREE.Object3D();
+let activeHero = -1;
+let fovKick = 0;
 
 const introText = document.getElementById('intro-text');
 const specCards = [
@@ -860,31 +883,13 @@ const counterText = document.getElementById('count-current');
 const FALL_START_Y = 10.5;
 const IMPACT_Y = -0.88;
 
-function updateImpactDebris(impactT) {
-  shardInstanced.visible = true;
-  for (let i = 0; i < shardCount; i++) {
-    const s = shardData[i];
-    const radial = impactT * s.speedR;
-    const arcY = Math.max(0.03, 4 * impactT * (1 - impactT) * s.peakY);
-    tmpDummy.position.set(
-      s.dirX * radial,
-      groundY + arcY,
-      s.dirZ * radial
-    );
-    tmpDummy.rotation.set(impactT * s.spinX, impactT * s.spinY, impactT * 2.1);
-    const sc = Math.max(0.05, 1 - impactT * 0.75);
-    tmpDummy.scale.setScalar(sc);
-    tmpDummy.updateMatrix();
-    shardInstanced.setMatrixAt(i, tmpDummy.matrix);
-  }
-  shardInstanced.instanceMatrix.needsUpdate = true;
-}
-
 function applyState(p) {
   const { fallEnd, impactEnd, burstEnd, tour } = CONFIG.phase;
   const time = performance.now() * 0.001;
 
-  introText.style.opacity = p < fallEnd * 0.78 ? 1 : Math.max(0, 1 - (p - fallEnd * 0.78) / 0.06);
+  activeHero = -1;
+  const fadeF = clamp01((p - fallEnd * 0.78) / 0.06);
+  introText.style.opacity = 1 - fadeF;
   counterEl.classList.toggle('visible', p >= burstEnd);
 
   // PHASE 1: Free-fall from sky
@@ -895,14 +900,17 @@ function applyState(p) {
     const airWobble = Math.sin(t * Math.PI) * (1 - t);
 
     keyboard.position.set(0, currentY, 0);
+    const near = 1 - clamp01((currentY - IMPACT_Y) / (FALL_START_Y - IMPACT_Y));
+    const st = near * near * 0.05; // stretch while accelerating
+    keyboard.scale.set(1 - st * 0.5, 1 + st, 1 - st * 0.5);
     keyboard.rotation.set(0.2 * airWobble, 0.09 * airWobble, -0.15 * airWobble);
     plateMesh.position.set(0, 0.20, 0);
     plateMesh.rotation.set(0, 0, 0);
 
     shardInstanced.visible = false;
 
-    keycaps.forEach(k => {
-      const lift = airWobble * 0.09;
+    keycaps.forEach((k, idx) => {
+      const lift = airWobble * (0.04 + 0.1 * seeded(idx + 40)); // per-key flutter
       k.mesh.position.set(k.homePos.x, k.homePos.y + lift, k.homePos.z);
       k.mesh.rotation.set(0, 0, 0);
       k.mesh.scale.setScalar(1);
@@ -923,6 +931,8 @@ function applyState(p) {
     const compressionDip = t < 0.2 ? -0.12 * Math.sin((t / 0.2) * Math.PI) : 0;
 
     keyboard.position.set(0, IMPACT_Y + dampedBounce + compressionDip, 0);
+    const sq = Math.exp(-t * 5.5) * Math.cos(t * Math.PI * 5); // squash & spring on landing
+    keyboard.scale.set(1 + sq * 0.035, 1 - sq * 0.07, 1 + sq * 0.035);
     keyboard.rotation.set(
       Math.sin(t * Math.PI * 5) * 0.055 * decay,
       Math.cos(t * Math.PI * 3) * 0.025 * decay,
@@ -932,12 +942,15 @@ function applyState(p) {
     plateMesh.position.set(0, 0.20 + Math.sin(t * Math.PI) * 0.85, 0);
     plateMesh.rotation.set(Math.sin(t * Math.PI) * 0.06, 0, -Math.sin(t * Math.PI) * 0.04);
 
-    updateImpactDebris(t);
 
     keycaps.forEach((k, idx) => {
-      const ripple = Math.sin(t * Math.PI * 2 - idx * 0.06) * 0.14 * decay;
+      const dist = Math.hypot(k.homePos.x, k.homePos.z * 2);
+      const ripple = Math.sin(t * Math.PI * 4 - dist * 0.8) * 0.16 * decay * clamp01((t - dist * 0.025) * 12);
       k.mesh.position.set(k.homePos.x, k.homePos.y + t * 0.35 + ripple, k.homePos.z);
       k.mesh.rotation.set(ripple * 0.35, 0, -ripple * 0.25);
+      k.mesh.visible = true;
+      k.mesh.scale.setScalar(1);
+      k.switchMesh.scale.setScalar(1);
       k.switchMesh.position.set(
         k.homeSwitchPos.x,
         k.homeSwitchPos.y + Math.max(0, Math.sin(t * Math.PI) * 0.45),
@@ -951,6 +964,7 @@ function applyState(p) {
 
   shardInstanced.visible = false;
   keyboard.rotation.set(0, 0, 0);
+  keyboard.scale.set(1, 1, 1);
   plateMesh.rotation.set(0, 0, 0);
 
   // PHASE 3: Keyboard shatters & keys launch in different directions
@@ -958,7 +972,7 @@ function applyState(p) {
     const t = clamp01((p - impactEnd) / (burstEnd - impactEnd));
     const easeT = smootherstep(t);
     keyboard.position.y = IMPACT_Y - 0.5 * t;
-    plateMesh.position.y = 0.75 - 2.3 * t;
+    plateMesh.position.y = THREE.MathUtils.lerp(0.20, -2.0, easeT) + Math.sin(t * Math.PI) * 0.55;
 
     let heroIdx = 0;
     keycaps.forEach((k) => {
@@ -967,16 +981,23 @@ function applyState(p) {
 
       if (k.hero) {
         const pose = getHeroFlightPose(heroIdx, 0, time);
-        k.mesh.position.lerpVectors(k.homePos, pose.pos, easeT);
-        tmpQ.setFromEuler(new THREE.Euler(k.burstRot.x * (1 - easeT) * 0.5, k.burstRot.y * (1 - easeT) * 0.5, 0));
-        k.mesh.quaternion.slerpQuaternions(tmpQ, new THREE.Quaternion().setFromEuler(pose.rot), easeT);
+        tmpV.copy(k.homePos).add(LIFT);
+        k.mesh.position.lerpVectors(tmpV, pose.pos, easeT);
+        const wob = Math.sin(easeT * Math.PI) * 0.5;
+        tmpE.set(k.burstRot.x * wob, k.burstRot.y * wob, 0);
+        tmpQ.setFromEuler(tmpE);
+        tmpQ2.setFromEuler(pose.rot);
+        k.mesh.quaternion.slerpQuaternions(tmpQ, tmpQ2, easeT);
         k.mesh.visible = true;
         heroIdx++;
       } else {
-        tmpV.copy(k.homePos).addScaledVector(k.burst, t * 1.15).add(new THREE.Vector3(0, -(t * t) * 3.8, 0));
+        tmpV.copy(k.homePos).add(LIFT).addScaledVector(k.burst, t * 1.15);
+        tmpV.y -= t * t * 3.8;
         k.mesh.position.copy(tmpV);
         k.mesh.rotation.set(k.burstRot.x * t, k.burstRot.y * t, k.burstRot.z * t);
-        k.mesh.visible = t < 0.92;
+        const fade = 1 - smootherstep(clamp01((t - 0.6) / 0.35)); // shrink away instead of popping out
+        k.mesh.scale.setScalar(Math.max(0.001, fade));
+        k.mesh.visible = fade > 0.01;
       }
     });
     specCards.forEach(c => c.classList.remove('active'));
@@ -984,7 +1005,7 @@ function applyState(p) {
   }
 
   // PHASE 4: Chasing the 5 hero keys across 3D space
-  keyboard.position.y = -1.4;
+  keyboard.position.y = IMPACT_Y - 0.5; // equals end of burst phase (no pop)
   plateMesh.position.y = -2.0;
   keycaps.forEach((k) => {
     k.switchMesh.visible = false;
@@ -1005,6 +1026,7 @@ function applyState(p) {
     const keyFlightT = clamp01((p - stop.start) / (stop.end - stop.start));
     const pose = getHeroFlightPose(idx, keyFlightT, time);
     hk.mesh.position.copy(pose.pos);
+    if (keyFlightT > 0.5 && keyFlightT < 0.62) hk.mesh.position.y -= Math.sin(((keyFlightT - 0.5) / 0.12) * Math.PI) * 0.16;
     hk.mesh.rotation.copy(pose.rot);
   });
 
@@ -1012,9 +1034,15 @@ function applyState(p) {
     c.classList.toggle('active', i === activeTourIndex);
   });
 
-  counterText.innerText = `00${activeTourIndex + 1}`;
+  activeHero = activeTourIndex;
+  const num = `00${activeTourIndex + 1}`;
+  if (counterText.textContent !== num) {
+    counterText.textContent = num;
+    counterText.classList.remove('tick'); void counterText.offsetWidth; counterText.classList.add('tick');
+  }
 }
 
+const Y_AXIS = new THREE.Vector3(0, 1, 0);
 const smoothedCamPos = new THREE.Vector3(0, 27.5, 4.5);
 const smoothedLookAt = new THREE.Vector3(0, FALL_START_Y, 0);
 let camInitialized = false;
@@ -1065,6 +1093,19 @@ function updateCamera(p, dt) {
       targetPos.y += Math.sin(blendT * Math.PI) * 1.1;
       targetLook.lerpVectors(prevFrame.lookAt, currFrame.lookAt, blendT);
     }
+    if (!reduceMotion) { // subtle handheld drift while touring
+      targetPos.x += Math.sin(time * 0.6) * 0.08;
+      targetPos.y += Math.cos(time * 0.8) * 0.06;
+    }
+  }
+
+  if (p >= burstEnd && !reduceMotion) {
+    let ai = 0;
+    for (let i = 0; i < tour.length; i++) if (p >= tour[i].start) ai = i;
+    const lp = clamp01((p - tour[ai].start) / (tour[ai].end - tour[ai].start));
+    const dir = ai % 2 ? -1 : 1; // alternating sign keeps the swing continuous between stops
+    const swing = dir * (lp - 0.5) * 0.6 * (ai === 0 ? clamp01(lp * 8) : 1);
+    targetPos.sub(targetLook).applyAxisAngle(Y_AXIS, swing).add(targetLook);
   }
 
   if (!camInitialized) {
@@ -1083,7 +1124,7 @@ function updateCamera(p, dt) {
   // Direct, un-damped high-impact camera shake & roll on landing (and starting right at the end of fall)
   const shakeStart = fallEnd - 0.012;
   const shakeEnd = impactEnd + 0.02;
-  if (p >= shakeStart && p <= shakeEnd) {
+  if (!reduceMotion && p >= shakeStart && p <= shakeEnd) {
     const st = clamp01((p - shakeStart) / (shakeEnd - shakeStart));
     const env = Math.sin(Math.min(1, st * 8) * (Math.PI * 0.5)) * Math.exp(-st * 4.5);
     const joltX = (Math.sin(st * 68) * 0.7 + Math.cos(st * 115) * 0.3) * env * 0.65;
@@ -1093,22 +1134,32 @@ function updateCamera(p, dt) {
     camera.position.x += joltX;
     camera.position.y += joltY;
     camera.rotation.z += rollZ;
+    fovKick = env * 2.6; // punch-in on landing
+  } else {
+    fovKick = 0;
   }
+  const targetFov = 38 - fovKick;
+  if (Math.abs(camera.fov - targetFov) > 0.001) { camera.fov = targetFov; camera.updateProjectionMatrix(); }
+  bloom.strength = 0.14 + fovKick * 0.2;
 
   bokeh.uniforms.focus.value = camera.position.distanceTo(smoothedLookAt);
 }
 
 const track = document.getElementById('scroll-track');
 const progressBar = document.getElementById('progress');
+const hintEl = document.querySelector('#hud > div');
 const onScroll = () => {
   const max = track.scrollHeight - window.innerHeight;
   targetProgress = clamp01(window.scrollY / Math.max(1, max));
-  progressBar.style.width = `${targetProgress * 100}%`;
 };
 window.addEventListener('scroll', onScroll, { passive: true });
-window.addEventListener('wheel', onScroll, { passive: true });
+let lastW = window.innerWidth, lastH = window.innerHeight;
 window.addEventListener('resize', () => {
+  // ignore mobile URL-bar show/hide (height-only jitter) to avoid re-allocating render targets
+  if (window.innerWidth === lastW && Math.abs(window.innerHeight - lastH) < 120) { onScroll(); return; }
+  lastW = window.innerWidth; lastH = window.innerHeight;
   camera.aspect = window.innerWidth / window.innerHeight;
+  if (bokeh.uniforms.aspect) bokeh.uniforms.aspect.value = camera.aspect;
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
   composer.setSize(window.innerWidth, window.innerHeight);
@@ -1116,20 +1167,29 @@ window.addEventListener('resize', () => {
   onScroll();
 });
 onScroll();
+progress = targetProgress; // restored scroll position: start there instead of replaying the intro
 
 const clock = new THREE.Clock();
 const animate = () => {
   requestAnimationFrame(animate);
   const dt = clock.getDelta();
 
-  progress += (targetProgress - progress) * 0.075;
+  progress += (targetProgress - progress) * (reduceMotion ? 1 : 1 - Math.exp(-4.7 * Math.min(dt, 0.05))); // frame-rate independent
   if (Math.abs(targetProgress - progress) < 0.0004) progress = targetProgress;
 
   applyState(progress);
   updateCamera(progress, dt);
+  progressBar.style.width = `${progress * 100}%`;
+  hintEl.style.opacity = progress < 0.03 ? 1 : 0;
+  const nowSec = performance.now() * 0.001;
+  heroKeys.forEach((hk, i) => {
+    hk.tileMat.emissiveIntensity = i === activeHero && !reduceMotion ? 0.16 + 0.1 * Math.sin(nowSec * 2.4) : 0;
+  });
   composer.render();
 };
 animate();
+window.__sceneReady = true;
+document.getElementById("gl-fallback").hidden = true;
 
 // Portfolio Q&A Drawer Logic
 const drawer = document.getElementById('qa-drawer');
@@ -1145,37 +1205,58 @@ function appendMsg(text, sender) {
   div.textContent = text;
   qaLog.appendChild(div);
   qaLog.scrollTop = qaLog.scrollHeight;
+  return div;
 }
+
+const QA_INTENTS = [
+  { re: /contact|e-?mail|phone|call|reach|visa|stamp|\b1g\b|dublin|ireland|located|based|hire|hiring|available/g,
+    a: 'Aditya Anurahi is based in Dublin, Ireland (Stamp 1G). You can reach him by email at adityaanurahi1999@gmail.com or by phone at +353 89 942 9793.' },
+  { re: /optum|\bqa\b|quality|\btests?\b|testing|selenium|junit|maven|jenkins|bugs?\b/g,
+    a: 'Before his FinTech backend role, Aditya worked as a QA Analyst at Optum (2021–2022), reporting 56 critical pre-release bugs, building 16+ automated UI test scripts with Selenium, JUnit, and Maven, and maintaining Jenkins CI/CD pipelines. He pairs that QA mindset with backend engineering for zero-downtime reliability.' },
+  { re: /stack|skills?|tech\w*|java|spring|python|\bsql\b|azure|devops|grafana|sonar\w*|cloud|\baws\b|gcp|jira|tools?/g,
+    a: 'Aditya works with Java, Spring Boot, Python, and SQL (PostgreSQL, SQL Server), alongside Azure DevOps, Grafana, SonarCloud, Jenkins, Git, Amazon S3, and GCP. He migrated 25 projects, 3,500 work items, and 40 engineering workflows from Jira to Azure DevOps.' },
+  { re: /hackathon|gen ?ai|education|degree|stud(y|ied)|universit\w*|college|griffith|griet|achievements?|awards?|\bwon\b|\bwin(s|ner|ning)?\b|cricket|swim\w*|olympiad/g,
+    a: 'Aditya won 1st Place in his company-wide Generative AI Hackathon (cutting targeted task time by 20%). He completed a Higher Diploma in Computing at Griffith College Dublin (2022–2024) and a B.Tech in Mechanical Engineering (7.3/10) at GRIET (2016–2021). Earlier milestones include College Cricket Captain (2020), short films & theatre arts (2019), an All-India Rank in the Unified Cyber Olympiad (2013), and District Swimming Gold (2012).' },
+  { re: /current\w*|role|fintech|transaction|monitoring|incident|p2|availability|sprint|experience|work(s|ing)?\b|job/g,
+    a: 'Aditya currently works as a Software Engineer at a FinTech company on a Transaction Monitoring platform serving 15,000+ users using Java and Spring Boot across 12 releases and 20 enhancements. He has owned 30+ P2 incidents—helping restore service 35% faster, sustain 99.9% availability, and cut recurring issues by 25%—while maintaining a 95% on-time delivery rate across 15 agile sprints. Contact: adityaanurahi1999@gmail.com.' }
+];
+const QA_FALLBACK = "I can only answer questions about Aditya's current role, Optum QA background, tech stack, education & wins, or contact details. Try one of the buttons above, or rephrase using one of those topics.";
 
 function answerPortfolioQuestion(q) {
   const s = q.toLowerCase();
+  let best = null, bestScore = 0;
+  for (const intent of QA_INTENTS) {
+    const score = (s.match(intent.re) || []).length;
+    if (score > bestScore) { best = intent; bestScore = score; }
+  }
+  return best ? best.a : QA_FALLBACK;
+}
 
-  if (s.includes('contact') || s.includes('email') || s.includes('phone') || s.includes('visa') || s.includes('1g') || s.includes('dublin')) {
-    return 'Aditya Anurahi is based in Dublin, Ireland (Stamp 1G). You can reach him by email at adityaanurahi1999@gmail.com or by phone at +353 89 942 9793.';
-  }
-  if (s.includes('optum') || s.includes('qa') || s.includes('test') || s.includes('selenium')) {
-    return 'Before his FinTech backend role, Aditya worked as a QA Analyst at Optum (2021–2022), reporting 56 critical pre-release bugs, building 16+ automated UI test scripts with Selenium, JUnit, and Maven, and maintaining Jenkins CI/CD pipelines. He pairs that QA mindset with backend engineering for zero-downtime reliability.';
-  }
-  if (s.includes('stack') || s.includes('skill') || s.includes('java') || s.includes('spring') || s.includes('azure') || s.includes('grafana')) {
-    return 'Aditya works with Java, Spring Boot, Python, and SQL (PostgreSQL, SQL Server), alongside Azure DevOps, Grafana, SonarCloud, Jenkins, Git, Amazon S3, and GCP. He migrated 25 projects, 3,500 work items, and 40 engineering workflows from Jira to Azure DevOps.';
-  }
-  if (s.includes('hackathon') || s.includes('gen ai') || s.includes('genai') || s.includes('education') || s.includes('griffith') || s.includes('griet') || s.includes('win')) {
-    return 'Aditya won 1st Place in his company-wide Generative AI Hackathon (cutting targeted task time by 20%). He completed a Higher Diploma in Computing at Griffith College Dublin (2022–2024) and a B.Tech in Mechanical Engineering (7.3/10) at GRIET (2016–2021). Earlier milestones include College Cricket Captain (2020), short films & theatre arts (2019), an All-India Rank in the Unified Cyber Olympiad (2013), and District Swimming Gold (2012).';
-  }
-  return 'Aditya currently works as a Software Engineer at a FinTech company on a Transaction Monitoring platform serving 15,000+ users using Java and Spring Boot across 12 releases and 20 enhancements. He has owned 30+ P2 incidents—helping restore service 35% faster, sustain 99.9% availability, and cut recurring issues by 25%—while maintaining a 95% on-time delivery rate across 15 agile sprints. Contact: adityaanurahi1999@gmail.com.';
+function setDrawer(open, focus = true) {
+  if (!open && drawer.contains(document.activeElement)) openQaBtn.focus();
+  drawer.classList.toggle('open', open);
+  drawer.inert = !open;
+  drawer.setAttribute('aria-hidden', String(!open));
+  if (open && focus) qaInput.focus({ preventScroll: true });
 }
 
 function submitQuestion(text) {
   const trimmed = text.trim();
   if (!trimmed) return;
-  drawer.classList.add('open');
+  setDrawer(true, false);
   appendMsg(trimmed, 'user');
   const reply = answerPortfolioQuestion(trimmed);
-  setTimeout(() => appendMsg(reply, 'bot'), 120);
+  const typing = appendMsg('…', 'bot typing');
+  setTimeout(() => {
+    typing.textContent = reply;
+    typing.classList.remove('typing');
+    qaLog.scrollTop = qaLog.scrollHeight;
+  }, reduceMotion ? 0 : 550);
 }
 
-openQaBtn.addEventListener('click', () => drawer.classList.add('open'));
-closeQaBtn.addEventListener('click', () => drawer.classList.remove('open'));
+openQaBtn.addEventListener('click', () => setDrawer(true));
+closeQaBtn.addEventListener('click', () => setDrawer(false));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setDrawer(false); });
 qaForm.addEventListener('submit', (e) => {
   e.preventDefault();
   submitQuestion(qaInput.value);
