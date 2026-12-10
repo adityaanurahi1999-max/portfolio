@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Aditya Anurahi — Software & Quality Engineer</title>
-<meta name="description" content="Portfolio of Aditya Anurahi, a Dublin-based Software & Quality Engineer: FinTech backend (Java, Spring Boot), QA automation and GenAI." />
+<title>Aditya Anurahi — Software &amp; Quality Engineer</title>
+<meta name="description" content="Portfolio of Aditya Anurahi, a Dublin-based Software &amp; Quality Engineer: FinTech backend (Java, Spring Boot), QA automation and GenAI." />
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#16171a" />
-<meta property="og:title" content="Aditya Anurahi — Software & Quality Engineer" />
+<meta property="og:title" content="Aditya Anurahi — Software &amp; Quality Engineer" />
 <meta property="og:description" content="Interactive 3D portfolio: FinTech backend, QA automation and GenAI." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='10' y='10' width='80' height='80' rx='18' fill='%23d15638'/%3E%3C/svg%3E" />
 <style>
@@ -30,11 +30,13 @@
     color: var(--text-light);
   }
 
+  /* Balanced scroll length: starts immediately, unhurried tour */
   #scroll-track { height: 1380vh; position: relative; }
 
   #stage { position: fixed; inset: 0; z-index: 1; }
   canvas { display: block; }
 
+  /* Intro Text */
   #intro-text {
     position: fixed; top: 11vh; left: 6vw; z-index: 2; pointer-events: none;
     transition: opacity 0.35s ease;
@@ -53,6 +55,7 @@
     line-height: 1.5; letter-spacing: 0.01em;
   }
 
+  /* Top Nav Header */
   #top-nav {
     position: fixed; top: 0; left: 0; width: 100%; padding: 22px 40px;
     display: flex; justify-content: space-between; align-items: center;
@@ -79,6 +82,7 @@
     border-color: var(--accent);
   }
 
+  /* Side Spec Cards */
   .spec-text {
     position: fixed; z-index: 4; pointer-events: none;
     opacity: 0;
@@ -122,6 +126,7 @@
     cursor: pointer; font-family: inherit;
   }
 
+  /* Counter */
   #counter {
     position: fixed; top: 14vh; left: 5vw; z-index: 4;
     font-size: 0.75rem; letter-spacing: 0.12em; color: var(--text-dim);
@@ -132,6 +137,7 @@
   #counter.visible { opacity: 1; }
   #counter span { color: var(--text-light); font-weight: 600; }
 
+  /* HUD Progress */
   #hud {
     position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
     z-index: 4; font-size: 0.7rem; color: var(--text-dim); text-align: center;
@@ -146,6 +152,7 @@
     background: var(--accent); transition: width 0.04s linear;
   }
 
+  /* Portfolio Q&A Drawer */
   #qa-drawer {
     position: fixed; top: 0; right: -430px; width: min(420px, 100vw); height: 100vh; height: 100dvh; visibility: hidden;
     background: var(--panel-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
@@ -209,7 +216,7 @@
     .spec-text.left { left: 7vw; bottom: 12vh; }
     .spec-text.right { right: 7vw; top: 18vh; }
     .nav-left span:not(.active) { display: none; }
-    #qa-input { font-size: 1rem; }
+    #qa-input { font-size: 1rem; } /* prevents iOS zoom-on-focus */
   }
   [hidden] { display: none !important; }
   button:focus-visible, a:focus-visible, .qa-chip:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
@@ -236,27 +243,31 @@
 <div id="scroll-track"></div>
 <div id="stage"><canvas id="c"></canvas></div>
 
+<!-- Top Nav Header -->
 <div id="top-nav">
   <div class="nav-left">
     <span class="active">ADITYA ANURAHI</span>
     <span>/</span>
-    <span>SOFTWARE & QUALITY ENGINEER</span>
+    <span>SOFTWARE &amp; QUALITY ENGINEER</span>
     <span>/</span>
     <span>DUBLIN (STAMP 1G)</span>
   </div>
   <button class="nav-right" id="open-qa" type="button">Ask the Portfolio</button>
 </div>
 
+<!-- Intro Text -->
 <div id="intro-text">
   <div class="eyebrow">FinTech Backend • QA Engineering • GenAI</div>
   <h1>ADITYA<br>ANURAHI</h1>
   <p>Scroll to drop the keyboard, shatter on impact & chase the scattered keys.</p>
 </div>
 
+<!-- Stop Counter -->
 <div id="counter">
   KEY <span id="count-current">001</span> / 005
 </div>
 
+<!-- 5 Portfolio Tour Cards -->
 <div class="spec-text left" id="spec-1">
   <div class="spec-tag">01 / Current Role • FinTech</div>
   <h2>Transaction<br>Monitoring</h2>
@@ -318,9 +329,10 @@
   <div class="bar"><span id="progress"></span></div>
 </div>
 
-<aside id="qa-drawer" aria-label="Aditya Anurahi portfolio Q&A" aria-hidden="true" inert>
+<!-- Portfolio Assistant Drawer -->
+<aside id="qa-drawer" aria-label="Aditya Anurahi portfolio Q&amp;A" aria-hidden="true" inert>
   <div class="qa-header">
-    <h3>Portfolio Q&A</h3>
+    <h3>Portfolio Q&amp;A</h3>
     <button id="qa-close" type="button" aria-label="Close">✕</button>
   </div>
   <div class="qa-prompts">
@@ -345,15 +357,13 @@
 {
   "imports": {
     "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
-    "gsap": "https://unpkg.com/gsap@3.12.5/index.js"
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
   }
 }
 </script>
 
 <script type="module">
 import * as THREE from 'three';
-import gsap from 'gsap';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
@@ -376,6 +386,8 @@ const CONFIG = {
   },
   layout: {
     cols: 14, rows: 5, gap: 1.06, key: 0.94,
+    // Exact 14.0U per row:
+    // Row 4: [1.25U][1.25U][1.25U] + [6.25U Spacebar] + [1U][1U][1U][1U] = 3.75 + 6.25 + 4.0 = 14.0U
     mask: [
       [1,1,1,1,1,1,1,1,1,1,1,1,1,1],
       [1,1,1,1,1,1,1,1,1,1,1,1,1,1],
@@ -387,7 +399,7 @@ const CONFIG = {
       '4,0': [1.25, 1],
       '4,1': [1.25, 1],
       '4,2': [1.25, 1],
-      '4,3': [6.25, 1],
+      '4,3': [6.25, 1], // Centered 6.25U Spacebar
     },
     heroPositions: [[0, 2], [1, 5], [2, 8], [3, 11], [4, 3]],
   },
@@ -403,38 +415,6 @@ const CONFIG = {
       { start: 0.87, end: 1.00, heroIndex: 4, cardSide: 'left' }
     ]
   }
-};
-
-// Single source of truth for the 0.80s Red-Hot Thermal Overload choreography
-const THERMAL_BREAK_CONFIG = {
-  totalDuration: 0.80,
-  cutTime: 0.55,          // Sharp camera cut at 0.55s
-  waveOrigin: { x: -7.5, z: -2.8 },
-  waveMaxRadius: 18.5,
-  waveSpeed: 22.0,        // Units/sec across the 3D (x, z) keyboard grid
-  waveBandWidth: 3.4,
-  // 0.00s - 0.55s wave lift & tilt
-  waveLiftMin: 0.10,
-  waveLiftMax: 0.18,
-  waveTiltDegMin: 3,
-  waveTiltDegMax: 7,
-  // 0.55s - 0.80s unseat lift & tilt (15 deg - 35 deg)
-  unseatLiftMin: 0.24,
-  unseatLiftMax: 0.42,
-  unseatTiltDegMin: 15,
-  unseatTiltDegMax: 35,
-  // Clamped glow & underglow intensities (prevents white blowout on crisp keycap labels)
-  maxTileEmissive: 0.34,
-  maxUnderglowIntensity: 2.2,
-  maxDeckGlowOpacity: 0.42,
-  // Cameras (in world space, accounting for settled deck/keyboard Y)
-  topCamPos: { x: 0, y: 18.5, z: 2.2 },
-  topCamLook: { x: 0, y: -0.6, z: 0 },
-  lowSideCamPos: { x: -9.8, y: 2.35, z: 10.6 },
-  lowSideCamLook: { x: 0, y: -0.25, z: 0 },
-  // Scroll trigger window just before burst/flight (0.215 -> 0.250)
-  scrollTriggerStart: 0.215,
-  scrollTriggerEnd: 0.250,
 };
 
 const KEY_TILE_INFO = {
@@ -588,6 +568,7 @@ new RGBELoader().load('./studio.hdr', (tex) => {
   tex.mapping = THREE.EquirectangularReflectionMapping;
   scene.environment = tex;
 }, undefined, () => {
+  // studio.hdr missing/blocked: metals render black without an env map, so fall back to a built-in one
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
 });
 
@@ -619,7 +600,7 @@ scene.add(ground);
 const fxGroup = new THREE.Group();
 fxGroup.visible = false;
 scene.add(fxGroup);
-const shardInstanced = fxGroup;
+const shardInstanced = fxGroup; // phase logic toggles .visible on it
 
 function makeCherryKeycap(width = 1, depth = 1, height = 0.62, scoop = 0.06) {
   const w = width * 0.94, d = depth * 0.94, h = height, skirt = 0.06, topInset = 0.045;
@@ -693,37 +674,13 @@ plateMesh.position.y = 0.20;
 plateMesh.castShadow = true;
 keyboard.add(plateMesh);
 
-// Red deck / thermal underglow plane & point light inside keyboard chassis (clamped intensity)
-const redDeckMat = new THREE.MeshStandardMaterial({
-  color: 0x3a120d,
-  emissive: 0xd1381c,
-  emissiveIntensity: 0,
-  roughness: 0.55,
-  metalness: 0.2,
-  transparent: true,
-  opacity: 0,
-});
-const redDeckMesh = new THREE.Mesh(new THREE.PlaneGeometry(boardW - 0.24, boardD - 0.24), redDeckMat);
-redDeckMesh.rotation.x = -Math.PI / 2;
-redDeckMesh.position.y = 0.25;
-keyboard.add(redDeckMesh);
-
-const thermalUnderglowLight = new THREE.PointLight(0xff5226, 0, 14, 1.6);
-thermalUnderglowLight.position.set(0, 0.72, 0);
-keyboard.add(thermalUnderglowLight);
-
-function seeded(n) {
-  const x = Math.sin(n * 12.9898) * 43758.5453;
-  return x - Math.floor(x);
-}
-
 const keycaps = [];
 const heroSet = new Set(heroPositions.map(([r, c]) => `${r},${c}`));
 
 for (let r = 0; r < rows; r++) {
   let cursorU = 0;
   for (let c = 0; c < cols; c++) {
-    if (!mask[r][c]) continue;
+    if (!mask[r][c]) continue; // Only active keys consume horizontal units so all 14.0U fit inside the case
 
     const coordKey = `${r},${c}`;
     const [uSpan, dSpan] = sizeOverrides[coordKey] || [1, 1];
@@ -751,7 +708,6 @@ for (let r = 0; r < rows; r++) {
     const { bodyGeo, topGeo } = makeCherryKeycap(physicalW, physicalD, key * 0.62, 0.06);
     const bodyMat = hero ? matABS.clone() : matPBT.clone();
     if (isAmber) bodyMat.color.setHex(CONFIG.palette.amber);
-    const baseBodyColorHex = bodyMat.color.getHex();
 
     const tileInfo = KEY_TILE_INFO[coordKey] || {
       title: `K${r + 1}${c + 1}`,
@@ -782,38 +738,27 @@ for (let r = 0; r < rows; r++) {
 
     keyboard.add(capGroup);
 
-    const kIdx = keycaps.length;
-    const r1 = seeded(kIdx * 3.1 + 1);
-    const r2 = seeded(kIdx * 5.7 + 2);
-    const r3 = seeded(kIdx * 9.3 + 3);
-    const r4 = seeded(kIdx * 13.1 + 4);
-
     keycaps.push({
       mesh: capGroup,
       switchMesh: swGroup,
       homePos: capGroup.position.clone(),
-      homeQuat: capGroup.quaternion.clone(),
       homeSwitchPos: swGroup.position.clone(),
       hero,
-      bodyMat,
-      baseBodyColor: new THREE.Color(baseBodyColorHex),
       tileMat,
       coordKey,
       burst: new THREE.Vector3(),
-      burstRot: new THREE.Vector3(),
-      // Pre-computed thermal motion parameters (no per-frame allocation)
-      waveLiftTarget: THREE.MathUtils.lerp(THERMAL_BREAK_CONFIG.waveLiftMin, THERMAL_BREAK_CONFIG.waveLiftMax, r1),
-      waveTiltX: THREE.MathUtils.degToRad(THREE.MathUtils.lerp(THERMAL_BREAK_CONFIG.waveTiltDegMin, THERMAL_BREAK_CONFIG.waveTiltDegMax, r2)) * (r3 > 0.5 ? 1 : -1),
-      waveTiltZ: THREE.MathUtils.degToRad(THREE.MathUtils.lerp(THERMAL_BREAK_CONFIG.waveTiltDegMin, THERMAL_BREAK_CONFIG.waveTiltDegMax, r3)) * (r4 > 0.5 ? 1 : -1),
-      unseatLiftTarget: THREE.MathUtils.lerp(THERMAL_BREAK_CONFIG.unseatLiftMin, THERMAL_BREAK_CONFIG.unseatLiftMax, r2),
-      unseatTiltX: THREE.MathUtils.degToRad(THREE.MathUtils.lerp(THERMAL_BREAK_CONFIG.unseatTiltDegMin, THERMAL_BREAK_CONFIG.unseatTiltDegMax, r3)) * (r1 > 0.5 ? 1 : -1),
-      unseatTiltZ: THREE.MathUtils.degToRad(THREE.MathUtils.lerp(THERMAL_BREAK_CONFIG.unseatTiltDegMin, THERMAL_BREAK_CONFIG.unseatTiltDegMax, r4)) * (r2 > 0.5 ? 1 : -1),
-      unseatYaw: THREE.MathUtils.degToRad((r3 - 0.5) * 18),
-      gridDistFromOrigin: Math.hypot(x - THERMAL_BREAK_CONFIG.waveOrigin.x, z - THERMAL_BREAK_CONFIG.waveOrigin.z),
+      burstRot: new THREE.Vector3()
     });
   }
 }
 
+function seeded(n) {
+  const x = Math.sin(n * 12.9898) * 43758.5453;
+  return x - Math.floor(x);
+}
+
+// Negative lookOffset.y aims slightly below the key center, lifting the keycap straight into the middle of the screen.
+// Balanced X offsets center each key horizontally while leaving room for the side spec card.
 const HERO_FLIGHT_PATHS = [
   {
     start: new THREE.Vector3(-6.2, 3.8, -2.5),
@@ -874,51 +819,32 @@ keycaps.forEach((k, i) => {
   );
 });
 
-// Scratch objects (zero per-frame allocations)
-const _posePos = new THREE.Vector3();
-const _poseRot = new THREE.Euler();
-const _camPosScratch = new THREE.Vector3();
-const _lookAtScratch = new THREE.Vector3();
-const _targetPos = new THREE.Vector3();
-const _targetLook = new THREE.Vector3();
-const _topCamVec = new THREE.Vector3();
-const _sideCamVec = new THREE.Vector3();
-const _redHeatColor = new THREE.Color(0xd9381e);
-const _amberHeatColor = new THREE.Color(0xe67e22);
-const _blendHeatColor = new THREE.Color();
-const tmpQ = new THREE.Quaternion();
-const tmpQ2 = new THREE.Quaternion();
-const tmpE = new THREE.Euler();
-const LIFT = new THREE.Vector3(0, 0.35, 0);
-const tmpV = new THREE.Vector3();
-const Y_AXIS = new THREE.Vector3(0, 1, 0);
-const smoothedCamPos = new THREE.Vector3(0, 27.5, 4.5);
-const smoothedLookAt = new THREE.Vector3(10.5, 10.5, 0);
-
-function writeHeroFlightPose(heroIdx, tourLocalT, timeSec, outPos, outRot) {
+function getHeroFlightPose(heroIdx, tourLocalT, timeSec) {
   const path = HERO_FLIGHT_PATHS[heroIdx] || HERO_FLIGHT_PATHS[0];
-  outPos.lerpVectors(path.start, path.end, tourLocalT);
+  const pos = new THREE.Vector3().lerpVectors(path.start, path.end, tourLocalT);
   const arcWeight = Math.sin(tourLocalT * Math.PI);
-  outPos.addScaledVector(path.arc, arcWeight);
+  pos.addScaledVector(path.arc, arcWeight);
 
-  outPos.y += Math.sin(timeSec * 1.35 + heroIdx * 1.3) * 0.08;
-  outPos.x += Math.cos(timeSec * 1.05 + heroIdx) * 0.05;
+  pos.y += Math.sin(timeSec * 1.35 + heroIdx * 1.3) * 0.08;
+  pos.x += Math.cos(timeSec * 1.05 + heroIdx) * 0.05;
 
   const bankFactor = Math.cos(tourLocalT * Math.PI) * 0.05;
-  outRot.set(
+  const rot = new THREE.Euler(
     path.rot.x + Math.sin(timeSec * 0.9 + heroIdx) * 0.02,
     path.rot.y + Math.cos(timeSec * 0.7 + heroIdx) * 0.035,
     path.rot.z + bankFactor
   );
-  return path;
+  return { pos, rot, camOffset: path.camOffset, lookOffset: path.lookOffset };
 }
 
-function writeHeroCameraFrame(heroIdx, tourLocalT, timeSec, outCamPos, outLookAt) {
-  const path = writeHeroFlightPose(heroIdx, tourLocalT, timeSec, _posePos, _poseRot);
-  outCamPos.copy(_posePos).add(path.camOffset);
-  outLookAt.copy(_posePos).add(path.lookOffset);
-  outCamPos.y += keyboard.position.y;
-  outLookAt.y += keyboard.position.y;
+function getHeroCameraFrame(heroIdx, tourLocalT, timeSec) {
+  const pose = getHeroFlightPose(heroIdx, tourLocalT, timeSec);
+  const camPos = pose.pos.clone().add(pose.camOffset);
+  const lookAt = pose.pos.clone().add(pose.lookOffset);
+  // hero keys live inside the (lowered) keyboard group, so convert local pose to world space
+  camPos.y += keyboard.position.y;
+  lookAt.y += keyboard.position.y;
+  return { camPos, lookAt };
 }
 
 const composer = new EffectComposer(renderer);
@@ -927,177 +853,21 @@ const bloom = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.in
 composer.addPass(bloom);
 const bokeh = new BokehPass(scene, camera, { focus: 8.0, aperture: 0.00018, maxblur: 0.006 });
 composer.addPass(bokeh);
-bokeh.enabled = !isSmall;
+bokeh.enabled = !isSmall; // extra depth pass is too heavy for phones
 
 let progress = 0, targetProgress = 0;
 const clamp01 = x => Math.max(0, Math.min(1, x));
 const easeInOutCubic = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const smootherstep = t => t * t * t * (t * (t * 6 - 15) + 10);
 
+const tmpQ = new THREE.Quaternion();
+const tmpQ2 = new THREE.Quaternion();
+const tmpE = new THREE.Euler();
+const LIFT = new THREE.Vector3(0, 0.35, 0); // matches the lift reached at the end of the impact phase
+const tmpV = new THREE.Vector3();
+const tmpDummy = new THREE.Object3D();
 let activeHero = -1;
 let fovKick = 0;
-let camInitialized = false;
-
-// GSAP-driven Red-Hot Thermal Overload state (0.00s -> 0.80s)
-const thermalState = {
-  active: false,
-  elapsed: 0,       // 0.00 to 0.80
-  waveFront: 0,     // 3D radial wavefront distance
-  heatLevel: 0,     // 0.0 to 1.0 clamped heat scalar
-  unseatProgress: 0 // 0.0 to 1.0 during 0.55s - 0.80s
-};
-
-const thermalTimeline = gsap.timeline({
-  paused: true,
-  onStart: () => {
-    thermalState.active = true;
-    camInitialized = false;
-  },
-  onComplete: () => {
-    // Clean handoff at 0.80s into existing key-flight / shatter sequence
-    thermalState.active = false;
-    resetThermalVisuals();
-    const targetP = Math.max(progress, CONFIG.phase.impactEnd + 0.005);
-    targetProgress = Math.max(targetProgress, targetP);
-    progress = targetP;
-    applyState(progress);
-    updateCamera(progress, 0.016);
-  }
-});
-
-thermalTimeline
-  .to(thermalState, {
-    elapsed: THERMAL_BREAK_CONFIG.cutTime,
-    waveFront: THERMAL_BREAK_CONFIG.waveMaxRadius,
-    heatLevel: 0.72,
-    duration: THERMAL_BREAK_CONFIG.cutTime,
-    ease: 'power1.inOut'
-  }, 0)
-  .to(thermalState, {
-    elapsed: THERMAL_BREAK_CONFIG.totalDuration,
-    unseatProgress: 1,
-    heatLevel: 1.0,
-    duration: THERMAL_BREAK_CONFIG.totalDuration - THERMAL_BREAK_CONFIG.cutTime,
-    ease: 'power2.in'
-  }, THERMAL_BREAK_CONFIG.cutTime);
-
-function resetThermalVisuals() {
-  thermalUnderglowLight.intensity = 0;
-  redDeckMat.opacity = 0;
-  redDeckMat.emissiveIntensity = 0;
-  for (let i = 0; i < keycaps.length; i++) {
-    const k = keycaps[i];
-    k.mesh.position.copy(k.homePos);
-    k.mesh.quaternion.copy(k.homeQuat);
-    k.bodyMat.color.copy(k.baseBodyColor);
-    k.tileMat.emissiveIntensity = 0;
-  }
-}
-
-function applyThermalOverloadFrame(timeSec) {
-  const cfg = THERMAL_BREAK_CONFIG;
-  const t = thermalState.elapsed;
-  const isPostCut = t >= cfg.cutTime;
-  const postCutT = isPostCut
-    ? clamp01((t - cfg.cutTime) / (cfg.totalDuration - cfg.cutTime))
-    : 0;
-
-  // Keep chassis grounded & stable above groundY (-1.2) so keycaps never clip deck/ground
-  const settleY = IMPACT_Y + 0.12;
-  keyboard.position.set(0, settleY, 0);
-  keyboard.rotation.set(0, 0, 0);
-  keyboard.scale.set(1, 1, 1);
-  plateMesh.position.set(0, 0.20, 0);
-  plateMesh.rotation.set(0, 0, 0);
-  shardInstanced.visible = false;
-
-  // Clamped red/amber underglow & deck luminescence
-  const clampedHeat = Math.min(1, Math.max(0, thermalState.heatLevel));
-  const underglowPulse = 0.85 + 0.15 * Math.sin(timeSec * 18);
-  thermalUnderglowLight.intensity = Math.min(
-    cfg.maxUnderglowIntensity,
-    (0.45 + clampedHeat * 1.65) * underglowPulse
-  );
-  redDeckMat.opacity = Math.min(cfg.maxDeckGlowOpacity, clampedHeat * cfg.maxDeckGlowOpacity);
-  redDeckMat.emissiveIntensity = Math.min(1.15, clampedHeat * 1.1);
-
-  const minAllowedY = plateMesh.position.y + 0.14;
-
-  for (let i = 0; i < keycaps.length; i++) {
-    const k = keycaps[i];
-    k.mesh.visible = true;
-    k.mesh.scale.setScalar(1);
-    k.switchMesh.visible = true;
-    k.switchMesh.position.copy(k.homeSwitchPos);
-    k.switchMesh.scale.setScalar(1);
-
-    // 3D wavefront factor from (waveOrigin.x, waveOrigin.z)
-    const distDelta = thermalState.waveFront - k.gridDistFromOrigin;
-    const waveArrival = clamp01(distDelta / cfg.waveBandWidth);
-    const waveSmooth = smootherstep(waveArrival);
-
-    // Phase A (0.00s - 0.55s): smooth Y lift (~0.1-0.18), 3D tilt (~3-7 deg), warm red/amber glow
-    let liftY = k.homePos.y + waveSmooth * k.waveLiftTarget;
-    let rx = waveSmooth * k.waveTiltX;
-    let rz = waveSmooth * k.waveTiltZ;
-    let ry = 0;
-
-    // Phase B (0.55s - 0.80s): unseat lift + steeper 15-35 deg tilt
-    if (isPostCut) {
-      const uEase = smootherstep(postCutT);
-      liftY += uEase * k.unseatLiftTarget;
-      rx = THREE.MathUtils.lerp(k.waveTiltX, k.unseatTiltX, uEase);
-      rz = THREE.MathUtils.lerp(k.waveTiltZ, k.unseatTiltZ, uEase);
-      ry = k.unseatYaw * uEase;
-    }
-
-    // Guardrail: never allow keycap pivot to clip downward into plate/deck
-    if (liftY < minAllowedY) liftY = minAllowedY;
-
-    k.mesh.position.set(k.homePos.x, liftY, k.homePos.z);
-    tmpE.set(rx, ry, rz);
-    tmpQ.setFromEuler(tmpE);
-    k.mesh.quaternion.copy(k.homeQuat).multiply(tmpQ);
-
-    // Warm red/amber tint on sidewalls & clamped emissive so white keycap labels stay crisp
-    const localHeat = clamp01(waveSmooth * 0.75 + postCutT * 0.35);
-    _blendHeatColor.copy(_redHeatColor).lerp(_amberHeatColor, (i % 3) * 0.35);
-    k.bodyMat.color.copy(k.baseBodyColor).lerp(_blendHeatColor, localHeat * 0.52);
-
-    // Keep tile emissive low and clamped so text/labels never blow out to white
-    k.tileMat.emissiveIntensity = Math.min(cfg.maxTileEmissive, localHeat * cfg.maxTileEmissive);
-  }
-
-  // Camera choreography:
-  // 0.00s - 0.55s: High top-down camera
-  // At 0.55s: Sharp simultaneous camera + lookAt cut to low/side 3/4 view (no snap-back)
-  if (!isPostCut) {
-    _targetPos.set(cfg.topCamPos.x, cfg.topCamPos.y, cfg.topCamPos.z);
-    _targetLook.set(cfg.topCamLook.x, cfg.topCamLook.y, cfg.topCamLook.z);
-  } else {
-    _targetPos.set(cfg.lowSideCamPos.x, cfg.lowSideCamPos.y, cfg.lowSideCamPos.z);
-    _targetLook.set(
-      cfg.lowSideCamLook.x,
-      cfg.lowSideCamLook.y + settleY + 0.88,
-      cfg.lowSideCamLook.z
-    );
-  }
-
-  // Update both camera position and lookAt together on the exact same frame
-  camera.position.copy(_targetPos);
-  smoothedCamPos.copy(_targetPos);
-  smoothedLookAt.copy(_targetLook);
-  camera.lookAt(_targetLook);
-  bokeh.uniforms.focus.value = camera.position.distanceTo(_targetLook);
-}
-
-// Expose a quick replay/test hook on window
-window.__triggerThermalOverload = function triggerThermalOverload() {
-  if (reduceMotion) return;
-  thermalTimeline.restart(true);
-};
-
-let lastTriggeredScrollBand = false;
 
 const introText = document.getElementById('intro-text');
 const specCards = [
@@ -1122,29 +892,6 @@ function applyState(p) {
   introText.style.opacity = 1 - fadeF;
   counterEl.classList.toggle('visible', p >= burstEnd);
 
-  // Trigger Red-Hot Thermal Overload once as scroll enters the pre-flight window
-  const inTriggerWindow =
-    p >= THERMAL_BREAK_CONFIG.scrollTriggerStart &&
-    p < THERMAL_BREAK_CONFIG.scrollTriggerEnd;
-  if (inTriggerWindow && !lastTriggeredScrollBand && !thermalState.active && !reduceMotion) {
-    lastTriggeredScrollBand = true;
-    thermalTimeline.restart(true);
-  } else if (p < THERMAL_BREAK_CONFIG.scrollTriggerStart * 0.7) {
-    lastTriggeredScrollBand = false;
-  }
-
-  // If the 0.80s GSAP thermal sequence is actively running, let it own the frame cleanly
-  if (thermalState.active) {
-    applyThermalOverloadFrame(time);
-    specCards.forEach(c => c.classList.remove('active'));
-    return;
-  }
-
-  // Ensure thermal glow is off when outside thermal sequence
-  if (thermalUnderglowLight.intensity > 0 || redDeckMat.opacity > 0) {
-    resetThermalVisuals();
-  }
-
   // PHASE 1: Free-fall from sky
   if (p < fallEnd) {
     const t = clamp01(p / fallEnd);
@@ -1154,7 +901,7 @@ function applyState(p) {
 
     keyboard.position.set(0, currentY, 0);
     const near = 1 - clamp01((currentY - IMPACT_Y) / (FALL_START_Y - IMPACT_Y));
-    const st = near * near * 0.05;
+    const st = near * near * 0.05; // stretch while accelerating
     keyboard.scale.set(1 - st * 0.5, 1 + st, 1 - st * 0.5);
     keyboard.rotation.set(0.2 * airWobble, 0.09 * airWobble, -0.15 * airWobble);
     plateMesh.position.set(0, 0.20, 0);
@@ -1163,7 +910,7 @@ function applyState(p) {
     shardInstanced.visible = false;
 
     keycaps.forEach((k, idx) => {
-      const lift = airWobble * (0.04 + 0.1 * seeded(idx + 40));
+      const lift = airWobble * (0.04 + 0.1 * seeded(idx + 40)); // per-key flutter
       k.mesh.position.set(k.homePos.x, k.homePos.y + lift, k.homePos.z);
       k.mesh.rotation.set(0, 0, 0);
       k.mesh.scale.setScalar(1);
@@ -1176,7 +923,7 @@ function applyState(p) {
     return;
   }
 
-  // PHASE 2: Heavy ground strike, damped recoil bounce, plate separation
+  // PHASE 2: Heavy ground strike, damped recoil bounce, plate separation & debris
   if (p < impactEnd) {
     const t = clamp01((p - fallEnd) / (impactEnd - fallEnd));
     const decay = Math.exp(-t * 4.2);
@@ -1184,7 +931,7 @@ function applyState(p) {
     const compressionDip = t < 0.2 ? -0.12 * Math.sin((t / 0.2) * Math.PI) : 0;
 
     keyboard.position.set(0, IMPACT_Y + dampedBounce + compressionDip, 0);
-    const sq = Math.exp(-t * 5.5) * Math.cos(t * Math.PI * 5);
+    const sq = Math.exp(-t * 5.5) * Math.cos(t * Math.PI * 5); // squash & spring on landing
     keyboard.scale.set(1 + sq * 0.035, 1 - sq * 0.07, 1 + sq * 0.035);
     keyboard.rotation.set(
       Math.sin(t * Math.PI * 5) * 0.055 * decay,
@@ -1194,6 +941,7 @@ function applyState(p) {
 
     plateMesh.position.set(0, 0.20 + Math.sin(t * Math.PI) * 0.85, 0);
     plateMesh.rotation.set(Math.sin(t * Math.PI) * 0.06, 0, -Math.sin(t * Math.PI) * 0.04);
+
 
     keycaps.forEach((k, idx) => {
       const dist = Math.hypot(k.homePos.x, k.homePos.z * 2);
@@ -1219,7 +967,7 @@ function applyState(p) {
   keyboard.scale.set(1, 1, 1);
   plateMesh.rotation.set(0, 0, 0);
 
-  // PHASE 3: Keyboard shatters & keys launch toward flight paths
+  // PHASE 3: Keyboard shatters & keys launch in different directions
   if (p < burstEnd) {
     const t = clamp01((p - impactEnd) / (burstEnd - impactEnd));
     const easeT = smootherstep(t);
@@ -1228,18 +976,17 @@ function applyState(p) {
 
     let heroIdx = 0;
     keycaps.forEach((k) => {
-      k.switchMesh.position.copy(k.homeSwitchPos);
-      k.switchMesh.position.y -= 8 * clamp01(t * 1.4);
+      k.switchMesh.position.copy(k.homeSwitchPos).add(new THREE.Vector3(0, -8 * clamp01(t * 1.4), 0));
       k.switchMesh.scale.setScalar(Math.max(0.001, 1 - clamp01(t * 1.4)));
 
       if (k.hero) {
-        writeHeroFlightPose(heroIdx, 0, time, _posePos, _poseRot);
+        const pose = getHeroFlightPose(heroIdx, 0, time);
         tmpV.copy(k.homePos).add(LIFT);
-        k.mesh.position.lerpVectors(tmpV, _posePos, easeT);
+        k.mesh.position.lerpVectors(tmpV, pose.pos, easeT);
         const wob = Math.sin(easeT * Math.PI) * 0.5;
         tmpE.set(k.burstRot.x * wob, k.burstRot.y * wob, 0);
         tmpQ.setFromEuler(tmpE);
-        tmpQ2.setFromEuler(_poseRot);
+        tmpQ2.setFromEuler(pose.rot);
         k.mesh.quaternion.slerpQuaternions(tmpQ, tmpQ2, easeT);
         k.mesh.visible = true;
         heroIdx++;
@@ -1248,7 +995,7 @@ function applyState(p) {
         tmpV.y -= t * t * 3.8;
         k.mesh.position.copy(tmpV);
         k.mesh.rotation.set(k.burstRot.x * t, k.burstRot.y * t, k.burstRot.z * t);
-        const fade = 1 - smootherstep(clamp01((t - 0.6) / 0.35));
+        const fade = 1 - smootherstep(clamp01((t - 0.6) / 0.35)); // shrink away instead of popping out
         k.mesh.scale.setScalar(Math.max(0.001, fade));
         k.mesh.visible = fade > 0.01;
       }
@@ -1257,8 +1004,8 @@ function applyState(p) {
     return;
   }
 
-  // PHASE 4: Existing key-flight tour across the 5 hero keys
-  keyboard.position.y = IMPACT_Y - 0.5;
+  // PHASE 4: Chasing the 5 hero keys across 3D space
+  keyboard.position.y = IMPACT_Y - 0.5; // equals end of burst phase (no pop)
   plateMesh.position.y = -2.0;
   keycaps.forEach((k) => {
     k.switchMesh.visible = false;
@@ -1277,12 +1024,10 @@ function applyState(p) {
     hk.mesh.visible = true;
     const stop = tour[idx];
     const keyFlightT = clamp01((p - stop.start) / (stop.end - stop.start));
-    writeHeroFlightPose(idx, keyFlightT, time, _posePos, _poseRot);
-    hk.mesh.position.copy(_posePos);
-    if (keyFlightT > 0.5 && keyFlightT < 0.62) {
-      hk.mesh.position.y -= Math.sin(((keyFlightT - 0.5) / 0.12) * Math.PI) * 0.16;
-    }
-    hk.mesh.rotation.copy(_poseRot);
+    const pose = getHeroFlightPose(idx, keyFlightT, time);
+    hk.mesh.position.copy(pose.pos);
+    if (keyFlightT > 0.5 && keyFlightT < 0.62) hk.mesh.position.y -= Math.sin(((keyFlightT - 0.5) / 0.12) * Math.PI) * 0.16;
+    hk.mesh.rotation.copy(pose.rot);
   });
 
   specCards.forEach((c, i) => {
@@ -1297,29 +1042,35 @@ function applyState(p) {
   }
 }
 
-function updateCamera(p, dt) {
-  if (thermalState.active) return;
+const Y_AXIS = new THREE.Vector3(0, 1, 0);
+const smoothedCamPos = new THREE.Vector3(0, 27.5, 4.5);
+const smoothedLookAt = new THREE.Vector3(0, FALL_START_Y, 0);
+let camInitialized = false;
 
+function updateCamera(p, dt) {
   const { fallEnd, impactEnd, burstEnd, tour } = CONFIG.phase;
   const time = performance.now() * 0.001;
+  const targetPos = new THREE.Vector3();
+  const targetLook = new THREE.Vector3();
 
   if (p < fallEnd) {
     const t = easeInOutCubic(clamp01(p / fallEnd));
-    _topCamVec.set(0, 27.5, 4.5);
-    _sideCamVec.set(0, 5.4, 17.5);
-    _targetPos.lerpVectors(_topCamVec, _sideCamVec, t);
+    const topCam = new THREE.Vector3(0, 27.5, 4.5);
+    const sideCam = new THREE.Vector3(0, 5.4, 17.5);
+    targetPos.lerpVectors(topCam, sideCam, t);
 
     const currentBoardY = THREE.MathUtils.lerp(FALL_START_Y, IMPACT_Y, p / fallEnd);
-    _targetLook.set(0, currentBoardY, 0);
+    targetLook.set(0, currentBoardY, 0);
   } else if (p < impactEnd) {
-    _targetPos.set(0, 5.4, 17.5);
-    _targetLook.set(0, IMPACT_Y + 0.3, 0);
+    // Base resting impact camera (shake is applied directly after lookAt so damping doesn't wash it out)
+    targetPos.set(0, 5.4, 17.5);
+    targetLook.set(0, IMPACT_Y + 0.3, 0);
   } else if (p < burstEnd) {
     const t = smootherstep(clamp01((p - impactEnd) / (burstEnd - impactEnd)));
-    writeHeroCameraFrame(0, 0, time, _camPosScratch, _lookAtScratch);
+    const firstFrame = getHeroCameraFrame(0, 0, time);
 
-    _targetPos.set(0, 5.4, 17.5).lerp(_camPosScratch, t);
-    _targetLook.set(0, IMPACT_Y + 0.3, 0).lerp(_lookAtScratch, t);
+    targetPos.set(0, 5.4, 17.5).lerp(firstFrame.camPos, t);
+    targetLook.set(0, IMPACT_Y + 0.3, 0).lerp(firstFrame.lookAt, t);
   } else {
     let activeIdx = 0;
     for (let i = 0; i < tour.length; i++) {
@@ -1328,23 +1079,23 @@ function updateCamera(p, dt) {
 
     const curr = tour[activeIdx];
     const localP = clamp01((p - curr.start) / (curr.end - curr.start));
-    writeHeroCameraFrame(curr.heroIndex, localP, time, _camPosScratch, _lookAtScratch);
+    const currFrame = getHeroCameraFrame(curr.heroIndex, localP, time);
 
     if (activeIdx === 0) {
-      _targetPos.copy(_camPosScratch);
-      _targetLook.copy(_lookAtScratch);
+      targetPos.copy(currFrame.camPos);
+      targetLook.copy(currFrame.lookAt);
     } else {
       const prev = tour[activeIdx - 1];
       const blendT = smootherstep(clamp01(localP / 0.48));
-      writeHeroCameraFrame(prev.heroIndex, 1.0, time, _topCamVec, _sideCamVec);
+      const prevFrame = getHeroCameraFrame(prev.heroIndex, 1.0, time);
 
-      _targetPos.lerpVectors(_topCamVec, _camPosScratch, blendT);
-      _targetPos.y += Math.sin(blendT * Math.PI) * 1.1;
-      _targetLook.lerpVectors(_sideCamVec, _lookAtScratch, blendT);
+      targetPos.lerpVectors(prevFrame.camPos, currFrame.camPos, blendT);
+      targetPos.y += Math.sin(blendT * Math.PI) * 1.1;
+      targetLook.lerpVectors(prevFrame.lookAt, currFrame.lookAt, blendT);
     }
-    if (!reduceMotion) {
-      _targetPos.x += Math.sin(time * 0.6) * 0.08;
-      _targetPos.y += Math.cos(time * 0.8) * 0.06;
+    if (!reduceMotion) { // subtle handheld drift while touring
+      targetPos.x += Math.sin(time * 0.6) * 0.08;
+      targetPos.y += Math.cos(time * 0.8) * 0.06;
     }
   }
 
@@ -1352,24 +1103,25 @@ function updateCamera(p, dt) {
     let ai = 0;
     for (let i = 0; i < tour.length; i++) if (p >= tour[i].start) ai = i;
     const lp = clamp01((p - tour[ai].start) / (tour[ai].end - tour[ai].start));
-    const dir = ai % 2 ? -1 : 1;
+    const dir = ai % 2 ? -1 : 1; // alternating sign keeps the swing continuous between stops
     const swing = dir * (lp - 0.5) * 0.6 * (ai === 0 ? clamp01(lp * 8) : 1);
-    _targetPos.sub(_targetLook).applyAxisAngle(Y_AXIS, swing).add(_targetLook);
+    targetPos.sub(targetLook).applyAxisAngle(Y_AXIS, swing).add(targetLook);
   }
 
   if (!camInitialized) {
-    smoothedCamPos.copy(_targetPos);
-    smoothedLookAt.copy(_targetLook);
+    smoothedCamPos.copy(targetPos);
+    smoothedLookAt.copy(targetLook);
     camInitialized = true;
   } else {
     const flightAlpha = 1 - Math.exp(-11.0 * Math.min(dt, 0.05));
-    smoothedCamPos.lerp(_targetPos, flightAlpha);
-    smoothedLookAt.lerp(_targetLook, flightAlpha);
+    smoothedCamPos.lerp(targetPos, flightAlpha);
+    smoothedLookAt.lerp(targetLook, flightAlpha);
   }
 
   camera.position.copy(smoothedCamPos);
   camera.lookAt(smoothedLookAt);
 
+  // Direct, un-damped high-impact camera shake & roll on landing (and starting right at the end of fall)
   const shakeStart = fallEnd - 0.012;
   const shakeEnd = impactEnd + 0.02;
   if (!reduceMotion && p >= shakeStart && p <= shakeEnd) {
@@ -1382,7 +1134,7 @@ function updateCamera(p, dt) {
     camera.position.x += joltX;
     camera.position.y += joltY;
     camera.rotation.z += rollZ;
-    fovKick = env * 2.6;
+    fovKick = env * 2.6; // punch-in on landing
   } else {
     fovKick = 0;
   }
@@ -1403,6 +1155,7 @@ const onScroll = () => {
 window.addEventListener('scroll', onScroll, { passive: true });
 let lastW = window.innerWidth, lastH = window.innerHeight;
 window.addEventListener('resize', () => {
+  // ignore mobile URL-bar show/hide (height-only jitter) to avoid re-allocating render targets
   if (window.innerWidth === lastW && Math.abs(window.innerHeight - lastH) < 120) { onScroll(); return; }
   lastW = window.innerWidth; lastH = window.innerHeight;
   camera.aspect = window.innerWidth / window.innerHeight;
@@ -1414,29 +1167,24 @@ window.addEventListener('resize', () => {
   onScroll();
 });
 onScroll();
-progress = targetProgress;
+progress = targetProgress; // restored scroll position: start there instead of replaying the intro
 
 const clock = new THREE.Clock();
 const animate = () => {
   requestAnimationFrame(animate);
   const dt = clock.getDelta();
 
-  if (!thermalState.active) {
-    progress += (targetProgress - progress) * (reduceMotion ? 1 : 1 - Math.exp(-4.7 * Math.min(dt, 0.05)));
-    if (Math.abs(targetProgress - progress) < 0.0004) progress = targetProgress;
-  }
+  progress += (targetProgress - progress) * (reduceMotion ? 1 : 1 - Math.exp(-4.7 * Math.min(dt, 0.05))); // frame-rate independent
+  if (Math.abs(targetProgress - progress) < 0.0004) progress = targetProgress;
 
   applyState(progress);
   updateCamera(progress, dt);
   progressBar.style.width = `${progress * 100}%`;
   hintEl.style.opacity = progress < 0.03 ? 1 : 0;
-
-  if (!thermalState.active) {
-    const nowSec = performance.now() * 0.001;
-    heroKeys.forEach((hk, i) => {
-      hk.tileMat.emissiveIntensity = i === activeHero && !reduceMotion ? 0.16 + 0.1 * Math.sin(nowSec * 2.4) : 0;
-    });
-  }
+  const nowSec = performance.now() * 0.001;
+  heroKeys.forEach((hk, i) => {
+    hk.tileMat.emissiveIntensity = i === activeHero && !reduceMotion ? 0.16 + 0.1 * Math.sin(nowSec * 2.4) : 0;
+  });
   composer.render();
 };
 animate();
